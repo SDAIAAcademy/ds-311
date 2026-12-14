@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day1.md
   - Explain a label as a measurement with a construct, a scale and an error
   - Label complaints without a guideline and measure raw agreement with two neighbours
   - Name the category pairs where people disagree and why
-  - [Lab 1.1: Label 40 complaints, then compare (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D1_1_label_40_complaints.ipynb)
+  - [Lab 1.1: Label 40 complaints, then compare (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_1_label_40_complaints.ipynb)
 - **Session 2: Writing a guideline**
   - Write a definition with includes and excludes for each category
   - Order decision rules so that every overlap resolves to one label
   - Record edge cases, dialect notes and the limits on distressing content
-  - [Lab 1.2: Guideline v1.0 for six categories (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D1_2_write_definitions_rules.ipynb)
+  - [Lab 1.2: Guideline v1.0 for six categories (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
 - **Session 3: Agreement statistics**
   - Compute kappa for each pair of raters and explain the chance correction
   - Compute Krippendorff's alpha from a coincidence matrix
   - Report agreement by category and language with bootstrap intervals
-  - [Lab 1.3: Kappa and alpha on the pilot (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D1_3_compute_kappa_alpha.ipynb)
+  - [Lab 1.3: Kappa and alpha on the pilot (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 - **Session 4: Adjudication and revision**
   - Adjudicate disagreements with a decision and a reason code
   - Tie every guideline revision to a measured disagreement in a change log
   - Measure whether the revision raised agreement in the next round
-  - [Lab 1.4: Adjudicate 30, revise, measure again (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D1_4_adjudicate_30_disagreements.ipynb)
+  - [Lab 1.4: Adjudicate 30, revise, measure again (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_4_adjudicate_30_disagreements.ipynb)
 
 ### Day 2: Golden sets and labelling operations
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day2.md
   - Explain why a simple random sample misses rare categories and dialects
   - Stratify on fields known before labelling, with a floor per stratum
   - Weight a stratified sample back to the population
-  - [Lab 2.1: A stratified golden set (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D2_1_draw_stratified_golden.ipynb)
+  - [Lab 2.1: A stratified golden set (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_1_draw_stratified_golden.ipynb)
 - **Session 2: Gold questions and review queues**
   - Estimate each rater's gold accuracy with an interval
   - Set a pass rule that needs a minimum number of gold answers
   - Route items to acceptance, adjudication or a restricted queue
-  - [Lab 2.2: Gold checks and routing (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D2_2_set_gold_question.ipynb)
+  - [Lab 2.2: Gold checks and routing (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_2_set_gold_question.ipynb)
 - **Session 3: Rater drift and workload**
   - Track gold accuracy per rater over time
   - Flag drift against a rater's own baseline, not the team average
   - Check workload and distressing-content time against the guideline
-  - [Lab 2.3: Find the drifting rater (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D2_3_find_drifting_rater.ipynb)
+  - [Lab 2.3: Find the drifting rater (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_3_find_drifting_rater.ipynb)
 - **Session 4: Cost and model pre-labels**
   - Compute cost per accepted label for a labelling design
   - Mask personal data and classify what may leave the organisation before a model call
   - Compare double, audited single and model-assisted labelling on cost and error
-  - [Lab 2.4: Cost per accepted label (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D2_4_compare_cost_per.ipynb)
+  - [Lab 2.4: Cost per accepted label (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb)
 
 ### Day 3: Rules and contracts
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day3.md
   - Profile tables for completeness, uniqueness, validity, consistency, accuracy and timeliness
   - Read anomalies from a profile without help
   - Write a rule with an owner, a dimension, a threshold and a business reason
-  - [Lab 3.1: Profile four tables, propose rules (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D3_1_profile_four_source.ipynb)
+  - [Lab 3.1: Profile four tables, propose rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
 - **Session 2: Rules with severity**
   - Write a rule as a query that returns the failing rows
   - Give each rule a severity: warn, quarantine or block
   - Show that the rules catch each seeded defect and stay quiet on clean data
-  - [Lab 3.2: Warning and blocking rules (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D3_2_implement_warning_blocking.ipynb)
+  - [Lab 3.2: Warning and blocking rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
 - **Session 3: Duplicates and merchant matching**
   - Tell exact duplicates from resubmissions
   - Normalise Arabic and Latin names and compare them through a transliteration key
   - Choose a match threshold from precision and recall on labelled pairs
-  - [Lab 3.3: Merchant names across two scripts (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D3_3_match_merchant_names.ipynb)
+  - [Lab 3.3: Merchant names across two scripts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb)
 - **Session 4: A data contract**
   - Write a contract for a table in the Open Data Contract Standard
   - Compile its quality clauses to SQL checks
   - Tell a breaking schema change from a compatible one
-  - [Lab 3.4: A contract that rejects a breaking change (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D3_4_write_contract_prepared.ipynb)
+  - [Lab 3.4: A contract that rejects a breaking change (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb)
 
 ### Day 4: Pipelines for analysis
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day4.md
   - Find the hidden state that makes a notebook give different results
   - Write preparation steps as functions with explicit inputs and outputs
   - Show with a run log and a hash that two runs give the same table
-  - [Lab 4.1: Steps, a runner and a lock file (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D4_1_convert_preparation_notebook.ipynb)
+  - [Lab 4.1: Steps, a runner and a lock file (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
 - **Session 2: Gates in the pipeline**
   - Quarantine failing rows with the rule that caught them
   - Stop the pipeline on a blocking rule before anything is published
   - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
-  - [Lab 4.2: Quarantine and block (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D4_2_make_pipeline_quarantine.ipynb)
+  - [Lab 4.2: Quarantine and block (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
 - **Session 3: Tracing a changed figure**
   - Read run logs and lineage records to list what changed between two runs
   - Attribute a changed figure to each change by recomputing one change at a time
   - Write an incident note with root cause, affected outputs and correction
-  - [Lab 4.3: Why the August rate changed (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D4_3_use_run_logs.ipynb)
+  - [Lab 4.3: Why the August rate changed (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
 - **Session 4: Handing over prepared data**
   - Write the preparation section of a datasheet for a prepared table
   - Report agreement by language variety and the known limits
   - Check every number in the section against the run that produced it
-  - [Lab 4.4: The datasheet's preparation section (25 min)](https://sdaiaacademy.github.io/ds-311/labs/D4_4_write_preparation_section.ipynb)
+  - [Lab 4.4: The datasheet's preparation section (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -204,4 +204,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 2ec9f9c
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 26888d1

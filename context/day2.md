@@ -144,7 +144,7 @@ Lab 2.1 · 25 min
 
 Draw a 240-complaint golden set stratified by language variety and pre-label with a floor per stratum, compare its coverage with a random sample, and weight it back to the population.
 
-[D2_1_draw_stratified_golden.ipynb](https://sdaiaacademy.github.io/ds-311/labs/D2_1_draw_stratified_golden.ipynb)
+[D2_1_draw_stratified_golden.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_1_draw_stratified_golden.ipynb)
 
 - [ ] What a random sample of 240 misses (4 min)
 - [ ] Strata from what is known before labelling (6 min)
@@ -252,7 +252,7 @@ Lab 2.2 · 25 min
 
 Score six raters on the gold questions of a 2,000-item round with Wilson intervals, set a pass rule, and route every item to acceptance, adjudication or the restricted queue.
 
-[D2_2_set_gold_question.ipynb](https://sdaiaacademy.github.io/ds-311/labs/D2_2_set_gold_question.ipynb)
+[D2_2_set_gold_question.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_2_set_gold_question.ipynb)
 
 - [ ] Gold accuracy per rater, with an interval (6 min)
 - [ ] A pass rule with a minimum count (5 min)
@@ -361,7 +361,7 @@ Lab 2.3 · 25 min
 
 Track gold accuracy per rater over ten days, flag the rater who drifts against their own baseline, tell drift from steady low accuracy, and check distressing-content minutes against the guideline.
 
-[D2_3_find_drifting_rater.ipynb](https://sdaiaacademy.github.io/ds-311/labs/D2_3_find_drifting_rater.ipynb)
+[D2_3_find_drifting_rater.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_3_find_drifting_rater.ipynb)
 
 - [ ] Gold accuracy by rater and day (5 min)
 - [ ] A drift rule against each rater's own baseline (8 min)
@@ -479,7 +479,7 @@ Lab 2.4 · 25 min
 
 Mask and classify complaints before any model call, pre-label the masked ones through a chat-completions endpoint, and compare cost per accepted label and error across double, audited single and model-assisted labelling.
 
-[D2_4_compare_cost_per.ipynb](https://sdaiaacademy.github.io/ds-311/labs/D2_4_compare_cost_per.ipynb)
+[D2_4_compare_cost_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb)
 
 - [ ] Mask personal data; classify what may leave (7 min)
 - [ ] Pre-label masked complaints through the endpoint (5 min)
