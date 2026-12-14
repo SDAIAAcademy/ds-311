@@ -7,12 +7,12 @@
   <div class="kicker">The course at a glance</div>
   <h2>Four days build the table an analysis depends on</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Labels</h4><p class="small mb0">A guideline, a pilot, agreement, adjudication and a revision.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Operations</h4><p class="small mb0">A golden set, gold checks, review queues, drift and cost.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Rules</h4><p class="small mb0">Profiles, severity rules, merchant matching and a contract.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Pipelines</h4><p class="small mb0">Steps, gates, lineage, a changed figure and a datasheet.</p></div>
+    <div class="card c-teal"><h4>Day 1 · Labels</h4><p class="small mb0">A guideline, a pilot, agreement and a revision.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Operations</h4><p class="small mb0">Gold checks, review queues, drift and cost.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Rules</h4><p class="small mb0">Owned rules, a schema at read, monitors and a contract.</p></div>
+    <div class="card c-purple"><h4>Day 4 · Pipelines</h4><p class="small mb0">Gates, late sources, lineage and a datasheet.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> A labelled, quality-gated table for a second case, in a public repository, reviewed live while the assessor seeds a defect.</div>
+  <div class="callout tip mt"><b>Day 5 · Capstone.</b> A labelled, quality-gated table for a second case, reviewed live while the assessor seeds a defect.</div>
   <aside class="notes"><p>One sentence per day. The capstone rubric has five criteria: guideline and agreement 25, rules and contract 25, pipeline 25, incident handling 15, reproducibility 10. Each day builds one or two of them; say so now so participants keep their lab outputs.</p></aside>
 </section>
 
@@ -20,18 +20,18 @@
   <div class="kicker">How this course works</div>
   <h2>Every claim about the data is measured before it is trusted</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Labels are measurements</h4><p class="small mb0">They have a construct, an instrument and an error, like any other measurement.</p></div>
-    <div class="card c-teal"><h4>Rules have owners</h4><p class="small mb0">A threshold is a business decision someone signs, not a default in a library.</p></div>
-    <div class="card c-coral"><h4>Runs leave evidence</h4><p class="small mb0">Run logs and lineage answer "why did this number change" without guessing.</p></div>
+    <div class="card c-navy"><h4>Labels are measurements</h4><p class="small mb0">A construct, an instrument and an error.</p></div>
+    <div class="card c-teal"><h4>Rules have owners</h4><p class="small mb0">A threshold is a decision someone signs, not a library default.</p></div>
+    <div class="card c-coral"><h4>Runs leave evidence</h4><p class="small mb0">Run logs and lineage explain a changed number.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised check and for the first lab of Day 1 and Day 3. In the other labs an assistant may explain an error but not write the guideline or the rules. In the capstone anything goes, and model pre-labels are always checked by a person.</div>
-  <aside class="notes"><p>Say the AI policy and why: Lab 1.1 needs your own disagreements as evidence, and Lab 3.1 needs you to read a profile without help, which is what the supervised check and the live review ask. The policy comes from the catalog entry, not from the trainer.</p></aside>
+  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write the guideline or the rules.</div>
+  <aside class="notes"><p>In the capstone anything goes, and model pre-labels are always checked by a person. Say the AI policy and why: Lab 1.1 needs your own disagreements as evidence, and Lab 3.1 needs you to read a profile without help, which is what the supervised check and the live review ask. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="bayyin-office">
   <div class="kicker">One case study all week</div>
   <h2>Bayyin Consumer Protection Office and its complaints</h2>
-  <p class="lead">A fictional regulator with 30,000 synthetic complaints in Arabic and English. Its analysts publish a monthly complaint rate per 100,000 residents by region.</p>
+  <p class="lead">A fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.</p>
   <div class="cols cols-4 gap-s mt-s">
     <div class="card c-teal flat"><h4>Head of market monitoring</h4><p class="small mb0">Owns the monthly rate.</p></div>
     <div class="card c-cyan flat"><h4>Labelling lead</h4><p class="small mb0">Also the adjudicator.</p></div>
@@ -46,14 +46,14 @@
   <h2>Four kinds of data, one seed</h2>
   <table class="t small">
     <tr><th>Data</th><th>Size</th><th>Used on</th></tr>
-    <tr><td>Complaint texts in MSA, Gulf dialect, English and mixed</td><td class="num">30,000</td><td>Days 1 and 2</td></tr>
+    <tr><td>Complaint texts in four language varieties</td><td class="num">30,000</td><td>Days 1 and 2</td></tr>
     <tr><td>Pilot labels: three raters, two rounds</td><td class="num">300 x 3 x 2</td><td>Day 1</td></tr>
-    <tr><td>An operations round: six raters over ten days</td><td class="num">2,986 labels</td><td>Day 2</td></tr>
+    <tr><td>Six raters over ten days</td><td class="num">2,986 labels</td><td>Day 2</td></tr>
     <tr><td>Four source tables with seeded defects</td><td class="num">30,300 rows</td><td>Days 3 and 4</td></tr>
     <tr><td>Two pipeline runs with lineage records</td><td class="num">2 runs</td><td>Day 4</td></tr>
   </table>
-  <p class="small mt-s">About 18% of the texts carry planted personal data (phone numbers, e-mail addresses, ID numbers, IBANs). It is masked before any model call on Day 2.</p>
-  <aside class="notes"><p>Numbers come from labs/data/reference/summary.json, written by the generator. The personal data is invented but realistic in form, which is the point: masking on Day 2 has to catch it, including phone numbers written in Arabic-Indic digits.</p></aside>
+  <p class="small mt-s">About 18% of the texts carry planted personal data, masked before any model call on Day 2.</p>
+  <aside class="notes"><p>Numbers come from labs/data/reference/summary.json, written by the generator. The planted personal data covers phone numbers, e-mail addresses, ID numbers and IBANs. It is invented but realistic in form, which is the point: masking on Day 2 has to catch it, including phone numbers written in Arabic-Indic digits.</p></aside>
 </section>
 
 <section class="slide" data-label="Setup" id="setup-check">
@@ -61,9 +61,9 @@
   <h2>Clone, sync, run the setup check</h2>
   <div class="cols cols-2">
     <ol class="bullets">
-      <li>Every lab starts from a <b>supplied reference state</b>: a file in <code>labs/data/</code>. No lab needs an earlier one.</li>
-      <li>Run <code>00_setup_check.ipynb</code> once. It imports every package and reads one file of each kind.</li>
-      <li>One lab on Day 2 calls a free hosted model. Without a key it runs on a scripted stand-in.</li>
+      <li>Every lab starts from a <b>supplied state</b> in <code>labs/data/</code>; no lab needs an earlier one.</li>
+      <li>Run <code>00_setup_check.ipynb</code> once.</li>
+      <li>One Day 2 lab can call a free hosted model; without a key it uses a scripted stand-in.</li>
     </ol>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-311
 cd ds-311/labs
@@ -86,7 +86,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-cyan"><h4>Instrument</h4><p class="small mb0">A person reading text under a guideline. Change the guideline and you change the instrument.</p></div>
     <div class="card c-coral"><h4>Error</h4><p class="small mb0">Two people reading the same complaint give different labels. That spread is measurable.</p></div>
   </div>
-  <div class="callout tip mt"><b>So.</b> A complaint rate by category is only as reliable as the labels under it. The analyst who publishes it owns that reliability.</div>
+  <div class="callout tip mt"><b>So.</b> A rate by category is only as reliable as the labels under it.</div>
   <aside class="notes"><p>Draw the parallel with a thermometer: a construct (temperature), an instrument, and an error you can estimate by measuring twice. Labels work the same way, and almost nobody measures them twice. That is what Day 1 does.</p></aside>
 </section>
 
@@ -102,7 +102,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>4 · Action</b>inspection, warning, public notice</div>
   </div>
-  <p class="small mt">If raters split REFUND and DEFECT differently from month to month, a rise in refund refusals can be a change of raters, not of merchants.</p>
+  <p class="small mt">If raters split REFUND and DEFECT differently each month, a rise in refusals can be a change of raters, not merchants.</p>
   <aside class="notes"><p>Ask the room for a decision at their own organisation that rests on labels someone else made. Common answers: ticket categories, survey codes, document types. The question to keep: would two of your colleagues label it the same way?</p></aside>
 </section>
 
@@ -133,7 +133,7 @@ uv run jupyter lab</code></pre>
       <div class="card c-coral flat"><h4>Rater who says REFUND</h4><p class="small mb0">Measured "what did the merchant refuse".</p></div>
     </div>
   </div>
-  <div class="callout note small mt"><b>Neither rater is careless.</b> The schema has not said which question the label answers.</div>
+  <div class="callout note small mt"><b>Neither is careless.</b> The schema never said which question the label answers.</div>
   <aside class="notes"><p>Read the complaint aloud and translate: "I bought a wardrobe from Al-Faris Furniture Ltd. It broke after 5 days. I asked for my money and they refused." This is pilot item C103462: in round 1, R1 and R2 said DEFECT and R3 said REFUND. Guideline v1.1 says REFUND, so the majority was wrong; Session 4 comes back to it.</p></aside>
 </section>
 
@@ -143,8 +143,8 @@ uv run jupyter lab</code></pre>
   <ul class="bullets">
     <li><b>Random</b> disagreement: tiredness, a misread word. It spreads over every pair of categories.</li>
     <li><b>Systematic</b> disagreement: two readings of the schema. It piles up on one pair, such as DEFECT and REFUND.</li>
-    <li>Systematic splits are fixed by the <b>guideline</b>; random ones by training, workload and checks.</li>
-    <li>Some items are genuinely ambiguous: record them as edge cases rather than forcing a vote.</li>
+    <li>The <b>guideline</b> fixes systematic splits; training and checks fix random ones.</li>
+    <li>Genuinely ambiguous items become edge cases, not votes.</li>
   </ul>
   <aside class="notes"><p>This distinction organises the whole day. Session 2 attacks systematic splits with a guideline, Session 3 measures how much is left, Session 4 adjudicates and revises. Day 2 handles the random kind with gold questions and workload limits.</p></aside>
 </section>
@@ -162,7 +162,7 @@ uv run jupyter lab</code></pre>
     </div>
     <div class="stack">
       <div class="stat"><div class="big">0.68 to 0.85</div><div class="lbl">pairwise percent agreement</div></div>
-      <p class="small">Pairs of people who disagreed, counted by the two categories they gave.</p>
+      <p class="small">Disagreeing pairs, by the two categories given.</p>
     </div>
   </div>
   <aside class="notes"><p>These are the numbers from the solution run of Lab 1.1, where the supplied example colleague stands in for a participant. The room's own numbers will differ; collect two or three on the board after the lab and compare the top pair. It is almost always DEFECT and REFUND, or AD and PRICE.</p></aside>
@@ -172,11 +172,10 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Where labelling happens</div>
   <h2>The tool records labels; it does not define them</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Annotation platforms</h4><p class="small mb0">Label Studio, Argilla: queues, several raters per item, export with rater ids.</p></div>
-    <div class="card c-cyan"><h4>A locked spreadsheet</h4><p class="small mb0">Validation lists for the codes, protected columns, one sheet per rater.</p></div>
+    <div class="card c-teal"><h4>Annotation platforms</h4><p class="small mb0">Label Studio, Argilla: queues, several raters per item.</p></div>
+    <div class="card c-cyan"><h4>A locked spreadsheet</h4><p class="small mb0">Validation lists, protected columns, one sheet per rater.</p></div>
     <div class="card c-coral"><h4>What all need</h4><p class="small mb0">Rater id, item id, guideline version and time spent on every label.</p></div>
   </div>
-  <p class="small mt">This week's labs use files with those four fields, so every number can be recomputed on a laptop.</p>
   <aside class="notes"><p>Tool names are examples, not endorsements; check versions before a cohort (Label Studio and Argilla both released new versions in 2026). Whatever the tool, insist on the export carrying the guideline version: without it, round 1 and round 2 cannot be compared.</p></aside>
 </section>
 
@@ -191,7 +190,7 @@ uv run jupyter lab</code></pre>
       <div class="opt" data-why="Blames the instrument's users when the instrument itself is ambiguous">One rater needs retraining on the six codes</div>
       <div class="opt" data-why="Confuses the size of a sample with the pattern inside it">The pilot is too small to show anything</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Random error spreads over many pairs. A pile on one pair is two readings of the schema, which a guideline rule fixes.</div>
+    <div class="callout tip why"><b>Why.</b> Random error spreads over many pairs; a pile on one pair is two readings of the schema.</div>
   </div>
   <aside class="notes"><p>Answer: A. If many choose C, ask whether one rater could produce 70% of all splits on one pair while the other two agree with each other: check the pattern by rater before blaming one.</p></aside>
 </section>
@@ -211,8 +210,8 @@ uv run jupyter lab</code></pre>
     <div class="card c-cyan"><h4>Decision rules</h4><p class="small mb0">An order that resolves every overlap to one label.</p></div>
     <div class="card c-coral"><h4>Edge cases</h4><p class="small mb0">Decided examples raters can match against.</p></div>
     <div class="card c-purple"><h4>Language notes</h4><p class="small mb0">Dialect words and code-switching that signal a fact.</p></div>
-    <div class="card c-amber"><h4>Wellbeing</h4><p class="small mb0">Who labels distressing content, and for how long.</p></div>
-    <div class="card c-navy"><h4>Version and change log</h4><p class="small mb0">Every label records the version it was made under.</p></div>
+    <div class="card c-amber"><h4>Wellbeing</h4><p class="small mb0">Who labels distressing content.</p></div>
+    <div class="card c-navy"><h4>Version and change log</h4><p class="small mb0">Each label records its version.</p></div>
   </div>
   <aside class="notes"><p>Lab 1.2 writes all six parts as data, renders them to Markdown and lints them. Ask the room which part their own organisation's coding instructions usually lack: it is almost always the decision rules and the change log.</p></aside>
 </section>
@@ -257,8 +256,8 @@ uv run jupyter lab</code></pre>
         return "DEFECT"
     ...</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Facts, not words</h4><p class="small mb0">Ten yes-or-no facts a reader takes from the text, in any language.</p></div>
-      <div class="card c-coral flat"><h4>A test set</h4><p class="small mb0">Twelve edge cases the labelling lead already decided. All twelve must pass.</p></div>
+      <div class="card c-teal flat"><h4>Facts, not words</h4><p class="small mb0">Ten yes-or-no facts read from the text, in any language.</p></div>
+      <div class="card c-coral flat"><h4>A test set</h4><p class="small mb0">Twelve decided edge cases; all must pass.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Separating reading (facts) from deciding (rules) is what makes adjudication in Session 4 fast: an adjudicator who agrees on the facts must agree on the label. Edge case E08 (warranty repair refused and refund refused) is the one participants most often get wrong when they put the refund rule first.</p></aside>
@@ -285,10 +284,10 @@ uv run jupyter lab</code></pre>
     <ul class="bullets">
       <li>About 3% of complaints describe threats or abuse by a merchant's staff.</li>
       <li>Only raters who opted in and were briefed label them.</li>
-      <li>A daily limit, 60 minutes at Bayyin, and a break after every 20.</li>
-      <li>A risk to someone's safety goes to the duty officer the same day.</li>
+      <li>A daily limit of 60 minutes, with a break after every 20.</li>
+      <li>A safety risk goes to the duty officer the same day.</li>
     </ul>
-    <div class="card c-purple"><h4>Why in the guideline</h4><p class="small mb0">A limit nobody wrote down cannot be enforced or checked. On Day 2 you check it from the workload log.</p></div>
+    <div class="card c-purple"><h4>Why in the guideline</h4><p class="small mb0">An unwritten limit cannot be checked. Day 2 checks it from the workload log.</p></div>
   </div>
   <aside class="notes"><p>The 60-minute limit is Bayyin's choice in this case, not a standard; say so. The catalog entry asks that the guideline record who may label distressing content and for how long. Lab 2.3 finds a rater who went past it on one day.</p></aside>
 </section>
@@ -303,7 +302,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>v1.1</b>revised from adjudication: Lab 1.4, pilot round 2</div>
   </div>
-  <div class="callout tip mt"><b>Rule of thumb.</b> A change that alters what a label means needs a new version; old labels are re-checked or flagged, never silently mixed.</div>
+  <div class="callout tip mt"><b>Rule of thumb.</b> A change in meaning needs a new version; old labels are re-checked or flagged, never silently mixed.</div>
   <aside class="notes"><p>Version numbers make before-and-after comparisons possible: round 1 against round 2 in Session 4, and on Day 4 the datasheet states which version the prepared table's labels used.</p></aside>
 </section>
 
@@ -318,7 +317,7 @@ uv run jupyter lab</code></pre>
       <div class="opt" data-ok>WARRANTY, because rule 1 applies first</div>
       <div class="opt" data-why="Thinks two applicable rules mean the case is outside the schema">None: it must go to adjudication</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The rules are applied in order and the first that applies decides: a repair refused under warranty is WARRANTY whatever else the complaint says.</div>
+    <div class="callout tip why"><b>Why.</b> The first rule that applies decides: a repair refused under warranty is WARRANTY.</div>
   </div>
   <aside class="notes"><p>Answer: C. This is edge case E08 of the lab. Option D is a good instinct for genuinely new cases, but here the guideline already decides; adjudication is for cases the rules do not settle or raters misread.</p></aside>
 </section>
@@ -338,7 +337,7 @@ uv run jupyter lab</code></pre>
     <div class="stat"><div class="big">0.65 to 0.70</div><div class="lbl">agreement of each pair</div></div>
     <div class="stat"><div class="big">0.20</div><div class="lbl">pair agreement expected by chance</div></div>
   </div>
-  <p class="small mt">Chance agreement for two raters is the sum over categories of p<sub>a</sub>(c) x p<sub>b</sub>(c): how often they would match if each labelled at random with their own frequencies.</p>
+  <p class="small mt">Chance agreement for two raters: the sum over categories of p<sub>a</sub>(c) x p<sub>b</sub>(c), each labelling at random with their own frequencies.</p>
   <aside class="notes"><p>Numbers from the solution run of Lab 1.3 on the 300 pilot complaints, round 1. With six categories of similar size, chance is low (0.20). With one dominant category it can be 0.8 or more, and a high percent agreement means almost nothing. That is the next slide.</p></aside>
 </section>
 
@@ -351,7 +350,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Observed agreement</td><td class="num" colspan="2">0.90</td></tr>
     <tr class="hl"><td>Kappa</td><td class="num" colspan="2">(0.90 - 0.82) / (1 - 0.82) = 0.44</td></tr>
   </table>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A rare category such as WARRANTY looks reliable on percent agreement because both raters almost always say "no".</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A rare category such as WARRANTY looks reliable because both raters almost always say "no".</div>
   <aside class="notes"><p>Worked arithmetic, not a lab number. The opposite effect also exists (the kappa paradoxes: high agreement with low kappa when prevalence is skewed); Artstein and Poesio's survey discusses both. The fix is to report the chance-corrected figure and the prevalence together.</p><p>Sources: Artstein and Poesio, Inter-Coder Agreement for Computational Linguistics (2008).</p></aside>
 </section>
 
@@ -385,7 +384,7 @@ uv run jupyter lab</code></pre>
     </ol>
     <div class="stack">
       <div class="stat"><div class="big">0.594</div><div class="lbl">alpha, round 1, three raters, 300 complaints</div></div>
-      <div class="card c-teal flat"><p class="small mb0">A rater who skipped twenty complaints changes it only to 0.591: alpha uses whatever labels each item has.</p></div>
+      <div class="card c-teal flat"><p class="small mb0">With twenty labels missing it is 0.591: alpha uses the labels each item has.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Walk through the four steps on the matrix from the lab. Alpha for nominal data is close to Fleiss' kappa for complete data, and it handles missing labels and other scales (ordinal, interval) with a different distance. The stretch of Lab 1.3 shows the missing-label case.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
@@ -441,7 +440,7 @@ uv run jupyter lab</code></pre>
     <li>Alpha by category, with the number of labels each rests on.</li>
     <li>Alpha by rater pair or with each rater left out, to find one reader who differs.</li>
     <li>Alpha by language variety.</li>
-    <li>The guideline version, the raters and the sample it was measured on.</li>
+    <li>The guideline version, raters and sample.</li>
   </ul>
   <aside class="notes"><p>There is no universal threshold. Krippendorff suggests relying on data with alpha of 0.8 or more and drawing tentative conclusions from 0.667 upwards; Bayyin's labelling lead sets her own threshold per use, which is the defensible practice. Avoid quoting a threshold without its source.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
 </section>
@@ -457,7 +456,7 @@ uv run jupyter lab</code></pre>
       <div class="opt" data-why="Assumes more raters fixes a measure that is misleading by construction">Add a third rater and recompute percent agreement</div>
       <div class="opt" data-why="Drops the rare category instead of measuring it, losing the cases analysts need">Merge WARRANTY into DEFECT to raise agreement</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> When both say "no" 97% of the time, chance agreement is about 94%; only a chance-corrected figure on enough WARRANTY labels shows whether they agree on the rare cases.</div>
+    <div class="callout tip why"><b>Why.</b> When both say "no" 97% of the time, chance agreement is about 94%; only a chance-corrected figure on enough WARRANTY labels shows agreement on the rare cases.</div>
   </div>
   <aside class="notes"><p>Answer: B. Chance agreement here is 0.97 x 0.97 + 0.03 x 0.03, about 0.94. Option D is tempting and sometimes right, but it is a decision about the construct, made with the head of market monitoring, who uses the WARRANTY figure, not a way to improve a statistic.</p></aside>
 </section>
@@ -476,7 +475,7 @@ uv run jupyter lab</code></pre>
     <div class="stat"><div class="big">8 of 28</div><div class="lbl">majorities in the 30 disagreements that the adjudicator overturned</div></div>
     <ul class="bullets">
       <li>Two raters who share a misreading outvote the one who read the rule.</li>
-      <li>A vote has no reason attached, so it teaches the guideline nothing.</li>
+      <li>A vote has no reason, so it teaches the guideline nothing.</li>
       <li>Adjudication applies the guideline, and records why.</li>
     </ul>
   </div>
@@ -504,7 +503,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-cyan"><h4>MISREAD</h4><p class="small mb0">A rater missed a fact, often in dialect or mixed text. The language notes may need a line.</p></div>
     <div class="card c-coral"><h4>DEFINITION</h4><p class="small mb0">The definition did not cover the case. The guideline must change.</p></div>
   </div>
-  <p class="small mt">Counted over the 30 disagreements, the codes say which part of the guideline to revise.</p>
+  <p class="small mt">Counted over 30 disagreements, the codes say what to revise.</p>
   <aside class="notes"><p>Reason codes turn adjudication into evidence. In the solution run the counts were dominated by RULE_ORDER, then MISREAD, with a few DEFINITION cases around WARRANTY; the room's counts depend on their own adjudication function.</p></aside>
 </section>
 
@@ -560,7 +559,7 @@ uv run jupyter lab</code></pre>
       <div class="opt" data-why="Changes the rule from opinion, with no count to test it against in round 2">"Rule 5 restated because AD seems clearer than PRICE"</div>
       <div class="opt" data-ok>"Rule 2 example added: broken and refund refused is REFUND (split 5 of 30)"</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> An acceptable entry changes something a rater applies and cites the measured disagreement, so round 2 can show whether it worked.</div>
+    <div class="callout tip why"><b>Why.</b> It changes something a rater applies and cites the measured split, so round 2 can test it.</div>
   </div>
   <aside class="notes"><p>Answer: D. B is the most common wrong choice: it has a count but no change to the instrument. Asking raters to "take more care" fixes random error at best, and the split here was systematic.</p></aside>
 </section>
@@ -573,7 +572,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Labels are measurements</h4><p class="small mb0">A construct, an instrument and an error. Measure the error twice before trusting a figure.</p></div>
+    <div class="card c-teal"><h4>Labels are measurements</h4><p class="small mb0">Measure their error before trusting a figure.</p></div>
     <div class="card c-coral"><h4>Correct for chance</h4><p class="small mb0">Report alpha with an interval, by category and by language, not percent agreement alone.</p></div>
     <div class="card c-purple"><h4>Revise with evidence</h4><p class="small mb0">Adjudicate with reasons; tie each change to a count; measure again.</p></div>
   </div>
@@ -583,6 +582,6 @@ uv run jupyter lab</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Golden sets and labelling operations</h2>
-  <p class="lead">Keep guideline v1.1 and your agreement report. Tomorrow: a golden set, gold checks over six raters, a drifting rater, and the cost of each labelling design.</p>
+  <p class="lead">Keep guideline v1.1 and your agreement report. Tomorrow: gold checks over six raters, a drifting rater, and the cost of each design.</p>
   <aside class="notes"><p>For Lab 2.4, participants who want a live model call create a free OpenRouter key tonight and put it in labs/.env as OPENROUTER_API_KEY. Without one, the lab runs on the scripted stand-in and says so.</p></aside>
 </section>
