@@ -624,7 +624,8 @@ def main() -> None:
     defects["D9_registry_duplicate"] = [d["merchant_id"] for d in dup_reg]
     wj(REF / "seeded_defects.json", {k: dict(count=len(v), examples=v[:5]) for k, v in defects.items()})
 
-    # Lab 3.3: 600 raw merchant names, 300 of them labelled
+    # The merchant-matching lab of earlier editions drew 600 raw names here. Matching is taught in DS-202
+    # and the files are no longer written, but the draws stay so that every later file keeps its bytes.
     raw = []
     for k in range(560):
         m = rng.choice(merchants)
@@ -633,10 +634,6 @@ def main() -> None:
         u = UNKNOWN[k % len(UNKNOWN)]
         raw.append(dict(raw_id=f"N{561 + k:04d}", name_raw=u[0] if k % 2 else u[1], truth="NONE"))
     rng.shuffle(raw)
-    wr(DATA / "matching" / "merchant_raw.csv", [dict(raw_id=r["raw_id"], name_raw=r["name_raw"]) for r in raw])
-    lab = [r for r in raw if r["truth"] == "NONE"][:30] + [r for r in raw if r["truth"] != "NONE"][:270]
-    lab.sort(key=lambda r: r["raw_id"])
-    wr(DATA / "matching" / "labelled_300.csv", [dict(raw_id=r["raw_id"], name_raw=r["name_raw"], merchant_id=r["truth"]) for r in lab])
 
     # ---------------- Day 4: two refreshes and their lineage, built from the clean extract
     late = []
@@ -745,6 +742,20 @@ def main() -> None:
                  new_dedupe_key=dict(n=n3, rate=r3_), run_b=dict(n=nb, rate=rb), corrected=dict(n=nc, rate=rc))
     wj(REF / "d4_3_attribution.json", steps)
 
+    # ---------------- Lab 3.3: the September 2026 delivery, for profile monitoring
+    # Its own random stream (seed 311 + 33), so nothing above changes. Three unknown defects, none of
+    # which fails a rule: the portal app release of 8 September stops sending the merchant id and
+    # starts the category list on DELIVERY; the call-centre export stops after 19 September.
+    mon = monitoring_delivery(random.Random(SEED + 33), clean)
+    wr(DATA / "monitoring" / "delivery_2026_09.csv.gz", mon, ex_fields, gz=True)
+    wr(DATA / "monitoring" / "upstream_changes.csv", [
+        dict(change_date="2026-08-18", system="regions service", change="population table 2026.2 published", announced_by="Data engineer"),
+        dict(change_date="2026-09-08", system="portal app 5.0", change="new merchant search screen; category list reordered", announced_by="Portal product owner"),
+        dict(change_date="2026-09-14", system="web form", change="help text of the amount field reworded", announced_by="Portal product owner"),
+        dict(change_date="2026-09-20", system="call-centre system", change="nightly export job moved to a new server", announced_by="Call-centre systems lead"),
+        dict(change_date="2026-09-27", system="case-action log", change="officer screen colours changed", announced_by="Case management lead"),
+    ])
+
     # ---------------- reference results for the safety nets and the answer key
     def labels_of(rows):
         return [[r["R1"], r["R2"], r["R3"]] for r in rows]
@@ -758,6 +769,39 @@ def main() -> None:
         r04_aug=steps))
     print("corpus", len(corpus), "| pilot", len(pilot), "| ops rows", len(ops), "| extract", len(clean), "->", len(seeded))
     print("R04 August:", json.dumps(steps))
+
+
+def monitoring_delivery(rng: random.Random, clean: list[dict]) -> list[dict]:
+    """The September 2026 delivery: rows drawn from the summer months of the clean extract, given
+    September dates, with the three upstream changes applied. Every row passes the rules of Lab 3.2."""
+    sizes = {"app": 1104, "web": 752, "call_centre": 458, "email": 251}
+    release, cc_stop, extract_day = date(2026, 9, 8), date(2026, 9, 19), date(2026, 10, 4)
+    templates = defaultdict(list)
+    for r in clean:
+        if r["received_date"] >= "2026-06-01" and r["region_code"] != "R04":
+            templates[r["channel"]].append(r)
+    out = []
+    for ch in sorted(sizes):
+        for _ in range(sizes[ch]):
+            t = rng.choice(templates[ch])
+            d = date(2026, 9, rng.randint(1, 30))
+            mref = t["merchant_ref"]
+            if ch == "app" and d >= release and rng.random() < 0.92:
+                mref = ""  # the new search screen sends the typed name only
+            cat = t["category_code"]
+            if ch == "app" and d >= release and rng.random() < 0.30:
+                cat = "DELIVERY"
+            status, closed = t["status"], ""
+            if status == "closed":
+                room = (extract_day - d).days
+                closed = (d + timedelta(days=rng.randint(1, max(1, min(40, room))))).isoformat()
+            if ch == "call_centre" and d > cc_stop:
+                continue  # not in this delivery: the export stopped
+            out.append(dict(t, received_date=d.isoformat(), merchant_ref=mref, category_code=cat, status=status, closed_date=closed))
+    out.sort(key=lambda r: (r["received_date"], r["channel"], r["complaint_id"]))
+    for k, r in enumerate(out):
+        r["complaint_id"] = f"C{600001 + k}"
+    return out
 
 
 if __name__ == "__main__":

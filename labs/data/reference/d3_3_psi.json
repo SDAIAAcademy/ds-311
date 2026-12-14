@@ -1,0 +1,22 @@
+[
+ {
+  "channel":"app",
+  "psi_september":0.1639,
+  "largest_normal_month":0.0202
+ },
+ {
+  "channel":"web",
+  "psi_september":0.0106,
+  "largest_normal_month":0.0236
+ },
+ {
+  "channel":"call_centre",
+  "psi_september":0.0115,
+  "largest_normal_month":0.0216
+ },
+ {
+  "channel":"email",
+  "psi_september":0.0204,
+  "largest_normal_month":0.0319
+ }
+]
