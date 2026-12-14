@@ -37,9 +37,9 @@
   <aside class="notes"><p>The extract is synthetic and seeded with nine kinds of defect. Participants do not see the list of defects until Lab 3.2: in Lab 3.1 they find them from the profile. The figure at stake: complaints per 100,000 residents, by region and month.</p></aside>
 </section>
 
-<section class="slide" data-label="Six dimensions" id="six-dimensions" data-lo="LO4">
-  <div class="kicker">The NDMO Data Quality domain</div>
-  <h2>Six dimensions organise what a profile can show</h2>
+<section class="slide" data-label="Recall" id="six-dimensions" data-lo="LO4">
+  <div class="kicker">Recall from DS-202 and DS-203</div>
+  <h2>You can profile a table and write a check per dimension; today each check gets an owner</h2>
   <table class="t small">
     <tr><th>Dimension</th><th>The question</th><th>In Bayyin's extract</th></tr>
     <tr><td>Completeness</td><td>Is the value there?</td><td>Region empty on 414 complaints</td></tr>
@@ -49,12 +49,13 @@
     <tr><td>Accuracy</td><td>Is the value true?</td><td>Amounts of SAR 694,783</td></tr>
     <tr><td>Timeliness</td><td>Is it recent enough?</td><td>Newest complaint against the extract date</td></tr>
   </table>
-  <aside class="notes"><p>The six are the dimensions named in the NDMO Data Management and Personal Data Protection Standards' Data Quality domain; DS-202 already wrote type, range, uniqueness and completeness rules from a data dictionary and matched names at three thresholds: treat this as a recap. What is new here is the owner, the threshold and the severity of each rule, accuracy and timeliness, and rules that run inside a pipeline every month. Point out that accuracy is the hardest: it needs a reference outside the table.</p></aside>
+  <p class="small mt-s"><b>New in DS-311:</b> an owner, a threshold and a severity for each rule, defects that live in a batch rather than a row, and rules that run inside a pipeline every month.</p>
+  <aside class="notes"><p>This is the only recap slide. The six are the dimensions named in the NDMO Data Management and Personal Data Protection Standards' Data Quality domain. DS-203 profiled one table to understand it; DS-202 wrote checks from a data dictionary, checked fields and sources against each other, matched names without a clean key and built golden records. Do not reteach any of it: if someone has not met cross-field checks or matching, point them to DS-202. Accuracy is the hardest dimension: it needs a reference outside the table.</p></aside>
 </section>
 
 <section class="slide" data-label="Load as text" id="profile-as-text" data-lo="LO4">
   <div class="kicker">Lab 3.1, before any rule</div>
-  <h2>Profile the values as they arrived, loaded as text</h2>
+  <h2>Profile all four tables as they arrived, loaded as text</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="profile(table)"><code class="language-sql">SELECT count(*) FILTER (WHERE c IS NULL
                          OR trim(c) = '') AS empty,
@@ -65,10 +66,10 @@
 FROM complaints</code></pre>
     <div class="stack">
       <div class="card c-teal flat"><h4>Why text</h4><p class="small mb0">A typed load turns "warranty" or "2027-06-25" into an error or a NULL before anyone sees it.</p></div>
-      <div class="card c-coral flat"><h4>AI-off</h4><p class="small mb0">Lab 3.1 is done without an assistant: reading a profile is the skill.</p></div>
+      <div class="card c-coral flat"><h4>Across tables</h4><p class="small mb0">An orphan action or a region missing from the regions table shows only when two profiles are read together.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>DuckDB reads the gzip CSVs directly; all_varchar keeps every value as written. The profile is one row per column: empty, distinct, min, max, most common, and numeric min and max where the cast works. Ask: which column would you look at first, and why?</p></aside>
+  <aside class="notes"><p>Lab 3.1 is AI-off: reading a profile is the skill. DuckDB reads the gzip CSVs directly; all_varchar keeps every value as written. The profile is one row per column: empty, distinct, min, max, most common, and numeric min and max where the cast works. Session 2 shows the other way, a schema declared at read with a reject table. Ask: which column would you look at first, and why?</p></aside>
 </section>
 
 <section class="slide" data-label="What it shows" id="profile-findings" data-lo="LO4">
@@ -199,27 +200,39 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <div class="card c-coral"><h4>On the clean extract</h4><p class="small mb0">The same eleven rules on the same month without defects: no rule fails a single row.</p></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> A rule that fires on good data trains people to ignore it, and then to switch it off.</div>
-  <aside class="notes"><p>The trainer's list of seeded defects is in data/reference/seeded_defects.json. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. That is the next session.</p></aside>
+  <aside class="notes"><p>The trainer's list of seeded defects is in data/reference/seeded_defects.json. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. The pipeline's dedupe step removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.</p></aside>
 </section>
 
-<section class="slide" data-label="Frameworks" id="pandera" data-lo="LO4">
-  <div class="kicker">The same checks in a framework</div>
-  <h2>A validation library expresses the same rules as a schema</h2>
+<section class="slide" data-label="Schema at read" id="schema-at-read" data-lo="LO4">
+  <div class="kicker">Stretch of Lab 3.2: the other way to load</div>
+  <h2>Declare the types at read, and keep the rows that do not fit in a reject table</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Pandera, stretch of Lab 3.2"><code class="language-python">pa.DataFrameSchema({
-  "complaint_id": pa.Column(str, unique=True),
-  "category_code": pa.Column(str,
-      pa.Check.isin(SIX)),
-  "amount_sar": pa.Column(float,
-      pa.Check.le(50000), nullable=True),
-})</code></pre>
-    <ul class="bullets">
-      <li>Finds the same failures: 120 rows in duplicated ids, 170 codes, 619 amounts.</li>
-      <li>Keeps owners, severities and thresholds outside the schema: you still need them.</li>
-      <li>The SQL rules run where the data is; the schema runs where the DataFrame is.</li>
-    </ul>
+    <pre class="code s" data-file="schema at read, DuckDB"><code class="language-sql">SELECT * FROM read_csv('extract_v2.csv',
+  columns = {..., 'received_date': 'DATE',
+             'amount_sar': 'DECIMAL(12,2)', ...},
+  store_rejects = true,
+  rejects_table = 'rejects')</code></pre>
+    <table class="t small">
+      <tr><th>The app vendor's new export</th><th class="num">Rows</th></tr>
+      <tr><td>rows in the file</td><td class="num">30,000</td></tr>
+      <tr><td>loaded with their types</td><td class="num">29,726</td></tr>
+      <tr class="hl"><td>rejected: amount written "SAR 1,613.14"</td><td class="num">269</td></tr>
+      <tr class="hl"><td>rejected: date "2026-02-30"</td><td class="num">5</td></tr>
+    </table>
   </div>
-  <aside class="notes"><p>Pandera counts both copies of a duplicated id (120), the SQL rule counts the second copy only (60). Either is fine if the report says which. Frameworks such as Pandera, Great Expectations or Soda are worth using; none of them decides the owner or the threshold for you.</p></aside>
+  <p class="small mt-s">Each reject keeps its line, its column, the error and the raw line, so the producer can be shown exactly what broke.</p>
+  <aside class="notes"><p>Numbers from the stretch of Lab 3.2: one week of app amounts written as text with a currency prefix, and five impossible dates. The reject table is DuckDB's (store_rejects); Spark, Polars and most warehouses have an equivalent, sometimes called a bad-records path or an error table. Frameworks such as Pandera, Great Expectations or Soda declare the same expectations as a schema; none of them decides the owner or the threshold.</p></aside>
+</section>
+
+<section class="slide" data-label="Rejects as a rule" id="rejects-as-rule" data-lo="LO4">
+  <div class="kicker">Text and rules, or types and rejects?</div>
+  <h2>A silent cast turns a format change into missing values</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Text, then TRY_CAST</h4><p class="small mb0">The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.</p></div>
+    <div class="card c-teal"><h4>Typed at read, with rejects</h4><p class="small mb0">The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.</p></div>
+  </div>
+  <div class="callout tip mt"><b>At Bayyin.</b> Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.</div>
+  <aside class="notes"><p>Both ways are legitimate. Loading as text is right for profiling, where you want to see every value as it arrived (Lab 3.1). Typing at read is right for a production load, provided the rejects are counted and judged, never dropped. The common failure is the mix: text load, TRY_CAST, and no rule on the NULLs the cast creates.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -245,94 +258,145 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Two kinds" id="exact-vs-near" data-lo="LO4">
-  <div class="kicker">Duplicates</div>
-  <h2>An exact duplicate is an export fault; a resubmission is a person</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Exact duplicates: 60</h4><p class="small mb0">The same complaint id twice. The portal's export wrote a row again. Rule U01 quarantines the second copy.</p></div>
-    <div class="card c-coral"><h4>Resubmissions: 240</h4><p class="small mb0">A new id, the same customer, merchant and product, a day later: the complainant tried again. Each row is valid.</p></div>
+<section class="slide" data-label="Rules pass" id="rules-pass-september" data-lo="LO7">
+  <div class="kicker">The September 2026 delivery</div>
+  <h2>Every rule passes, and the delivery is still wrong</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">2,405</div><div class="lbl">complaints in the delivery of 5 October</div></div>
+    <div class="stat"><div class="big">9 of 9</div><div class="lbl">complaint rules of Lab 3.2 pass</div></div>
+    <div class="stat"><div class="big">0</div><div class="lbl">rows fail any rule</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A key too wide merges real repeat complaints; a key too narrow counts one problem twice. The choice of key changes the rate.</div>
-  <aside class="notes"><p>The pipeline drops a resubmission when the same customer, merchant name and product reappear within one day. Day 4 shows what happens to a region's rate when that key changes. Bayyin's customer key is a hash, never the national ID.</p></aside>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both suddenly become common.</div>
+  <aside class="notes"><p>Numbers from the Lab 3.3 run. The delivery has three real problems, which participants find in the lab: an app release on 8 September, a call-centre file that stops on 19 September, and one alert with no cause at all. Do not reveal them yet. Ask: what would you compare this month with?</p></aside>
 </section>
 
-<section class="slide" data-label="Many spellings" id="merchant-spellings" data-lo="LO4">
-  <div class="kicker">The merchant on a complaint</div>
-  <h2>One merchant, written a dozen ways</h2>
+<section class="slide" data-label="Profile" id="month-as-numbers" data-lo="LO7">
+  <div class="kicker">A profile you can compare</div>
+  <h2>Turn each month of each channel into the same eleven numbers</h2>
   <table class="t small">
-    <tr><th>As typed by the complainant</th><th>Registry</th></tr>
-    <tr><td class="ar">مؤسسة النور للإلكترونيات المحدودة</td><td>M1001</td></tr>
-    <tr><td>AL-NOOR ELECTRONICS CO.</td><td>M1001</td></tr>
-    <tr><td>Alnoor Elec.</td><td>M1001</td></tr>
-    <tr><td><span class="ar">النور</span> Electronics</td><td>M1001</td></tr>
-    <tr><td class="ar">شركة الفارسللأزياء المحدودة</td><td>M1130</td></tr>
+    <tr><th>Kind</th><th>Numbers</th><th>What a change can mean</th></tr>
+    <tr><td>Volume</td><td>rows</td><td>a file is late, cut short or sent twice</td></tr>
+    <tr><td>Missingness</td><td>empty share of merchant id, region, closed date</td><td>a form or an export stopped sending a field</td></tr>
+    <tr><td>Mix</td><td>share of each of the six categories</td><td>a default value, a new screen, a relabelling</td></tr>
+    <tr><td>Level</td><td>median amount</td><td>a unit or a currency changed</td></tr>
   </table>
-  <p class="small mt-s">600 raw names in the lab; 300 are labelled with the right registry id, or NONE.</p>
-  <aside class="notes"><p>About one complaint in five arrives without a merchant id. Market monitoring's per-merchant figures need the registry id. Names come in Arabic, Latin, mixed, with legal forms, abbreviations, missing spaces and typing errors.</p></aside>
+  <p class="small mt-s">Four channels give 44 numbers a month. Twelve normal months, September 2025 to August 2026, are the baseline.</p>
+  <aside class="notes"><p>DS-203 taught profiling one table to understand it. Here the profile becomes a time series that runs every month without a person reading it. Profile per channel because the channels have different producers: a defect in the app's export is diluted when all channels are pooled.</p></aside>
 </section>
 
-<section class="slide" data-label="Key" id="transliteration-key" data-lo="LO4">
-  <div class="kicker">Lab 3.3, comparing across scripts</div>
-  <h2>Normalise, then compare consonant skeletons</h2>
-  <div class="flow">
-    <div class="step c-navy"><b>1 · Normalise</b>unify أ إ آ, ة, ى; drop legal forms and the article</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · Sector</b>stems in both scripts: «لكترون», "elec"</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · Skeleton</b>consonants in Latin letters</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Key</b>"nr|electronics"</div>
-  </div>
-  <p class="small mt">«النور للإلكترونيات» and "Al-Noor Electronics" both give <code>nr|electronics</code>. The Arabic and English names agree on the key for all 150 merchants.</p>
-  <aside class="notes"><p>The skeleton drops vowels and weak letters (w, y; و ي ا) except at the start of a word, so Al-Wifaq keeps its w and does not collide with Al-Ofuq. Check how many registry merchants share a key: zero in this registry. A key throws information away; that check tells you whether it threw away too much.</p></aside>
-</section>
-
-<section class="slide" data-label="Threshold" id="precision-first" data-lo="LO4">
-  <div class="kicker">Lab 3.3, 300 labelled names</div>
-  <h2>Choose the threshold by precision first</h2>
-  <table class="t small">
-    <tr><th class="num">Threshold</th><th class="num">Matched</th><th class="num">Precision</th><th class="num">Recall</th></tr>
-    <tr class="hl"><td class="num">60</td><td class="num">265</td><td class="num">1.000</td><td class="num">0.981</td></tr>
-    <tr><td class="num">70</td><td class="num">262</td><td class="num">1.000</td><td class="num">0.970</td></tr>
-    <tr><td class="num">85</td><td class="num">259</td><td class="num">1.000</td><td class="num">0.959</td></tr>
-    <tr><td class="num">100</td><td class="num">258</td><td class="num">1.000</td><td class="num">0.956</td></tr>
-  </table>
-  <p class="small mt-s">A tie between two merchants returns NONE. The five misses are typing errors in the sector word.</p>
-  <aside class="notes"><p>DS-202 chose a matching threshold on labelled pairs within one script; the new part here is matching across Arabic and Latin spellings. Precision first because a wrong match blames a merchant who did nothing; a miss leaves the complaint unattributed, which analysts can see. On this sample the key and the tie rule do most of the work, so precision is 1.0 at every threshold; the threshold only decides names whose sector was misspelt ("Fasion", «للمجورات»). The fix for those is in the stems, not a lower threshold.</p></aside>
-</section>
-
-<section class="slide" data-label="Blocking" id="blocking" data-lo="LO4">
-  <div class="kicker">Stretch of Lab 3.3</div>
-  <h2>Blocking compares only names that could match</h2>
+<section class="slide" data-label="Limits" id="limits-from-normal-months" data-lo="LO7">
+  <div class="kicker">How far is too far?</div>
+  <h2>Twelve normal months set the limits: the mean plus or minus three standard deviations</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">1,354</div><div class="lbl">comparisons when blocked by sector and first letter, of 90,000</div></div>
+    <div class="stack">
+      <div class="stat"><div class="big">0.157 to 0.233</div><div class="lbl">limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013</div></div>
+      <div class="stat"><div class="big">0.756</div><div class="lbl">the value in September: z = 44</div></div>
+    </div>
     <ul class="bullets">
-      <li>Fine for 600 names; essential for 30,000 complaints a month.</li>
-      <li>A block that is too strict hides true matches: check recall after blocking.</li>
-      <li>Libraries for record linkage do the same with more care.</li>
+      <li>z = (value - mean) / standard deviation of the normal months.</li>
+      <li>Three standard deviations: the usual control-chart line.</li>
+      <li>Limits come from your data, not a library default.</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the stretch of Lab 3.3. A typing error in the first letter puts a name in the wrong block; that is the cost of blocking, and the reason to measure recall with and without it.</p></aside>
+  <aside class="notes"><p>The three-sigma line comes from statistical process control (NIST/SEMATECH e-Handbook, "What are control charts?"). Months are not perfectly independent and twelve is a small baseline: the limits are a screen that says where to look, not a test. Recompute them when a known, accepted change moves the normal level.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-3" data-lo="LO4">
-  <div class="kicker">Checkpoint</div>
-  <h2>Should a bare name match?</h2>
-  <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A complainant writes only «النور», with no sector. Six registry merchants share that name: electronics, furniture, appliances, fashion, auto parts and jewellery. All score 100. What should the matcher return?</p>
-    <div class="opts">
-      <div class="opt" data-why="Lets the order of the registry decide who is blamed">The first of the six in the registry</div>
-      <div class="opt" data-why="Guesses from the population, which may not be this complaint's merchant">The one with the most complaints this year</div>
-      <div class="opt" data-why="Changes the threshold to fix a tie it cannot resolve">Raise the threshold until only one remains</div>
-      <div class="opt" data-ok>NONE, until someone checks the complaint text</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> A tie means the name does not say which merchant; a wrong match blames a merchant who did nothing, a NONE is visible and can be fixed.</div>
+<section class="slide" data-label="Five alerts" id="five-alerts" data-lo="LO7">
+  <div class="kicker">Lab 3.3, the September delivery</div>
+  <h2>Five of 44 numbers are outside their limits</h2>
+  <table class="t small">
+    <tr><th>Channel</th><th>Number</th><th class="num">Normal mean</th><th class="num">September</th><th class="num">z</th></tr>
+    <tr class="hl"><td>app</td><td>empty merchant id</td><td class="num">0.195</td><td class="num">0.756</td><td class="num">44.3</td></tr>
+    <tr class="hl"><td>app</td><td>share DELIVERY</td><td class="num">0.212</td><td class="num">0.392</td><td class="num">19.1</td></tr>
+    <tr><td>app</td><td>share REFUND</td><td class="num">0.272</td><td class="num">0.207</td><td class="num">-8.4</td></tr>
+    <tr class="hl"><td>call centre</td><td>rows</td><td class="num">449</td><td class="num">298</td><td class="num">-8.1</td></tr>
+    <tr><td>web</td><td>empty closed date</td><td class="num">0.402</td><td class="num">0.370</td><td class="num">-3.5</td></tr>
+  </table>
+  <aside class="notes"><p>Ask the room to group them before the next slides: which alerts could share one cause? The two app category shares move together because shares add up to one. The web alert is small and in the harmless direction. The lab's task 4 takes each one to a cause.</p></aside>
+</section>
+
+<section class="slide" data-label="Missingness jump" id="missingness-jump" data-lo="LO7">
+  <div class="kicker">The first alert, by day</div>
+  <h2>The empty merchant id jumped from one in five to nine in ten, on the day of a release</h2>
+  <div class="bars">
+    <div class="row"><span>1 to 7 September</span><div class="bar c-teal" style="--w:20%"></div><span class="val">0.09 to 0.26 a day</span></div>
+    <div class="row"><span>8 to 30 September</span><div class="bar c-coral" style="--w:93%"></div><span class="val">0.84 to 1.00 a day</span></div>
   </div>
-  <aside class="notes"><p>Answer: D. The lab's best_match returns NONE on any tie between merchants. The complaint text often names the product, which settles the sector: a good task for a person or a later step.</p></aside>
+  <p class="small mt">The producers' change log: on 8 September the portal app 5.0 brought a new merchant search screen. It sends the name the complainant typed, and almost never the registry id.</p>
+  <aside class="notes"><p>A missingness jump after an upstream release is a change in the producer, not in the complainants. It breaks the per-merchant figures for app complaints from 8 September; the rate by region is untouched. Owner of the fix: the portal product owner. Owner of the decision on the figures: the head of market monitoring.</p></aside>
+</section>
+
+<section class="slide" data-label="Daily limit" id="daily-limit" data-lo="LO7">
+  <div class="kicker">Finding the first day</div>
+  <h2>A day has fewer rows than a month, so its limit is wider</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The daily limit</h4><p class="small mb0">p + 3 x sqrt(p x (1 - p) / n), where p is the normal share and n the rows of that day.</p></div>
+    <div class="card c-coral"><h4>In the app</h4><p class="small mb0">About 37 complaints a day: the daily limit for an empty merchant id is about 0.39, not 0.233.</p></div>
+  </div>
+  <p class="small mt">With it, both app alerts start on 8 September, the day of the release.</p>
+  <aside class="notes"><p>A common mistake in Lab 3.3 is to compare daily shares with the monthly limit: the first "bad" day then appears on 1 September, a week before anything changed. The square-root term is the standard error of a proportion, met in DS-201; here it only sets the width of a screen.</p></aside>
+</section>
+
+<section class="slide" data-label="Stability index" id="stability-index" data-lo="LO7">
+  <div class="kicker">One number for a whole mix</div>
+  <h2>A stability index sums the change over all six categories</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card c-navy flat"><h4>Population stability index</h4><p class="small mb0">PSI = sum over categories of (new share - normal share) x ln(new share / normal share)</p></div>
+      <div class="card c-teal flat"><h4>Its limit</h4><p class="small mb0">Compute each normal month against the other eleven; the largest value is what chance can do.</p></div>
+    </div>
+    <table class="t small">
+      <tr><th>Channel</th><th class="num">September</th><th class="num">Largest normal month</th></tr>
+      <tr class="hl"><td>app</td><td class="num">0.164</td><td class="num">0.020</td></tr>
+      <tr><td>web</td><td class="num">0.011</td><td class="num">0.024</td></tr>
+      <tr><td>call centre</td><td class="num">0.012</td><td class="num">0.022</td></tr>
+      <tr><td>email</td><td class="num">0.020</td><td class="num">0.032</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Fixed cut-offs such as 0.1 and 0.25 are common in credit scoring, but they are conventions: how much a mix moves by chance depends on the volume and the number of categories. The app's DELIVERY share went from 0.234 before the release to 0.442 after it: the new screen starts the category list on DELIVERY, and about three users in ten leave it there.</p></aside>
+</section>
+
+<section class="slide" data-label="Causes" id="alert-to-cause" data-lo="LO7">
+  <div class="kicker">Lab 3.3, task 4</div>
+  <h2>An alert says where to look; the change log and the dates say why</h2>
+  <table class="t small">
+    <tr><th>Alerts</th><th>Evidence</th><th>Cause</th><th>What happens</th></tr>
+    <tr><td>app: merchant id, DELIVERY, REFUND</td><td>start on 8 September, the day app 5.0 shipped</td><td>release</td><td>hold app figures by merchant and category</td></tr>
+    <tr><td>call centre: rows</td><td>file ends 19 September; export job moved 20 September</td><td>late source</td><td>wait, or state completeness (Day 4)</td></tr>
+    <tr><td>web: closed date</td><td>small, harmless direction, no change behind it</td><td>chance</td><td>log it; watch October</td></tr>
+  </table>
+  <aside class="notes"><p>Five alerts, three causes. The monitor raises warnings for a person to decide; it does not block the run by itself, because a month that is different is not always wrong. Once a cause is known, a rule can be written for it: for example, a completeness rule on merchant id for the app, owned by the portal product owner.</p></aside>
+</section>
+
+<section class="slide" data-label="False alarms" id="alerts-cost" data-lo="LO7">
+  <div class="kicker">Stretch of Lab 3.3</div>
+  <h2>With 44 numbers a month, the limit decides how often people are called for nothing</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">39</div><div class="lbl">alerts in the 12 normal months at two standard deviations</div></div>
+    <div class="stat"><div class="big">8</div><div class="lbl">alerts in the same months at three standard deviations</div></div>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.</div>
+  <aside class="notes"><p>Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Model-input drift for a deployed model is a different question (DS-404); this monitor watches the data an analysis is built from.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO7">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which alert do you take to the producer first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO7">
+    <p class="lead">The October profile shows four changes. Every rule passes. The web form was updated on 3 October.</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a move inside the limits as an alert">Email PRICE share 0.14 to 0.15, inside its limits</div>
+      <div class="opt" data-ok>Web empty merchant id 0.19 to 0.62 from 3 October, z = 31</div>
+      <div class="opt" data-why="Chases a small move in the harmless direction with no change behind it">App empty closed date 0.40 to 0.37, z = -3.2</div>
+      <div class="opt" data-why="Reads normal variation in a count as a defect">Call-centre rows 441, against a normal mean of 449</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A large jump that starts on the day of a producer's release is the signature of an upstream defect; the others are inside their limits or small and unexplained.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. C is like the web alert of September: note it, watch the next month. D is 0.4 standard deviations from the mean.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>AI-tutor. The Arabic normalisation trips people up: remind them that unification must happen before filler words are removed, or «مؤسسة» survives as «مؤسسه». Those who finish early: the stretch on blocking, then look at the misses and propose one more stem.</p></aside>
+  <aside class="notes"><p>AI-tutor. Common failures: comparing daily shares with the monthly limits (see the daily-limit slide); computing the standard deviation over 13 months including September, which widens the limits with the very defect being looked for; PSI with a zero share (the function clips at 0.0001). Those who finish early: the stretch, then propose the rule they would add once each cause is known.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -458,7 +522,7 @@ if m == "invalidValues":
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>A rule has an owner</h4><p class="small mb0">Dimension, attributes, threshold and a reason; judged on seeded defects and on clean data.</p></div>
-    <div class="card c-coral"><h4>Precision before recall</h4><p class="small mb0">A wrong match blames someone; a tie returns NONE.</p></div>
+    <div class="card c-coral"><h4>Monitor what no rule names</h4><p class="small mb0">Limits set from normal months; every alert traced to a cause before anyone acts.</p></div>
     <div class="card c-purple"><h4>A contract that runs</h4><p class="small mb0">The consumer's columns and clauses, compiled to SQL, checked before publishing.</p></div>
   </div>
   <aside class="notes"><p>Tomorrow the rules and the contract go inside a pipeline: steps, a runner, a run log, gates that quarantine and block, and the lineage that explains a changed figure.</p></aside>
