@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Data Quality, Labelling and Pipelines for Analysis
 
-جودة البيانات والتوسيم وخطوط إعدادها للتحليل
+جودة البيانات وتسميتها وسير عمل إعدادها للتحليل
 
 Data Science Track · SDAIA Academy · DS-311 · Level 300
 

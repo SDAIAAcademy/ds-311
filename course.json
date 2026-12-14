@@ -7,7 +7,7 @@
   "lang": "en",
   "title": {
     "en": "Data Quality, Labelling and Pipelines for Analysis",
-    "ar": "جودة البيانات والتوسيم وخطوط إعدادها للتحليل"
+    "ar": "جودة البيانات وتسميتها وسير عمل إعدادها للتحليل"
   },
   "tagline": "Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed",
   "description": "Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.",
