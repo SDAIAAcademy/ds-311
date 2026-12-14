@@ -15,13 +15,13 @@
 | Day 2 | Session 2 · Gold questions and review queues | [`D2_2_set_gold_question.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_2_set_gold_question.ipynb) |
 | Day 2 | Session 3 · Rater drift and workload | [`D2_3_find_drifting_rater.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_3_find_drifting_rater.ipynb) |
 | Day 2 | Session 4 · Cost and model pre-labels | [`D2_4_compare_cost_per.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb) |
-| Day 3 | Session 1 · Profiling to rules | [`D3_1_profile_four_source.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb) |
-| Day 3 | Session 2 · Rules with severity | [`D3_2_implement_warning_blocking.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb) |
-| Day 3 | Session 3 · Duplicates and merchant matching | [`D3_3_match_merchant_names.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb) |
+| Day 3 | Session 1 · From a profile to owned rules | [`D3_1_profile_four_source.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb) |
+| Day 3 | Session 2 · Rules with severity, and a schema at read | [`D3_2_implement_warning_blocking.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb) |
+| Day 3 | Session 3 · Profile monitoring for unknown defects | [`D3_3_monitor_monthly_profiles.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb) |
 | Day 3 | Session 4 · A data contract | [`D3_4_write_contract_prepared.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb) |
 | Day 4 | Session 1 · From notebook to pipeline | [`D4_1_convert_preparation_notebook.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb) |
-| Day 4 | Session 2 · Gates in the pipeline | [`D4_2_make_pipeline_quarantine.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb) |
-| Day 4 | Session 3 · Tracing a changed figure | [`D4_3_use_run_logs.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb) |
+| Day 4 | Session 2 · Gates and late sources | [`D4_2_make_pipeline_quarantine.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb) |
+| Day 4 | Session 3 · Lineage and a changed figure | [`D4_3_use_run_logs.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb) |
 | Day 4 | Session 4 · Handing over prepared data | [`D4_4_write_preparation_section.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb) |
 
 The notebooks are generated from the percent-format sources in `labs/_src/` by `labs/_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions to `labs/solutions/`. Edit the sources, not the notebooks.
@@ -43,7 +43,7 @@ Bayyin Consumer Protection Office (مكتب بيّن لحماية المستهل
 | `data/pilot/` | 300 complaints labelled by R1 to R3 in two rounds; the 40 to label; edge cases; 30 disagreements | Day 1 |
 | `data/ops/` | a ten-day operations round (six raters, 2,000 items), the gold bank, the design trial, 40 complaints to pre-label | Day 2 |
 | `data/sources/`, `data/sources_clean/` | the portal extract, merchant registry, regions and case actions, with and without nine seeded defects | Days 3 and 4 |
-| `data/matching/` | 600 raw merchant names, 300 of them labelled | Lab 3.3 |
+| `data/monitoring/` | the September 2026 delivery (2,405 complaints) and the producers' change log | Lab 3.3 |
 | `data/runs/` | two refreshes (September and October) with run logs, lineage and figures | Lab 4.3 |
 | `data/reference/` | reference results that the safety-net cells load when an exercise is not finished, and the trainer's lists | all labs |
 
