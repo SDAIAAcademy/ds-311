@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-311 · Level 300
 
 Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed
 
-Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
+Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules, monitors that catch the defects no rule names, and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -21,9 +21,10 @@ Participants build the data an analysis depends on for Bayyin Consumer Protectio
 | LO1 | Draft a labelling guideline with definitions, decision rules and edge cases, and revise it after a pilot, given 300 synthetic complaints labelled by three raters | Applied | a versioned guideline whose change log ties each revision to a measured disagreement |
 | LO2 | Compute chance-corrected agreement by category and rater, and adjudicate the disagreements, given two rounds of pilot labels | Applied | an agreement report with intervals and an adjudicated set |
 | LO3 | Configure a labelling workflow with golden-question checks, review queues and rater-drift monitoring, given a simulated round of 2,000 items from six raters, one of whom drifts | Applied | a quality-control report that flags the drifting rater and states cost per accepted label |
-| LO4 | Implement quality rules with thresholds and severities, and a data contract for the prepared table, given four source tables with seeded defects | Applied | rules and a contract that catch each defect and reject a breaking schema change |
-| LO5 | Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, given a repository with continuous integration | Performance | run logs that pass on clean data and fail on a seeded defect from a clean checkout |
-| LO6 | Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their lineage records and a stakeholder asking which figure is right | Performance | an incident note with root cause, affected outputs and correction |
+| LO4 | Implement quality rules with owners, thresholds and severities, a schema declared at read with a reject table, and a data contract for the prepared table, given four source tables with seeded defects | Applied | rules, a reject table and a contract that catch each defect and reject a breaking schema change |
+| LO5 | Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, and decide what it publishes when a source is late, given a repository with continuous integration | Performance | run logs that pass on clean data and fail on a seeded defect from a clean checkout |
+| LO6 | Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their run logs and lineage events, and a stakeholder asking which figure is right | Performance | an incident note with root cause, affected outputs and correction |
+| LO7 | Configure profile monitoring that flags defects no rule names, such as missingness that jumps after an upstream release, with limits set from normal months, given twelve monthly deliveries and a new one | Applied | a monitoring table with limits, the alerts traced to their causes and a decision for each |
 
 <!-- academy:units -->
 ## Units
@@ -32,14 +33,14 @@ Participants build the data an analysis depends on for Bayyin Consumer Protectio
 |---|---|---|---|
 | Day 1 | Labels are measurements | What a label measures; Writing a guideline; Agreement statistics; Adjudication and revision | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Golden sets and labelling operations | Sampling a golden set; Gold questions and review queues; Rater drift and workload; Cost and model pre-labels | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Rules and contracts | Profiling to rules; Rules with severity; Duplicates and merchant matching; A data contract | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Pipelines for analysis | From notebook to pipeline; Gates in the pipeline; Tracing a changed figure; Handing over prepared data | [`slides/day4.html`](slides/day4.html) |
+| Day 3 | Rules, monitors and contracts | From a profile to owned rules; Rules with severity, and a schema at read; Profile monitoring for unknown defects; A data contract | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Pipelines for analysis | From notebook to pipeline; Gates and late sources; Lineage and a changed figure; Handing over prepared data | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Bayyin Consumer Protection Office** is a fictional regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Every lab works on it: a six-category labelling guideline piloted with three raters and revised from adjudication, a golden set and gold checks over six raters (one of whom drifts), severity rules and merchant matching on seeded defects, a data contract, and a preparation pipeline that quarantines, blocks and leaves lineage records good enough to explain why a published figure changed. All data is generated by `labs/prepare_data.py` with a fixed seed; the personal data in it is invented.
+**Bayyin Consumer Protection Office** is a fictional regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Every lab works on it: a six-category labelling guideline piloted with three raters and revised from adjudication, a golden set and gold checks over six raters (one of whom drifts), severity rules on seeded defects, a monitor for the defects no rule names, a data contract, and a preparation pipeline that quarantines, blocks and leaves lineage records good enough to explain why a published figure changed. All data is generated by `labs/prepare_data.py` with a fixed seed; the personal data in it is invented.
 
 The capstone moves to a second synthetic case, the maintenance requests of Al-Ghadaf Municipality (`labs/capstone/`).
 
@@ -60,7 +61,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.4 | Day 2 · Session 4 | Cost per accepted label | [`D2_4_compare_cost_per.ipynb`](labs/D2_4_compare_cost_per.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb) |
 | 3.1 | Day 3 · Session 1 | Profile four tables, propose rules | [`D3_1_profile_four_source.ipynb`](labs/D3_1_profile_four_source.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb) |
 | 3.2 | Day 3 · Session 2 | Warning and blocking rules | [`D3_2_implement_warning_blocking.ipynb`](labs/D3_2_implement_warning_blocking.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb) |
-| 3.3 | Day 3 · Session 3 | Merchant names across two scripts | [`D3_3_match_merchant_names.ipynb`](labs/D3_3_match_merchant_names.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb) |
+| 3.3 | Day 3 · Session 3 | A monitor for the defects no rule names | [`D3_3_monitor_monthly_profiles.ipynb`](labs/D3_3_monitor_monthly_profiles.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb) |
 | 3.4 | Day 3 · Session 4 | A contract that rejects a breaking change | [`D3_4_write_contract_prepared.ipynb`](labs/D3_4_write_contract_prepared.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb) |
 | 4.1 | Day 4 · Session 1 | Steps, a runner and a lock file | [`D4_1_convert_preparation_notebook.ipynb`](labs/D4_1_convert_preparation_notebook.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb) |
 | 4.2 | Day 4 · Session 2 | Quarantine and block | [`D4_2_make_pipeline_quarantine.ipynb`](labs/D4_2_make_pipeline_quarantine.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb) |
@@ -124,6 +125,8 @@ Each line is a capability; the examples are interchangeable.
 - [OpenLineage object model](https://openlineage.io/docs/spec/object-model/)
 - [Dagster documentation](https://docs.dagster.io/)
 - [Gebru et al.: Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
+- [NIST/SEMATECH e-Handbook of Statistical Methods: what are control charts?](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)
+- [DuckDB: reading faulty CSV files (reject tables)](https://duckdb.org/docs/stable/data/csv/reading_faulty_csv_files)
 
 ### National references
 
