@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ds-311/index.html"
 
 # Data Quality, Labelling and Pipelines for Analysis
 
-جودة البيانات والتوسيم وخطوط إعدادها للتحليل
+جودة البيانات وتسميتها وسير عمل إعدادها للتحليل
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
@@ -204,4 +204,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 26888d1
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 56bace0
