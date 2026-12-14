@@ -173,6 +173,31 @@
   <aside class="notes"><p>The CI workflow does on every push what task 3 does by hand: installs the pinned versions, publishes on clean data, expects exit 2 on the seeded extract and checks nothing was published. It lives in pipeline/ci/ as course material; in a pipeline's own repository it goes in .github/workflows/.</p></aside>
 </section>
 
+<section class="slide" data-label="Late source" id="late-source" data-lo="LO5">
+  <div class="kicker">A source that is late</div>
+  <h2>The 5 September build published August with 260 complaints still to come</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">2,721</div><div class="lbl">August complaints in the extract of 5 September</div></div>
+    <div class="stat"><div class="big">2,981</div><div class="lbl">August complaints by 5 October: 260 more, received 20 to 31 August</div></div>
+    <div class="stat"><div class="big">91%</div><div class="lbl">of August was in the published figure</div></div>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes.</div>
+  <aside class="notes"><p>Numbers from data/runs: run A's extract against run B's. Thirty of the late complaints were in R04, which moves its August figure from 48.06 to 52.90 at the same population and code (Lab 4.3). Day 3's monitor saw the same thing from the other side: the call-centre file for September stopped on the 19th. Late data is normal; a figure that does not say it is incomplete is the defect.</p></aside>
+</section>
+
+<section class="slide" data-label="Wait or state" id="late-choices" data-lo="LO5">
+  <div class="kicker">Decide before the build runs</div>
+  <h2>Wait, publish with the completeness stated, or revise later</h2>
+  <table class="t small">
+    <tr><th>Choice</th><th>When it fits</th><th>What the published figure says</th></tr>
+    <tr><td>Wait</td><td>the figure triggers an action that is hard to undo</td><td>"August: published once the call-centre file is complete"</td></tr>
+    <tr class="hl"><td>Publish, with completeness</td><td>readers can use a provisional figure</td><td>"R04, August: 48.06, provisional: about 91% of the expected complaints"</td></tr>
+    <tr><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 260 late complaints added"</td></tr>
+  </table>
+  <p class="small mt-s">Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.</p>
+  <aside class="notes"><p>Bayyin's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
+</section>
+
 <section class="slide" id="checkpoint-2" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>What does the report show after a blocked run?</h2>
@@ -187,6 +212,22 @@
     <div class="callout tip why"><b>Why.</b> The pipeline publishes only after every gate and writes the files last, by renaming: a stopped run leaves the published table as it was.</div>
   </div>
   <aside class="notes"><p>Answer: C. The report should show the date of its data, so readers see it is September's until October passes the gates.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-late" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>The call-centre file stops on the 19th</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">The build runs on 5 October and every gate passes, but the call-centre file holds September complaints only up to the 19th. The call centre is about 18% of a month's complaints. What should the published September figure do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a gate pass as proof that every source is complete">Be published as usual, because every gate passed</div>
+      <div class="opt" data-ok>Be marked provisional, stating the call-centre file is about 63% complete, and be revised when the rest arrives</div>
+      <div class="opt" data-why="Repairs missing data by invention, which the next run cannot undo cleanly">Fill the 11 missing days with the call centre's daily average</div>
+      <div class="opt" data-why="Drops a whole channel, which changes what the figure measures">Leave out the call-centre channel for September</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Late data is not a defect a rule can see; the published figure must say it is incomplete, and the revision must say what was added.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. 19 of 30 days is 63%; 298 rows against a normal 449 is 66%; either way of stating it is fine if the note says which. Waiting is also defensible when the owner's rule says so: ask the room what would make them wait.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
@@ -218,6 +259,42 @@
     <tr><td>Code</td><td>a41c2e7</td><td>c9d05b3 "dedupe on customer, merchant and day"</td></tr>
   </table>
   <aside class="notes"><p>Everything here is in run_log.json and lineage.jsonl, which follow OpenLineage's shape: one event per job with its inputs, outputs and parameters. The git log names the commit that changed the key. Without these records this would be a week of guessing.</p></aside>
+</section>
+
+<section class="slide" data-label="Lineage" id="lineage-event" data-lo="LO6">
+  <div class="kicker">Lineage, one event per step and run</div>
+  <h2>A lineage event records which job ran, on what, with which parameters</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="run_b/lineage.jsonl, the dedupe step"><code class="language-json">{"eventType": "COMPLETE",
+ "eventDate": "2026-10-05",
+ "run": {"runId": "run_b-dedupe",
+   "facets": {"code_version": "c9d05b3",
+     "params": {"key": ["customer_key",
+       "merchant_name_raw", "received_date"]}}},
+ "job": {"namespace": "bayyin-prep",
+         "name": "dedupe"},
+ "inputs":  [{"name": "complaints_clean",
+              "facets": {"rows": 30500}}],
+ "outputs": [{"name": "complaints_dedupe",
+              "facets": {"rows": 28371}}]}</code></pre>
+    <ul class="bullets">
+      <li><b>Job</b>: the step. <b>Run</b>: this execution, with its code version and parameters.</li>
+      <li><b>Datasets</b>: what it read and wrote, with row counts.</li>
+      <li>Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The events follow the OpenLineage object model (job, run, dataset, facets); the facets here are simplified, not the standard facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
+</section>
+
+<section class="slide" data-label="Dedupe key" id="dedupe-key" data-lo="LO6">
+  <div class="kicker">What the changed parameter means</div>
+  <h2>A dedupe key is a claim about what counts as the same complaint</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Exact duplicates</h4><p class="small mb0">The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.</p></div>
+    <div class="card c-coral"><h4>Resubmissions</h4><p class="small mb0">A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.</div>
+  <aside class="notes"><p>Matching names without a clean key is DS-202's; this course needs only what a key does to a published figure. Bayyin's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
 </section>
 
 <section class="slide" data-label="Attribution" id="one-at-a-time" data-lo="LO6">
@@ -311,6 +388,19 @@
   <aside class="notes"><p>From data/reference/agreement_r1_r2.csv, the Lab 1.4 result. The limits the section states: mixed text is the weakest variety; WARRANTY is confused with DEFECT; complaints without a region are quarantined, not imputed; merchant ids exist only where the portal had one.</p></aside>
 </section>
 
+<section class="slide" data-label="Known limits" id="known-limits" data-lo="LO5">
+  <div class="kicker">Lab 4.4, the known limits</div>
+  <h2>A known limit names a use the table cannot support</h2>
+  <table class="t small">
+    <tr><th>Limit</th><th>So do not</th></tr>
+    <tr><td>Mixed Arabic-English text has the lowest agreement, 0.743</td><td>compare categories across language varieties without intervals</td></tr>
+    <tr><td>WARRANTY is still confused with DEFECT, alpha 0.680</td><td>publish a WARRANTY trend on its own</td></tr>
+    <tr><td>Complaints without a region are quarantined, not imputed</td><td>read a regional rate as a count of all complaints</td></tr>
+    <tr><td>A month's last days may be incomplete on the 5th</td><td>treat a provisional figure as final</td></tr>
+  </table>
+  <aside class="notes"><p>Task 3 of Lab 4.4 asks for at least three known limits. A limit written as "the data may contain errors" helps nobody; a limit written as a use to avoid can be checked by the next analyst. Add the merchant limit from Day 3 if the table covers September: app complaints from 8 September have almost no merchant id.</p></aside>
+</section>
+
 <section class="slide" id="checkpoint-4" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Where should the datasheet's numbers come from?</h2>
@@ -337,8 +427,8 @@
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Same bytes twice</h4><p class="small mb0">No clock, no unseeded randomness, sorted outputs, pinned versions, a run log.</p></div>
-    <div class="card c-coral"><h4>Gates before publishing</h4><p class="small mb0">Quarantine with a reason, block before anything is written, prove it from a clean checkout.</p></div>
-    <div class="card c-purple"><h4>One change at a time</h4><p class="small mb0">Lineage says what changed; recomputing says how much; the note says which figure is right.</p></div>
+    <div class="card c-coral"><h4>Gates before publishing</h4><p class="small mb0">Quarantine with a reason, block before anything is written, and say which sources are late.</p></div>
+    <div class="card c-purple"><h4>One change at a time</h4><p class="small mb0">Lineage events say what changed; recomputing says how much; the note says which figure is right.</p></div>
   </div>
   <aside class="notes"><p>Tomorrow is the capstone: the whole chain on a new case, Al-Ghadaf Municipality's maintenance requests, with a seeded defect reviewed live.</p></aside>
 </section>
