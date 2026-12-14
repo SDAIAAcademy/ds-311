@@ -20,6 +20,7 @@
   "audience": "Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.",
   "prerequisites": [
     "DS-202 Data Acquisition, Preparation and Quality",
+    "DS-203 Exploratory Analysis and Visualisation",
     "FN-102 Command Line, Git and Reproducible Projects",
     "Writes Python functions and SQL queries",
     "Uses Git and a lock-file environment",

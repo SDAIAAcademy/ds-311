@@ -376,7 +376,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <div class="stat"><div class="big">8</div><div class="lbl">alerts in the same months at three standard deviations</div></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.</div>
-  <aside class="notes"><p>Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Model-input drift for a deployed model is a different question (DS-404); this monitor watches the data an analysis is built from.</p></aside>
+  <aside class="notes"><p>Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Drift in a deployed model's inputs is a different question, taught in AE-205 and AE-305 (model monitoring); this monitor watches the data an analysis is built from.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO7">
