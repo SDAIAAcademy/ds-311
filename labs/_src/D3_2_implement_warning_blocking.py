@@ -19,7 +19,7 @@
 # - [ ] 2 · The rule set with thresholds and severities (9')
 # - [ ] 3 · Every seeded defect caught (6')
 # - [ ] 4 · No alarm on the clean tables (5')
-# - [ ] ✱ Stretch · Three of the rules again in Pandera
+# - [ ] ✱ Stretch · A schema declared at read, with a reject table
 
 # %%
 import os, sys, subprocess
@@ -161,8 +161,8 @@ print("not in this rule set:", sorted(set(defects) - set(CATCHES)))
 B.check(len(cmp) >= 8 and (cmp.caught >= cmp.seeded).all(), "every listed defect caught in full")
 
 # %% [markdown]
-# D2, the resubmissions, is not a rule's job: the rows are valid one by one. Session 3 finds them as
-# near duplicates.
+# D2, the resubmissions, is not a rule's job: the rows are valid one by one. The pipeline's dedupe step
+# removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.
 
 # %% [markdown]
 # ## 4 · No alarm on the clean tables (5')
@@ -180,24 +180,40 @@ B.check((res_clean.failing == 0).all(), "no rule fires on the clean tables")
 _ = (B.art("d3_2") / "rule_results.json").write_text(json.dumps({"seeded": json.loads(res.to_json()), "clean": json.loads(res_clean.to_json())}, indent=1), encoding="utf-8")
 
 # %% [markdown]
-# ## ✱ Stretch · Three rules in Pandera
+# ## ✱ Stretch · A schema declared at read, with a reject table
 #
-# The same checks in a validation framework: a schema over the complaints as a DataFrame.
+# The rules above read every column as text and judge it afterwards. The other way is to declare the
+# types when the file is read and keep every row that does not fit in a reject table, with its line,
+# its column and the error. Here the app vendor's new export writes one week of amounts as text
+# ("SAR 1,613.14"), and five dates are impossible ("2026-02-30").
+#
+# ✏️ **Exercise** · Load `v2` with `received_date` and `closed_date` as DATE and `amount_sar` as
+# DECIMAL(12,2), with `store_rejects = true`. Count the loaded rows and the rejects by column. Then
+# count how many of the text amounts the rule set of task 2 would have caught.
 
 # %%
+src = B.read("sources_clean/complaints_extract.csv.gz")
+week = src[(src.channel == "app") & src.received_date.between("2026-03-01", "2026-03-07")].index
+v2 = src.copy()
+v2.loc[week, "amount_sar"] = v2.loc[week, "amount_sar"].astype(float).map(lambda a: f"SAR {a:,.2f}")
+bad = v2.sample(5, random_state=311).index
+v2.loc[bad, "received_date"] = v2.loc[bad, "received_date"].str[:5] + "02-30"
+v2_file = B.art("d3_2") / "extract_v2.csv"
+v2.to_csv(v2_file, index=False)
 try:
     # BEGIN SOLUTION
-    import pandera.pandas as pa
-    df = seeded.execute("SELECT complaint_id, category_code, TRY_CAST(amount_sar AS DOUBLE) AS amount_sar FROM complaints").df()
-    schema = pa.DataFrameSchema({
-        "complaint_id": pa.Column(str, unique=True),
-        "category_code": pa.Column(str, pa.Check.isin(["REFUND", "DEFECT", "DELIVERY", "PRICE", "AD", "WARRANTY"])),
-        "amount_sar": pa.Column(float, pa.Check.le(50000), nullable=True),
-    })
-    try:
-        schema.validate(df, lazy=True)
-    except pa.errors.SchemaErrors as e:
-        print(e.failure_cases.groupby(["column", "check"]).size())
+    import duckdb
+    rc = duckdb.connect()
+    types = {c: "VARCHAR" for c in v2.columns}
+    types.update(received_date="DATE", closed_date="DATE", amount_sar="DECIMAL(12,2)")
+    loaded = rc.execute(f"SELECT * FROM read_csv(?, header = true, columns = {types}, store_rejects = true, "
+                        "rejects_table = 'rejects', rejects_scan = 'reject_scan')", [str(v2_file)]).df()
+    print(len(loaded), "rows loaded of", len(v2))
+    print(rc.execute("SELECT column_name, error_type, count(*) AS rows FROM rejects GROUP BY ALL ORDER BY rows DESC").df().to_string(index=False))
+    tc = duckdb.connect()
+    caught = tc.execute("SELECT count(*) FROM read_csv(?, all_varchar = true, header = true) "
+                        "WHERE TRY_CAST(amount_sar AS DOUBLE) > 50000", [str(v2_file)]).fetchone()[0]
+    print("text amounts caught by A01 after TRY_CAST:", caught, "(TRY_CAST turns them into NULL, and no rule looks at a NULL amount)")
     # END SOLUTION
 except NotImplementedError:
     print("stretch not done")
