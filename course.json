@@ -423,7 +423,7 @@
       "sessions": [
         {
           "title": "From a profile to owned rules",
-          "summary": "Four related tables profiled as they arrived; each anomaly becomes a rule with an owner, a threshold and a business reason, at row or batch level",
+          "summary": "Four tables profiled as they arrived; each anomaly becomes a rule with an owner and a threshold, at row or batch level",
           "outcomes": [
             "Read anomalies across four related tables from a profile without help",
             "Tell a row defect from a batch defect, and write the rule at the right level",
@@ -457,7 +457,7 @@
         },
         {
           "title": "Rules with severity, and a schema at read",
-          "summary": "Warn, quarantine or block: a rule as a query that returns failing rows, judged on seeded defects and on clean data; types declared at read, with a reject table for rows that do not fit",
+          "summary": "Warn, quarantine or block, judged on seeded defects and on clean data; types declared at read, with a reject table",
           "outcomes": [
             "Write a rule as a query that returns the failing rows",
             "Give each rule a severity: warn, quarantine or block",
@@ -530,7 +530,7 @@
             ],
             "stretch": "How many alerts would the normal months have raised?"
           },
-          "summary": "Rules catch the defects someone imagined; limits set from normal months catch the rest, such as missingness that jumps after an upstream release"
+          "summary": "Limits set from normal months catch the defects no rule names, such as missingness that jumps after a release"
         },
         {
           "title": "A data contract",

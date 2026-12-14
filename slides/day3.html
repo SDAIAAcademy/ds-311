@@ -49,7 +49,7 @@
     <tr><td>Accuracy</td><td>Is the value true?</td><td>Amounts of SAR 694,783</td></tr>
     <tr><td>Timeliness</td><td>Is it recent enough?</td><td>Newest complaint against the extract date</td></tr>
   </table>
-  <p class="small mt-s"><b>New in DS-311:</b> an owner, a threshold and a severity for each rule, defects that live in a batch rather than a row, and rules that run inside a pipeline every month.</p>
+  <p class="small mt-s"><b>New today:</b> owners, thresholds and severities; defects in a batch, not a row; rules that run every month.</p>
   <aside class="notes"><p>This is the only recap slide. The six are the dimensions named in the NDMO Data Management and Personal Data Protection Standards' Data Quality domain. DS-203 profiled one table to understand it; DS-202 wrote checks from a data dictionary, checked fields and sources against each other, matched names without a clean key and built golden records. Do not reteach any of it: if someone has not met cross-field checks or matching, point them to DS-202. Accuracy is the hardest dimension: it needs a reference outside the table.</p></aside>
 </section>
 
@@ -386,13 +386,13 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <p class="lead">The October profile shows four changes. Every rule passes. The web form was updated on 3 October.</p>
     <div class="opts">
       <div class="opt" data-why="Treats a move inside the limits as an alert">Email PRICE share 0.14 to 0.15, inside its limits</div>
-      <div class="opt" data-ok>Web empty merchant id 0.19 to 0.62 from 3 October, z = 31</div>
       <div class="opt" data-why="Chases a small move in the harmless direction with no change behind it">App empty closed date 0.40 to 0.37, z = -3.2</div>
       <div class="opt" data-why="Reads normal variation in a count as a defect">Call-centre rows 441, against a normal mean of 449</div>
+      <div class="opt" data-ok>Web empty merchant id 0.19 to 0.62 from 3 October, z = 31</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A large jump that starts on the day of a producer's release is the signature of an upstream defect; the others are inside their limits or small and unexplained.</div>
   </div>
-  <aside class="notes"><p>Answer: B. C is like the web alert of September: note it, watch the next month. D is 0.4 standard deviations from the mean.</p></aside>
+  <aside class="notes"><p>Answer: D. B is like the web alert of September: note it, watch the next month. C is 0.4 standard deviations from the mean.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
