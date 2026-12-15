@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T18:28:02Z",
-    "version": "2027.1.0",
-    "commit": "56bace0"
+    "at": "2026-12-15T13:20:00Z",
+    "version": "2027.2.0",
+    "commit": "1058fd5"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-311",
     "code": "DS-311",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Data Quality, Labelling and Pipelines for Analysis",
     "tagline": "Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed",
-    "description": "Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.",
+    "description": "Participants build the data an analysis depends on for a consumer protection office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules, monitors that catch the defects no rule names, and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,
@@ -29,6 +29,8 @@
     "audience": "Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.",
     "prerequisites": [
       "DS-202 Data Acquisition, Preparation and Quality",
+      "DS-203 Exploratory Analysis and Visualisation",
+      "AE-201 Machine Learning Foundations and Model Evaluation",
       "FN-102 Command Line, Git and Reproducible Projects",
       "Writes Python functions and SQL queries",
       "Uses Git and a lock-file environment",
@@ -70,26 +72,32 @@
       },
       {
         "id": "LO4",
-        "text": "Implement quality rules with thresholds and severities, and a data contract for the prepared table, given four source tables with seeded defects",
+        "text": "Implement quality rules with owners, thresholds and severities, a schema declared at read with a reject table, and a data contract for the prepared table, given four source tables with seeded defects",
         "level": "Applied",
-        "evidence": "rules and a contract that catch each defect and reject a breaking schema change"
+        "evidence": "rules, a reject table and a contract that catch each defect and reject a breaking schema change"
       },
       {
         "id": "LO5",
-        "text": "Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, given a repository with continuous integration",
+        "text": "Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, and decide what it publishes when a source is late, given a repository with continuous integration",
         "level": "Performance",
         "evidence": "run logs that pass on clean data and fail on a seeded defect from a clean checkout"
       },
       {
         "id": "LO6",
-        "text": "Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their lineage records and a stakeholder asking which figure is right",
+        "text": "Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their run logs and lineage events, and a stakeholder asking which figure is right",
         "level": "Performance",
         "evidence": "an incident note with root cause, affected outputs and correction"
+      },
+      {
+        "id": "LO7",
+        "text": "Configure profile monitoring that flags defects no rule names, such as missingness that jumps after an upstream release, with limits set from normal months, given twelve monthly deliveries and a new one",
+        "level": "Applied",
+        "evidence": "a monitoring table with limits, the alerts traced to their causes and a decision for each"
       }
     ],
     "case_study": {
-      "name": "Bayyin Consumer Protection Office",
-      "summary": "Bayyin is a fictional consumer protection regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed."
+      "name": "A consumer protection office",
+      "summary": "The case organisation is a fictional consumer protection office, a regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules, profile monitors and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -195,9 +203,9 @@
             "n": 3,
             "label": "Session 3",
             "title": "Agreement statistics",
-            "summary": "Percent agreement, Cohen's kappa and Krippendorff's alpha, by category, rater and language, with intervals",
+            "summary": "Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals",
             "outcomes": [
-              "Compute kappa for each pair of raters and explain the chance correction",
+              "Apply the kappa of AE-201 to each pair of three raters on six categories",
               "Compute Krippendorff's alpha from a coincidence matrix",
               "Report agreement by category and language with bootstrap intervals"
             ],
@@ -217,7 +225,7 @@
                   "minutes": 4
                 },
                 {
-                  "text": "Cohen's kappa for each pair of raters",
+                  "text": "Kappa for each pair of raters, as in AE-201",
                   "minutes": 6
                 },
                 {
@@ -461,8 +469,8 @@
         "n": 3,
         "number": 3,
         "label": "Day 3",
-        "title": "Rules and contracts",
-        "subtitle": "Turn analysts' requirements into rules and a contract",
+        "title": "Rules, monitors and contracts",
+        "subtitle": "Turn analysts’ requirements into rules, monitors and a contract",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -471,11 +479,11 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Profiling to rules",
-            "summary": "A profile of each source table, read against the six quality dimensions, becomes rules with owners and thresholds",
+            "title": "From a profile to owned rules",
+            "summary": "Four tables profiled as they arrived; each anomaly becomes a rule with an owner and a threshold, at row or batch level",
             "outcomes": [
-              "Profile tables for completeness, uniqueness, validity, consistency, accuracy and timeliness",
-              "Read anomalies from a profile without help",
+              "Read anomalies across four related tables from a profile without help",
+              "Tell a row defect from a batch defect, and write the rule at the right level",
               "Write a rule with an owner, a dimension, a threshold and a business reason"
             ],
             "lo": [
@@ -508,12 +516,13 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Rules with severity",
-            "summary": "Warn, quarantine or block: a rule as a query that returns failing rows, judged on seeded defects and on clean data",
+            "title": "Rules with severity, and a schema at read",
+            "summary": "Warn, quarantine or block, judged on seeded defects and on clean data; types declared at read, with a reject table",
             "outcomes": [
               "Write a rule as a query that returns the failing rows",
               "Give each rule a severity: warn, quarantine or block",
-              "Show that the rules catch each seeded defect and stay quiet on clean data"
+              "Show that the rules catch each seeded defect and stay quiet on clean data",
+              "Declare a schema at read and keep the rows that do not fit in a reject table"
             ],
             "lo": [
               "LO4"
@@ -543,48 +552,48 @@
                   "minutes": 5
                 }
               ],
-              "stretch": "Three of the rules again in Pandera"
+              "stretch": "A schema declared at read, with a reject table"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Duplicates and merchant matching",
-            "summary": "Exact and near duplicates, and merchant names matched across Arabic and Latin spellings with measured precision",
+            "title": "Profile monitoring for unknown defects",
+            "summary": "Limits set from normal months catch the defects no rule names, such as missingness that jumps after a release",
             "outcomes": [
-              "Tell exact duplicates from resubmissions",
-              "Normalise Arabic and Latin names and compare them through a transliteration key",
-              "Choose a match threshold from precision and recall on labelled pairs"
+              "Profile every month as numbers per channel and set limits from normal months",
+              "Read a stability index for a category mix, with its limit set from the baseline",
+              "Trace each alert to its first day and its cause, and decide what happens to the figures"
             ],
             "lo": [
-              "LO4"
+              "LO7"
             ],
             "minutes": 50,
             "lab": {
               "id": "3.3",
-              "title": "Merchant names across two scripts",
-              "summary": "Normalise 600 raw merchant names, match them to the registry across Arabic and Latin spellings, choose a threshold, and measure precision and recall on 300 labelled names.",
+              "title": "A monitor for the defects no rule names",
+              "summary": "Profile twelve normal months and the September 2026 delivery per channel, set three-standard-deviation limits, read a stability index for the category mix, and trace five alerts to an app release, a late file and chance.",
               "minutes": 25,
-              "href": "../labs/D3_3_match_merchant_names.ipynb",
+              "href": "../labs/D3_3_monitor_monthly_profiles.ipynb",
               "steps": [
                 {
-                  "text": "Normalise Arabic and Latin names",
+                  "text": "A monthly profile per channel",
+                  "minutes": 6
+                },
+                {
+                  "text": "A baseline and control limits",
                   "minutes": 7
                 },
                 {
-                  "text": "A transliteration key across scripts",
-                  "minutes": 6
+                  "text": "A stability index for the category mix",
+                  "minutes": 5
                 },
                 {
-                  "text": "Score, and choose a threshold",
-                  "minutes": 6
-                },
-                {
-                  "text": "Precision and recall on 300 labelled names",
-                  "minutes": 6
+                  "text": "From alert to cause",
+                  "minutes": 7
                 }
               ],
-              "stretch": "Blocking: compare fewer pairs"
+              "stretch": "How many alerts would the normal months have raised?"
             }
           },
           {
@@ -687,11 +696,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Gates in the pipeline",
-            "summary": "Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule",
+            "title": "Gates and late sources",
+            "summary": "Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule, and a late source either waited for or stated",
             "outcomes": [
               "Quarantine failing rows with the rule that caught them",
               "Stop the pipeline on a blocking rule before anything is published",
+              "Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise",
               "Show from a clean checkout that a run passes on clean data and fails on a seeded defect"
             ],
             "lo": [
@@ -701,24 +711,28 @@
             "lab": {
               "id": "4.2",
               "title": "Quarantine and block",
-              "summary": "Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, then run it from a clean checkout on a clean extract and on the August batch.",
+              "summary": "Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.",
               "minutes": 25,
               "href": "../labs/D4_2_make_pipeline_quarantine.ipynb",
               "steps": [
                 {
                   "text": "Quarantine rows with a reason",
-                  "minutes": 7
+                  "minutes": 6
                 },
                 {
                   "text": "Stop on a blocking rule; publish only after every gate",
-                  "minutes": 7
+                  "minutes": 6
                 },
                 {
                   "text": "From a clean checkout: pass on clean, fail on the defect",
-                  "minutes": 7
+                  "minutes": 6
                 },
                 {
                   "text": "The CI workflow that runs it",
+                  "minutes": 3
+                },
+                {
+                  "text": "A late source: provisional or not",
                   "minutes": 4
                 }
               ],
@@ -728,10 +742,10 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Tracing a changed figure",
-            "summary": "Lineage records and run logs show which change moved a published figure, one change at a time",
+            "title": "Lineage and a changed figure",
+            "summary": "Run logs and lineage events show which change moved a published figure, one change at a time",
             "outcomes": [
-              "Read run logs and lineage records to list what changed between two runs",
+              "Read run logs and lineage events to list what changed between two runs",
               "Attribute a changed figure to each change by recomputing one change at a time",
               "Write an incident note with root cause, affected outputs and correction"
             ],
@@ -817,7 +831,7 @@
         "number": null,
         "label": "Capstone",
         "title": "Capstone project presentations",
-        "subtitle": "A labelled, quality-gated table for Al-Ghadaf Municipality, reviewed live with a seeded defect",
+        "subtitle": "A labelled, quality-gated table for a municipality, reviewed live with a seeded defect",
         "shape": "",
         "deck": "../slides/capstone.html",
         "md": "../slides/capstone.md",
@@ -960,6 +974,14 @@
           {
             "title": "Gebru et al.: Datasheets for Datasets",
             "url": "https://arxiv.org/abs/1803.09010"
+          },
+          {
+            "title": "NIST/SEMATECH e-Handbook of Statistical Methods: what are control charts?",
+            "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm"
+          },
+          {
+            "title": "DuckDB: reading faulty CSV files (reject tables)",
+            "url": "https://duckdb.org/docs/stable/data/csv/reading_faulty_csv_files"
           }
         ]
       },

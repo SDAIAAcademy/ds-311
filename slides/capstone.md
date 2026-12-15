@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-311/slides/capstone.html"
 
 ## Capstone: Capstone project presentations
 
-A labelled, quality-gated table for Al-Ghadaf Municipality, reviewed live with a seeded defect
+A labelled, quality-gated table for a municipality, reviewed live with a seeded defect
 
 #### [capstone#title] Capstone project presentations
 
 *SDAIA Academy · Data Quality, Labelling and Pipelines for Analysis*
 
-Capstone: A labelled, quality-gated table for Al-Ghadaf Municipality, reviewed live with a seeded defect
+Capstone: A labelled, quality-gated table for a municipality, reviewed live with a seeded defect
 
 Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · DS-311
 
@@ -31,7 +31,7 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 - **Presentations with a seeded defect**: ten minutes each, the defect run live
 - **Review and closing**: peer feedback, the trainer's review, what next
 
-#### [capstone#the-case] Al-Ghadaf Municipality wants a figure it can defend
+#### [capstone#the-case] A municipality wants a figure it can defend
 
 *The capstone case*
 
@@ -39,7 +39,7 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 - **The tables.** The request extract, seven districts with populations, contractors and work orders with costs.
 - **The figure.** Requests per 10,000 residents by district and category, and repair cost per contractor.
 
-The same chain as Bayyin's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.
+The same chain as the consumer protection office's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.
 
 #### [capstone#hand-in] What each repository holds
 

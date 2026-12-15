@@ -1,9 +1,9 @@
-"""Generate the synthetic data of the Bayyin Consumer Protection Office case (DS-311).
+"""Generate the synthetic data of the DS-311 case: a consumer protection office (the case organisation).
 
     uv run python prepare_data.py
 
 Standard library only, fixed seed (311): the same bytes on every run. Everything is invented:
-the office, the merchants, the regions, the complainants and their personal data.
+the office, the merchants (coded labels), the regions (codes), the complainants and their personal data.
 Writes labs/data/ and the reference results the labs' safety nets read.
 """
 
@@ -34,27 +34,43 @@ START = date(2025, 9, 1)
 END = date(2026, 8, 31)
 
 # ---------------------------------------------------------------- merchants
-ROOTS = [("النور", "Al-Noor", ["Al Nour", "Alnoor", "Al-Nur"]), ("الريان", "Al-Rayyan", ["Al Rayan", "Alrayyan"]),
-         ("الأفق", "Al-Ofuq", ["Al Ufuq", "Alofuq"]), ("السحاب", "Al-Sahab", ["Al Sahaab", "Alsahab"]),
-         ("الأمل", "Al-Amal", ["Al Amal", "Alamal"]), ("الفجر", "Al-Fajr", ["Al Fajer", "Alfajr"]),
-         ("المدار", "Al-Madar", ["Al Madaar", "Almadar"]), ("اللؤلؤة", "Al-Lulua", ["Al Lulu", "Al Luluah"]),
-         ("النخبة", "Al-Nukhba", ["Al Nokhba", "Alnukhba"]), ("الصفوة", "Al-Safwa", ["Al Safwah", "Alsafwa"]),
-         ("الريم", "Al-Reem", ["Al Rim", "Alreem"]), ("الجود", "Al-Jood", ["Al Joud", "Aljood"]),
-         ("التميز", "Al-Tamayuz", ["Al Tamayoz", "Altamayuz"]), ("الإتقان", "Al-Itqan", ["Al Etqan", "Alitqan"]),
-         ("المسار", "Al-Masar", ["Al Massar", "Almasar"]), ("الأصالة", "Al-Asala", ["Al Asalah", "Alasala"]),
-         ("الهدى", "Al-Huda", ["Al Hoda", "Alhuda"]), ("الرواد", "Al-Rowad", ["Al Ruwad", "Alrowad"]),
-         ("النجمة", "Al-Najma", ["Al Najmah", "Alnajma"]), ("الشروق", "Al-Shorouq", ["Al Shorooq", "Alshorouq"]),
-         ("الغدير", "Al-Ghadir", ["Al Ghadeer", "Alghadir"]), ("الفارس", "Al-Faris", ["Al Fares", "Alfaris"]),
-         ("الكرم", "Al-Karam", ["Al Karm", "Alkaram"]), ("الياسمين", "Al-Yasmin", ["Al Yasmeen", "Alyasmin"]),
-         ("الوفاق", "Al-Wifaq", ["Al Wefaq", "Alwifaq"])]
+# Merchants carry coded labels, not names: «التاجر 14» / "Merchant 14" with a sector word. The codes follow the
+# alphabetical order of the names the data were first drawn with, so every list sorted by name keeps its order.
+# Each root is (Arabic, Latin, Latin variants, then the lengths of the first Arabic and Latin spellings): the typo
+# draws read those lengths, so every random draw, and every other column, stays the same.
+ROOTS = [("التاجر 14", "Merchant 14", ["Merchant-14", "Merchant14", "Merchant #14"], 5, [7, 7, 6, 6]),
+         ("التاجر 17", "Merchant 17", ["Merchant-17", "Merchant17"], 6, [9, 8, 8]),
+         ("التاجر 16", "Merchant 16", ["Merchant-16", "Merchant16"], 5, [7, 7, 6]),
+         ("التاجر 21", "Merchant 21", ["Merchant-21", "Merchant21"], 6, [8, 9, 7]),
+         ("التاجر 01", "Merchant 01", ["Merchant-01", "Merchant01"], 5, [7, 7, 6]),
+         ("التاجر 03", "Merchant 03", ["Merchant-03", "Merchant03"], 5, [7, 8, 6]),
+         ("التاجر 11", "Merchant 11", ["Merchant-11", "Merchant11"], 6, [8, 9, 7]),
+         ("التاجر 10", "Merchant 10", ["Merchant-10", "Merchant10"], 7, [8, 7, 9]),
+         ("التاجر 15", "Merchant 15", ["Merchant-15", "Merchant15"], 6, [9, 9, 8]),
+         ("التاجر 20", "Merchant 20", ["Merchant-20", "Merchant20"], 6, [8, 9, 7]),
+         ("التاجر 18", "Merchant 18", ["Merchant-18", "Merchant18"], 5, [7, 6, 6]),
+         ("التاجر 08", "Merchant 08", ["Merchant-08", "Merchant08"], 5, [7, 7, 6]),
+         ("التاجر 23", "Merchant 23", ["Merchant-23", "Merchant23"], 6, [10, 10, 9]),
+         ("التاجر 07", "Merchant 07", ["Merchant-07", "Merchant07"], 7, [8, 8, 7]),
+         ("التاجر 12", "Merchant 12", ["Merchant-12", "Merchant12"], 6, [8, 9, 7]),
+         ("التاجر 02", "Merchant 02", ["Merchant-02", "Merchant02"], 7, [8, 9, 7]),
+         ("التاجر 06", "Merchant 06", ["Merchant-06", "Merchant06"], 5, [7, 7, 6]),
+         ("التاجر 19", "Merchant 19", ["Merchant-19", "Merchant19"], 6, [8, 8, 7]),
+         ("التاجر 13", "Merchant 13", ["Merchant-13", "Merchant13"], 6, [8, 9, 7]),
+         ("التاجر 22", "Merchant 22", ["Merchant-22", "Merchant22"], 6, [10, 10, 9]),
+         ("التاجر 05", "Merchant 05", ["Merchant-05", "Merchant05"], 6, [9, 10, 8]),
+         ("التاجر 04", "Merchant 04", ["Merchant-04", "Merchant04"], 6, [8, 8, 7]),
+         ("التاجر 09", "Merchant 09", ["Merchant-09", "Merchant09"], 5, [8, 7, 7]),
+         ("التاجر 25", "Merchant 25", ["Merchant-25", "Merchant25"], 8, [9, 10, 8]),
+         ("التاجر 24", "Merchant 24", ["Merchant-24", "Merchant24"], 6, [8, 8, 7])]
 SECTORS = [("للإلكترونيات", "Electronics", "Elec.", ["هاتف", "حاسب محمول", "شاشة"], ["a phone", "a laptop", "a TV screen"]),
            ("للأثاث", "Furniture", "Furn.", ["كنبة", "طاولة طعام", "خزانة"], ["a sofa", "a dining table", "a wardrobe"]),
            ("للأجهزة المنزلية", "Home Appliances", "Appl.", ["غسالة", "مكيف", "ثلاجة"], ["a washing machine", "an air conditioner", "a fridge"]),
            ("للأزياء", "Fashion", "Fash.", ["حذاء رياضي", "عباءة", "حقيبة"], ["running shoes", "an abaya", "a handbag"]),
            ("لقطع غيار السيارات", "Auto Parts", "Auto", ["بطارية سيارة", "إطارات", "مساحات"], ["a car battery", "tyres", "wiper blades"]),
            ("للمجوهرات", "Jewellery", "Jewel.", ["عقد ذهب", "خاتم", "ساعة"], ["a gold necklace", "a ring", "a watch"])]
-UNKNOWN = [("الوفاء للألعاب", "Al-Wafa Toys"), ("الضياء للعطور", "Al-Diyaa Perfumes"), ("السنبلة للتمور", "Al-Sunbula Dates"),
-           ("البشائر للسفر", "Al-Bashaer Travel"), ("القمة للرياضة", "Al-Qimma Sports"), ("الندى للزهور", "Al-Nada Flowers")]
+UNKNOWN = [("التاجر 26 للألعاب", "Merchant 26 Toys"), ("التاجر 27 للعطور", "Merchant 27 Perfumes"), ("التاجر 28 للتمور", "Merchant 28 Dates"),
+           ("التاجر 29 للسفر", "Merchant 29 Travel"), ("التاجر 30 للرياضة", "Merchant 30 Sports"), ("التاجر 31 للزهور", "Merchant 31 Flowers")]
 
 REGIONS = [(f"R{i:02d}", f"Region {i:02d}", f"المنطقة {i:02d}") for i in range(1, 14)]
 
@@ -247,7 +263,7 @@ def main() -> None:
     # ---------------- merchants registry
     merchants = []
     mid = 1001
-    for ri, (rar, ren, _) in enumerate(ROOTS):
+    for ri, (rar, ren, *_) in enumerate(ROOTS):
         for si, (sar, sen, _, _, _) in enumerate(SECTORS):
             merchants.append(dict(merchant_id=f"M{mid}", name_ar=f"{rar} {sar}", name_en=f"{ren} {sen}",
                                   cr_number=str(1010000000 + rng.randint(100000, 999999)), sector=sen,
@@ -261,29 +277,34 @@ def main() -> None:
     registry = merchants + dup_reg
 
     def raw_variant(m, rng, script=None):
-        rar, ren, ren_alts = ROOTS[m["root"]]
+        rar, ren, ren_alts, rar_len, ren_lens = ROOTS[m["root"]]
         sar, sen, sabbr, _, _ = SECTORS[m["sec"]]
         script = script or rng.choice(["ar", "ar", "en", "en", "mixed"])
         if script == "ar":
-            root = rar
+            root, width = rar, rar_len
             if rng.random() < 0.3: root = root.replace("أ", "ا").replace("إ", "ا")
             if rng.random() < 0.3: root = root.replace("ة", "ه")
-            if rng.random() < 0.2: root = root[2:]  # without the article
+            if rng.random() < 0.2: root, width = root[2:], width - 2  # without the article
             if rng.random() < 0.15: root = root.replace("ى", "ي")
             name = f"{root} {sar}"
             pre = rng.choice(["", "", "شركة ", "مؤسسة ", "متجر "])
             suf = rng.choice(["", "", "", " المحدودة"])
             name = pre + name + suf
-            if rng.random() < 0.1 and len(name) > 6:
-                i = rng.randrange(3, len(name) - 1); name = name[:i] + name[i + 1:]
+            width = len(pre) + width + 1 + len(sar) + len(suf)
+            if rng.random() < 0.1 and width > 6:
+                i = min(rng.randrange(3, width - 1), len(name) - 2); name = name[:i] + name[i + 1:]  # a dropped character
         elif script == "en":
-            root = rng.choice([ren] + ren_alts)
+            alts = [ren] + ren_alts
+            root = rng.choice(alts)
+            width = ren_lens[alts.index(root)]
             sec = sen if rng.random() < 0.7 else sabbr
             name = f"{root} {sec}"
-            name = name + rng.choice(["", "", " Co.", " Est.", " LLC"])
+            suf = rng.choice(["", "", " Co.", " Est.", " LLC"])
+            name = name + suf
+            width = width + 1 + len(sec) + len(suf)
             name = rng.choice([name, name.upper(), name.lower()])
-            if rng.random() < 0.1 and len(name) > 6:
-                i = rng.randrange(3, len(name) - 1); name = name[:i] + name[i + 1:]
+            if rng.random() < 0.1 and width > 6:
+                i = min(rng.randrange(3, width - 1), len(name) - 2); name = name[:i] + name[i + 1:]  # a dropped character
         else:
             name = f"{rar} {sen}" if rng.random() < 0.5 else f"{rng.choice([ren] + ren_alts)} {sar}"
         return " ".join(name.split())
@@ -624,7 +645,8 @@ def main() -> None:
     defects["D9_registry_duplicate"] = [d["merchant_id"] for d in dup_reg]
     wj(REF / "seeded_defects.json", {k: dict(count=len(v), examples=v[:5]) for k, v in defects.items()})
 
-    # Lab 3.3: 600 raw merchant names, 300 of them labelled
+    # The merchant-matching lab of earlier editions drew 600 raw names here. Matching is taught in DS-202
+    # and the files are no longer written, but the draws stay so that every later file keeps its bytes.
     raw = []
     for k in range(560):
         m = rng.choice(merchants)
@@ -633,10 +655,6 @@ def main() -> None:
         u = UNKNOWN[k % len(UNKNOWN)]
         raw.append(dict(raw_id=f"N{561 + k:04d}", name_raw=u[0] if k % 2 else u[1], truth="NONE"))
     rng.shuffle(raw)
-    wr(DATA / "matching" / "merchant_raw.csv", [dict(raw_id=r["raw_id"], name_raw=r["name_raw"]) for r in raw])
-    lab = [r for r in raw if r["truth"] == "NONE"][:30] + [r for r in raw if r["truth"] != "NONE"][:270]
-    lab.sort(key=lambda r: r["raw_id"])
-    wr(DATA / "matching" / "labelled_300.csv", [dict(raw_id=r["raw_id"], name_raw=r["name_raw"], merchant_id=r["truth"]) for r in lab])
 
     # ---------------- Day 4: two refreshes and their lineage, built from the clean extract
     late = []
@@ -696,14 +714,14 @@ def main() -> None:
 
     def lineage(log, regs):
         ev = []
-        prev = {"namespace": "bayyin-portal", "name": "complaints_extract", "facets": {"rows": log["inputs"][0]["rows"]}}
+        prev = {"namespace": "complaints-portal", "name": "complaints_extract", "facets": {"rows": log["inputs"][0]["rows"]}}
         for s in log["steps"]:
-            out = {"namespace": "bayyin-prep", "name": f"complaints_{s['step']}", "facets": {"rows": s["rows_out"]}}
+            out = {"namespace": "complaints-prep", "name": f"complaints_{s['step']}", "facets": {"rows": s["rows_out"]}}
             inputs = [prev]
             if s["step"] == "enrich":
-                inputs.append({"namespace": "bayyin-reference", "name": "regions", "facets": {"version": regs[0]["version"]}})
+                inputs.append({"namespace": "complaints-reference", "name": "regions", "facets": {"version": regs[0]["version"]}})
             ev.append({"eventType": "COMPLETE", "eventDate": log["refresh_date"], "run": {"runId": f"{log['run_id']}-{s['step']}", "facets": {"parent": log["run_id"], "code_version": log["code_version"], "params": s.get("params", {})}},
-                       "job": {"namespace": "bayyin-prep", "name": s["step"]}, "inputs": inputs, "outputs": [out]})
+                       "job": {"namespace": "complaints-prep", "name": s["step"]}, "inputs": inputs, "outputs": [out]})
             prev = out
         return ev
 
@@ -745,6 +763,20 @@ def main() -> None:
                  new_dedupe_key=dict(n=n3, rate=r3_), run_b=dict(n=nb, rate=rb), corrected=dict(n=nc, rate=rc))
     wj(REF / "d4_3_attribution.json", steps)
 
+    # ---------------- Lab 3.3: the September 2026 delivery, for profile monitoring
+    # Its own random stream (seed 311 + 33), so nothing above changes. Three unknown defects, none of
+    # which fails a rule: the portal app release of 8 September stops sending the merchant id and
+    # starts the category list on DELIVERY; the call-centre export stops after 19 September.
+    mon = monitoring_delivery(random.Random(SEED + 33), clean)
+    wr(DATA / "monitoring" / "delivery_2026_09.csv.gz", mon, ex_fields, gz=True)
+    wr(DATA / "monitoring" / "upstream_changes.csv", [
+        dict(change_date="2026-08-18", system="regions service", change="population table 2026.2 published", announced_by="Data engineer"),
+        dict(change_date="2026-09-08", system="portal app 5.0", change="new merchant search screen; category list reordered", announced_by="Portal product owner"),
+        dict(change_date="2026-09-14", system="web form", change="help text of the amount field reworded", announced_by="Portal product owner"),
+        dict(change_date="2026-09-20", system="call-centre system", change="nightly export job moved to a new server", announced_by="Call-centre systems lead"),
+        dict(change_date="2026-09-27", system="case-action log", change="officer screen colours changed", announced_by="Case management lead"),
+    ])
+
     # ---------------- reference results for the safety nets and the answer key
     def labels_of(rows):
         return [[r["R1"], r["R2"], r["R3"]] for r in rows]
@@ -758,6 +790,39 @@ def main() -> None:
         r04_aug=steps))
     print("corpus", len(corpus), "| pilot", len(pilot), "| ops rows", len(ops), "| extract", len(clean), "->", len(seeded))
     print("R04 August:", json.dumps(steps))
+
+
+def monitoring_delivery(rng: random.Random, clean: list[dict]) -> list[dict]:
+    """The September 2026 delivery: rows drawn from the summer months of the clean extract, given
+    September dates, with the three upstream changes applied. Every row passes the rules of Lab 3.2."""
+    sizes = {"app": 1104, "web": 752, "call_centre": 458, "email": 251}
+    release, cc_stop, extract_day = date(2026, 9, 8), date(2026, 9, 19), date(2026, 10, 4)
+    templates = defaultdict(list)
+    for r in clean:
+        if r["received_date"] >= "2026-06-01" and r["region_code"] != "R04":
+            templates[r["channel"]].append(r)
+    out = []
+    for ch in sorted(sizes):
+        for _ in range(sizes[ch]):
+            t = rng.choice(templates[ch])
+            d = date(2026, 9, rng.randint(1, 30))
+            mref = t["merchant_ref"]
+            if ch == "app" and d >= release and rng.random() < 0.92:
+                mref = ""  # the new search screen sends the typed name only
+            cat = t["category_code"]
+            if ch == "app" and d >= release and rng.random() < 0.30:
+                cat = "DELIVERY"
+            status, closed = t["status"], ""
+            if status == "closed":
+                room = (extract_day - d).days
+                closed = (d + timedelta(days=rng.randint(1, max(1, min(40, room))))).isoformat()
+            if ch == "call_centre" and d > cc_stop:
+                continue  # not in this delivery: the export stopped
+            out.append(dict(t, received_date=d.isoformat(), merchant_ref=mref, category_code=cat, status=status, closed_date=closed))
+    out.sort(key=lambda r: (r["received_date"], r["channel"], r["complaint_id"]))
+    for k, r in enumerate(out):
+        r["complaint_id"] = f"C{600001 + k}"
+    return out
 
 
 if __name__ == "__main__":

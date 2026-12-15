@@ -1,4 +1,4 @@
-"""The preparation notebook Bayyin used before the pipeline, kept as its cells. Lab 4.1 runs it twice.
+"""The preparation notebook the consumer protection office used before the pipeline, kept as its cells. Lab 4.1 runs it twice.
 
 Each entry of CELLS is one notebook cell, run in a shared namespace in the order it is given, as a
 person would run them. Do not fix it here: Lab 4.1 is about finding what makes it unrepeatable."""

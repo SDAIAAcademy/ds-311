@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -71,7 +71,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **18** mixed Arabic and English
 - **2** WARRANTY in mixed text
 
-A rater who misses every WARRANTY complaint still scores above 98% on this gold set.
+A rater who misses every WARRANTY complaint still scores above 98% on this golden set.
 
 #### [day2#stratify-on-known-fields] Stratify on what is known before labelling
 
@@ -131,7 +131,7 @@ Each drawn complaint stands for Nh / nh complaints of its stratum.
 
 *Checkpoint*
 
-**Question:** Bayyin must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?
+**Question:** The office must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?
 
 - A. The true category of each complaint
 - B. Nothing: draw a random sample of 480 instead
@@ -239,7 +239,7 @@ Tomorrow's work: 3.5 adjudicator hours, 8.3 hours of re-labelling, 3.6 hours in 
 
 *Checkpoint*
 
-**Question:** A new rater has answered 12 gold questions and got all 12 right. Bayyin's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?
+**Question:** A new rater has answered 12 gold questions and got all 12 right. The office's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?
 
 - A. Pass: 100% accuracy
 - B. Too few: keep giving gold questions until 30
@@ -419,7 +419,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
 
 #### [day2#prelabel-call] One chat-completions call per masked complaint
 
-*Fahis, the pre-labelling step*
+*The pre-labelling step*
 
 Prompt for System message:
 
@@ -495,7 +495,7 @@ Mask and classify complaints before any model call, pre-label the masked ones th
 - **Own baseline for drift.** A team rule finds the lowest; an own-baseline rule finds who changed.
 - **Mask, classify, then count cost.** Nothing Restricted leaves; cost is compared within the error limit.
 
-#### [day2#next] Day 3: Rules and contracts
+#### [day2#next] Day 3: Rules, monitors and contracts
 
 *Next*
 

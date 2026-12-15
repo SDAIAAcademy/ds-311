@@ -1,7 +1,7 @@
 [project]
 name = "ds-311-labs"
 version = "2027.1.0"
-description = "Lab notebooks for the SDAIA Academy course DS-311 Data Quality, Labelling and Pipelines for Analysis (case: Bayyin Consumer Protection Office)"
+description = "Lab notebooks for the SDAIA Academy course DS-311 Data Quality, Labelling and Pipelines for Analysis (case: a consumer protection office)"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "duckdb>=1.4",

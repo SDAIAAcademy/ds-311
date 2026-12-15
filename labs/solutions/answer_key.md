@@ -15,8 +15,8 @@ judgement (a guideline's wording, the list of anomalies), the key gives one defe
 | 2.3 Drifting rater | R5 from 0.975 to 0.375 (z = 5.37): drift, 211 labels to re-check. R6 steadily low. R4 had 69.4 minutes of distressing content on day 7. |
 | 2.4 Cost per accepted label | A naive phone pattern leaves 19 of 40 with an identifier. Double SAR 1.94 at 0.3% error; audited single SAR 0.93 at 5.0%; model-assisted SAR 0.37 at 10.0%. 28% of wrong pre-labels confirmed. |
 | 3.1 Profile, propose rules | Anomalies: 60 duplicate ids, 170 invalid codes, 619 amounts above SAR 50,000 (max 694,783), 12 future dates, 85 closed before received, 600 bad regions, 150 orphan actions, 3 registry duplicates. Nine proposed rules over six dimensions. |
-| 3.2 Warning and blocking | A01 (619) and A02 (1,195) stop the run; the other rules quarantine or log. Every listed defect caught in full; no rule fires on the clean tables. Pandera: 120, 170, 619. |
-| 3.3 Merchant names | Arabic and English registry names give the same key for all 150 merchants. Precision 1.000 and recall 0.981 at threshold 60; five misses, all misspelt sector words. Blocking: 1,354 comparisons of 90,000. |
+| 3.2 Warning and blocking | A01 (619) and A02 (1,195) stop the run; the other rules quarantine or log. Every listed defect caught in full; no rule fires on the clean tables. Stretch: 29,726 of 30,000 rows load with their types; 269 amounts and 5 dates in the reject table; A01 after TRY_CAST catches 0. |
+| 3.3 Profile monitoring | All 9 complaint rules pass on the September delivery. 44 metrics; 5 outside three-standard-deviation limits: app empty merchant id 0.195 to 0.756 (z 44.3), app DELIVERY 0.212 to 0.392 (z 19.1), app REFUND (z -8.4), call-centre rows 449 to 298 (z -8.1), web empty closed date (z -3.5). App PSI 0.164 against at most 0.020 in a normal month. Both app alerts start on 2026-09-08; the call-centre file ends on 2026-09-19. Causes: release (3), late source (1), chance (1). Stretch: 39 alerts at two standard deviations and 8 at three over the 12 normal months. |
 | 3.4 Contract | 23 of 23 checks pass on the 30,000-row table. Change A (rename, text amounts) fails 3 checks; change B (added nullable column) passes. Versions 2.0.0, 1.1.0, 1.0.1. |
 | 4.1 Steps and runner | Causes in cells 2 (clock), 3 (state changed in place), 4 (unseeded shuffle), 5 (set order). Two runs write the same bytes; DuckDB 2.0.0 as pinned. |
 | 4.2 Quarantine and block | Rule-by-rule quarantine counts 970 orphan actions (150 when all rules judge first). Seeded: exit 2, blocked by A01 and A02. Corrected: exit 0, 915 complaints and 150 actions quarantined. The clone publishes the same bytes. |
@@ -25,6 +25,6 @@ judgement (a guideline's wording, the list of anomalies), the key gives one defe
 
 ## Which labs call a model
 
-Only Lab 2.4 (pre-labels by Fahis) calls a hosted model, through `bayyin.chat()`. With a free
+Only Lab 2.4 (model pre-labels) calls a hosted model, through `office.chat()`. With a free
 OpenRouter key it uses the model named in `.env`; without one, or when the key is refused, it uses
 the scripted stand-in and says so. The numbers above for Lab 2.4 come from the stand-in.

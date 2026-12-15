@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,28 +27,28 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Labels.** A guideline, a pilot, agreement, adjudication and a revision.
-- **Day 2 · Operations.** A golden set, gold checks, review queues, drift and cost.
-- **Day 3 · Rules.** Profiles, severity rules, merchant matching and a contract.
-- **Day 4 · Pipelines.** Steps, gates, lineage, a changed figure and a datasheet.
+- **Day 1 · Labels.** A guideline, a pilot, agreement and a revision.
+- **Day 2 · Operations.** Gold checks, review queues, drift and cost.
+- **Day 3 · Rules.** Owned rules, a schema at read, monitors and a contract.
+- **Day 4 · Pipelines.** Gates, late sources, lineage and a datasheet.
 
-> **Day 5 · Capstone.** A labelled, quality-gated table for a second case, in a public repository, reviewed live while the assessor seeds a defect.
+> **Day 5 · Capstone.** A labelled, quality-gated table for a second case, reviewed live while the assessor seeds a defect.
 
 #### [day1#measure-then-decide] Every claim about the data is measured before it is trusted
 
 *How this course works*
 
-- **Labels are measurements.** They have a construct, an instrument and an error, like any other measurement.
-- **Rules have owners.** A threshold is a business decision someone signs, not a default in a library.
-- **Runs leave evidence.** Run logs and lineage answer "why did this number change" without guessing.
+- **Labels are measurements.** A construct, an instrument and an error.
+- **Rules have owners.** A threshold is a decision someone signs, not a library default.
+- **Runs leave evidence.** Run logs and lineage explain a changed number.
 
-> **AI policy.** AI off for the supervised check and for the first lab of Day 1 and Day 3. In the other labs an assistant may explain an error but not write the guideline or the rules. In the capstone anything goes, and model pre-labels are always checked by a person.
+> **AI policy.** AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write the guideline or the rules.
 
-#### [day1#bayyin-office] Bayyin Consumer Protection Office and its complaints
+#### [day1#case-office] A consumer protection office and its complaints
 
 *One case study all week*
 
-A fictional regulator with 30,000 synthetic complaints in Arabic and English. Its analysts publish a monthly complaint rate per 100,000 residents by region.
+The case organisation: a fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.
 
 - **Head of market monitoring.** Owns the monthly rate.
 - **Labelling lead.** Also the adjudicator.
@@ -61,21 +61,21 @@ A fictional regulator with 30,000 synthetic complaints in Arabic and English. It
 
 | Data | Size | Used on |
 | --- | --- | --- |
-| Complaint texts in MSA, Gulf dialect, English and mixed | 30,000 | Days 1 and 2 |
+| Complaint texts in four language varieties | 30,000 | Days 1 and 2 |
 | Pilot labels: three raters, two rounds | 300 x 3 x 2 | Day 1 |
-| An operations round: six raters over ten days | 2,986 labels | Day 2 |
+| Six raters over ten days | 2,986 labels | Day 2 |
 | Four source tables with seeded defects | 30,300 rows | Days 3 and 4 |
 | Two pipeline runs with lineage records | 2 runs | Day 4 |
 
-About 18% of the texts carry planted personal data (phone numbers, e-mail addresses, ID numbers, IBANs). It is masked before any model call on Day 2.
+About 18% of the texts carry planted personal data, masked before any model call on Day 2.
 
 #### [day1#setup-check] Clone, sync, run the setup check
 
 *Lab environment*
 
-1. Every lab starts from a **supplied reference state**: a file in `labs/data/`. No lab needs an earlier one.
-2. Run `00_setup_check.ipynb` once. It imports every package and reads one file of each kind.
-3. One lab on Day 2 calls a free hosted model. Without a key it runs on a scripted stand-in.
+1. Every lab starts from a **supplied state** in `labs/data/`; no lab needs an earlier one.
+2. Run `00_setup_check.ipynb` once.
+3. One Day 2 lab can call a free hosted model; without a key it uses a scripted stand-in.
 
 ```bash
 # file: terminal (local option)
@@ -91,7 +91,7 @@ uv run jupyter lab
 
 - **Session 1 · What a label measures**: A label is a measurement of a construct, and disagreement shows where the construct is unclear
 - **Session 2 · Writing a guideline**: Definitions, ordered decision rules, edge cases and the rules for raters' wellbeing, written as a versioned document
-- **Session 3 · Agreement statistics**: Percent agreement, Cohen's kappa and Krippendorff's alpha, by category, rater and language, with intervals
+- **Session 3 · Agreement statistics**: Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals
 - **Session 4 · Adjudication and revision**: Disagreements decided against the guideline with a reason, and a revision that the next round measures
 
 ### Session 1: What a label measures
@@ -112,18 +112,18 @@ uv run jupyter lab
 - **Instrument.** A person reading text under a guideline. Change the guideline and you change the instrument.
 - **Error.** Two people reading the same complaint give different labels. That spread is measurable.
 
-> **So.** A complaint rate by category is only as reliable as the labels under it. The analyst who publishes it owns that reliability.
+> **So.** A rate by category is only as reliable as the labels under it.
 
 #### [day1#labels-feed-decisions] Labels become figures, and figures become enforcement
 
-*Why it matters at Bayyin*
+*Why it matters at the office*
 
 1. **1 · Complaint** free text, any dialect
 2. **2 · Label** one of six categories
 3. **3 · Figure** rate by category, region, merchant
 4. **4 · Action** inspection, warning, public notice
 
-If raters split REFUND and DEFECT differently from month to month, a rise in refund refusals can be a change of raters, not of merchants.
+If raters split REFUND and DEFECT differently each month, a rise in refusals can be a change of raters, not merchants.
 
 #### [day1#six-categories] Six categories, and the overlaps already visible
 
@@ -142,12 +142,12 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 *The same text, two honest readings*
 
-**Complaint C103462, Gulf dialect:** شريت خزانة من الفارس للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
+**Complaint C103462, Gulf dialect:** شريت خزانة من التاجر 04 للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
 
 - **Rater who says DEFECT.** Measured "what is wrong with the product".
 - **Rater who says REFUND.** Measured "what did the merchant refuse".
 
-> **Neither rater is careless.** The schema has not said which question the label answers.
+> **Neither is careless.** The schema never said which question the label answers.
 
 #### [day1#disagreement-is-signal] Disagreement shows where the construct is unclear
 
@@ -155,8 +155,8 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 - **Random** disagreement: tiredness, a misread word. It spreads over every pair of categories.
 - **Systematic** disagreement: two readings of the schema. It piles up on one pair, such as DEFECT and REFUND.
-- Systematic splits are fixed by the **guideline**; random ones by training, workload and checks.
-- Some items are genuinely ambiguous: record them as edge cases rather than forcing a vote.
+- The **guideline** fixes systematic splits; training and checks fix random ones.
+- Genuinely ambiguous items become edge cases, not votes.
 
 #### [day1#forty-complaint-splits] On 40 complaints, three people agreed on 26
 
@@ -172,17 +172,15 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 **0.68 to 0.85** pairwise percent agreement
 
-Pairs of people who disagreed, counted by the two categories they gave.
+Disagreeing pairs, by the two categories given.
 
 #### [day1#annotation-tools] The tool records labels; it does not define them
 
 *Where labelling happens*
 
-- **Annotation platforms.** Label Studio, Argilla: queues, several raters per item, export with rater ids.
-- **A locked spreadsheet.** Validation lists for the codes, protected columns, one sheet per rater.
+- **Annotation platforms.** Label Studio, Argilla: queues, several raters per item.
+- **A locked spreadsheet.** Validation lists, protected columns, one sheet per rater.
 - **What all need.** Rater id, item id, guideline version and time spent on every label.
-
-This week's labs use files with those four fields, so every number can be recomputed on a laptop.
 
 #### [day1#checkpoint-1] What does a pile of splits on one pair tell you?
 
@@ -227,8 +225,8 @@ Label 40 complaints with only the six category names (AI-off), compare with two 
 - **Decision rules.** An order that resolves every overlap to one label.
 - **Edge cases.** Decided examples raters can match against.
 - **Language notes.** Dialect words and code-switching that signal a fact.
-- **Wellbeing.** Who labels distressing content, and for how long.
-- **Version and change log.** Every label records the version it was made under.
+- **Wellbeing.** Who labels distressing content.
+- **Version and change log.** Each label records its version.
 
 #### [day1#definition-with-excludes] An exclude names where the case goes instead
 
@@ -269,8 +267,8 @@ def decide(f):
     ...
 ```
 
-- **Facts, not words.** Ten yes-or-no facts a reader takes from the text, in any language.
-- **A test set.** Twelve edge cases the labelling lead already decided. All twelve must pass.
+- **Facts, not words.** Ten yes-or-no facts read from the text, in any language.
+- **A test set.** Twelve decided edge cases; all must pass.
 
 #### [day1#dialect-and-code-switching] The same fact, written four ways
 
@@ -283,7 +281,7 @@ def decide(f):
 | Mixed | طلبت refund ورفضوا. |
 | English | I asked for a refund and they refused. |
 
-About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.
+About 28% of the office's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.
 
 #### [day1#distressing-content-rule] The guideline says who labels distressing content, and for how long
 
@@ -291,10 +289,10 @@ About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and Engli
 
 - About 3% of complaints describe threats or abuse by a merchant's staff.
 - Only raters who opted in and were briefed label them.
-- A daily limit, 60 minutes at Bayyin, and a break after every 20.
-- A risk to someone's safety goes to the duty officer the same day.
+- A daily limit of 60 minutes, with a break after every 20.
+- A safety risk goes to the duty officer the same day.
 
-- **Why in the guideline.** A limit nobody wrote down cannot be enforced or checked. On Day 2 you check it from the workload log.
+- **Why in the guideline.** An unwritten limit cannot be checked. Day 2 checks it from the workload log.
 
 #### [day1#guideline-versions] Every label carries the guideline version it was made under
 
@@ -304,7 +302,7 @@ About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and Engli
 2. **v1.0** definitions, rules, edge cases: Lab 1.2
 3. **v1.1** revised from adjudication: Lab 1.4, pilot round 2
 
-> **Rule of thumb.** A change that alters what a label means needs a new version; old labels are re-checked or flagged, never silently mixed.
+> **Rule of thumb.** A change in meaning needs a new version; old labels are re-checked or flagged, never silently mixed.
 
 #### [day1#checkpoint-2] Which rule decides this complaint?
 
@@ -338,43 +336,19 @@ Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, 
 
 *Session 3*
 
-- Compute kappa for each pair of raters and explain the chance correction
+- Apply the kappa of AE-201 to each pair of three raters on six categories
 - Compute Krippendorff's alpha from a coincidence matrix
 - Report agreement by category and language with bootstrap intervals
 
-#### [day1#percent-agreement-flatters] Percent agreement counts luck as skill
+#### [day1#cohen-kappa] Kappa: the share of possible agreement above chance, once for each pair
 
-*The first number everyone computes*
+*Recap of AE-201, on six categories and three raters*
 
-- **0.54** all three raters agree, round 1
-- **0.65 to 0.70** agreement of each pair
-- **0.20** pair agreement expected by chance
-
-Chance agreement for two raters is the sum over categories of pa(c) x pb(c): how often they would match if each labelled at random with their own frequencies.
-
-#### [day1#prevalence-paradox] With a dominant category, 90% agreement can be worth nothing
-
-*Why chance correction matters*
-
-|  | Rater A says "yes" 90% | Rater B says "yes" 90% |
-| --- | --- | --- |
-| Agreement by chance | 0.9 x 0.9 + 0.1 x 0.1 = 0.82 |  |
-| Observed agreement | 0.90 |  |
-| Kappa | (0.90 - 0.82) / (1 - 0.82) = 0.44 |  |
-
-> **What goes wrong.** A rare category such as WARRANTY looks reliable on percent agreement because both raters almost always say "no".
-
-#### [day1#cohen-kappa] Kappa: the share of possible agreement above chance
-
-*Two raters*
-
-```python
-# file: Lab 1.3
-def kappa(a, b):
-    po = mean(x == y for x, y in zip(a, b))
-    pe = chance_agreement(a, b)
-    return (po - pe) / (1 - pe)
-```
+| Round 1, 300 complaints | Value |
+| --- | --- |
+| All three raters agree | 0.54 |
+| Agreement of each pair | 0.65 to 0.70 |
+| Pair agreement expected by chance | 0.20 |
 
 | Item | Value |
 | --- | --- |
@@ -382,7 +356,7 @@ def kappa(a, b):
 | R1 and R3 | 0.619 |
 | R2 and R3 | 0.564 |
 
-Cohen's kappa compares exactly two raters, each labelling every item. Three raters give three kappas.
+Cohen's kappa compares exactly two raters. Three raters give three kappas, and none of them uses every label.
 
 #### [day1#krippendorff-alpha] Krippendorff's alpha compares observed with expected disagreement
 
@@ -395,7 +369,7 @@ Cohen's kappa compares exactly two raters, each labelling every item. Three rate
 
 **0.594** alpha, round 1, three raters, 300 complaints
 
-- A rater who skipped twenty complaints changes it only to 0.591: alpha uses whatever labels each item has.
+- With twenty labels missing it is 0.591: alpha uses the labels each item has.
 
 #### [day1#coincidence-matrix] The off-diagonal cells name the pairs to fix
 
@@ -444,7 +418,7 @@ Of 40 WARRANTY labels in round 1, the coincidences put 20 against DEFECT and onl
 - Alpha by category, with the number of labels each rests on.
 - Alpha by rater pair or with each rater left out, to find one reader who differs.
 - Alpha by language variety.
-- The guideline version, the raters and the sample it was measured on.
+- The guideline version, raters and sample.
 
 #### [day1#checkpoint-3] Which agreement figure do you trust?
 
@@ -466,7 +440,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 [D1_3_compute_kappa_alpha.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 
 - [ ] Percent agreement, and why it flatters (4 min)
-- [ ] Cohen's kappa for each pair of raters (6 min)
+- [ ] Kappa for each pair of raters, as in AE-201 (6 min)
 - [ ] Krippendorff's alpha from the coincidence matrix (7 min)
 - [ ] By category and by variety, with intervals (8 min)
 - [ ] ✱ Stretch: Alpha when one rater skipped twenty complaints
@@ -488,7 +462,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 **8 of 28** majorities in the 30 disagreements that the adjudicator overturned
 
 - Two raters who share a misreading outvote the one who read the rule.
-- A vote has no reason attached, so it teaches the guideline nothing.
+- A vote has no reason, so it teaches the guideline nothing.
 - Adjudication applies the guideline, and records why.
 
 #### [day1#adjudication-methods] Choose the adjudication method by the kind of disagreement
@@ -510,7 +484,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 - **MISREAD.** A rater missed a fact, often in dialect or mixed text. The language notes may need a line.
 - **DEFINITION.** The definition did not cover the case. The guideline must change.
 
-Counted over the 30 disagreements, the codes say which part of the guideline to revise.
+Counted over 30 disagreements, the codes say what to revise.
 
 #### [day1#adjudicate-from-facts] Agree on the facts, and the rules give the label
 
@@ -576,7 +550,7 @@ Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.
 
 *Day 1 · wrap-up*
 
-- **Labels are measurements.** A construct, an instrument and an error. Measure the error twice before trusting a figure.
+- **Labels are measurements.** Measure their error before trusting a figure.
 - **Correct for chance.** Report alpha with an interval, by category and by language, not percent agreement alone.
 - **Revise with evidence.** Adjudicate with reasons; tie each change to a count; measure again.
 
@@ -584,4 +558,4 @@ Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.
 
 *Next*
 
-Keep guideline v1.1 and your agreement report. Tomorrow: a golden set, gold checks over six raters, a drifting rater, and the cost of each labelling design.
+Keep guideline v1.1 and your agreement report. Tomorrow: gold checks over six raters, a drifting rater, and the cost of each design.

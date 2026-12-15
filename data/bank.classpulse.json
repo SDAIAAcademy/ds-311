@@ -18,15 +18,19 @@
       },
       {
         "code": "LO4",
-        "description": "Implement quality rules with thresholds and severities, and a data contract for the prepared table, given four source tables with seeded defects"
+        "description": "Implement quality rules with owners, thresholds and severities, a schema declared at read with a reject table, and a data contract for the prepared table, given four source tables with seeded defects"
       },
       {
         "code": "LO5",
-        "description": "Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, given a repository with continuous integration"
+        "description": "Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, and decide what it publishes when a source is late, given a repository with continuous integration"
       },
       {
         "code": "LO6",
-        "description": "Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their lineage records and a stakeholder asking which figure is right"
+        "description": "Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their run logs and lineage events, and a stakeholder asking which figure is right"
+      },
+      {
+        "code": "LO7",
+        "description": "Configure profile monitoring that flags defects no rule names, such as missingness that jumps after an upstream release, with limits set from normal months, given twelve monthly deliveries and a new one"
       }
     ]
   },
@@ -53,7 +57,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Random error spreads over many pairs. A pile on one pair is two readings of the schema, which a guideline rule fixes.",
+      "explanation": "Random error spreads over many pairs; a pile on one pair is two readings of the schema.",
       "misconceptions": [
         "",
         "Treats a systematic pattern as random error: tiredness would spread over every pair",
@@ -63,8 +67,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 16
     },
     {
@@ -89,7 +93,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The rules are applied in order and the first that applies decides: a repair refused under warranty is WARRANTY whatever else the complaint says.",
+      "explanation": "The first rule that applies decides: a repair refused under warranty is WARRANTY.",
       "misconceptions": [
         "Applies the rules in the order the facts appear in the text, not the guideline's order",
         "Labels the product's state, the construct the guideline chose not to measure",
@@ -99,8 +103,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 26
     },
     {
@@ -125,7 +129,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "When both say \"no\" 97% of the time, chance agreement is about 94%; only a chance-corrected figure on enough WARRANTY labels shows whether they agree on the rare cases.",
+      "explanation": "When both say \"no\" 97% of the time, chance agreement is about 94%; only a chance-corrected figure on enough WARRANTY labels shows agreement on the rare cases.",
       "misconceptions": [
         "Takes raw agreement at face value when one answer dominates",
         "",
@@ -135,9 +139,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 37
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 35
     },
     {
       "id": "checkpoint-4-q1",
@@ -161,7 +165,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "An acceptable entry changes something a rater applies and cites the measured disagreement, so round 2 can show whether it worked.",
+      "explanation": "It changes something a rater applies and cites the measured split, so round 2 can test it.",
       "misconceptions": [
         "Describes an intention with no measured disagreement behind it",
         "Cites evidence but changes nothing a rater can apply",
@@ -171,9 +175,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 46
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 44
     },
     {
       "id": "review-day1-q1",
@@ -207,14 +211,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 2
     },
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "Bayyin must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?",
+      "prompt": "The office must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?",
       "options": [
         "The true category of each complaint",
         "Nothing: draw a random sample of 480 instead",
@@ -235,7 +239,7 @@
       "displayMode": "full",
       "explanation": "Strata must use fields known before labelling; a pre-label that predicts WARRANTY, with a floor, raises the count of the rare category.",
       "misconceptions": [
-        "Uses information that only exists after the labelling the gold set is meant to check",
+        "Uses information that only exists after the labelling the golden set is meant to check",
         "Assumes a larger random sample fixes rarity; it scales the rare count only slowly",
         "Balances something that does not predict the rare category",
         ""
@@ -243,14 +247,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 12
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "A new rater has answered 12 gold questions and got all 12 right. Bayyin's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?",
+      "prompt": "A new rater has answered 12 gold questions and got all 12 right. The office's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?",
       "options": [
         "Pass: 100% accuracy",
         "Too few: keep giving gold questions until 30",
@@ -279,8 +283,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 21
     },
     {
@@ -315,8 +319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 30
     },
     {
@@ -351,8 +355,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 40
     },
     {
@@ -387,8 +391,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 2
     },
     {
@@ -423,8 +427,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 11
     },
     {
@@ -459,19 +463,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 19
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 20
     },
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "A complainant writes only «النور», with no sector. Six registry merchants share that name: electronics, furniture, appliances, fashion, auto parts and jewellery. All score 100. What should the matcher return?",
+      "prompt": "The October profile shows four changes. Every rule passes. The web form was updated on 3 October.",
       "options": [
-        "The first of the six in the registry",
-        "The one with the most complaints this year",
-        "Raise the threshold until only one remains",
-        "NONE, until someone checks the complaint text"
+        "Email PRICE share 0.14 to 0.15, inside its limits",
+        "App empty closed date 0.40 to 0.37, z = -3.2",
+        "Call-centre rows 441, against a normal mean of 449",
+        "Web empty merchant id 0.19 to 0.62 from 3 October, z = 31"
       ],
       "key": {
         "indices": [
@@ -479,25 +483,25 @@
         ]
       },
       "lo": [
-        "LO4"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A tie means the name does not say which merchant; a wrong match blames a merchant who did nothing, a NONE is visible and can be fixed.",
+      "explanation": "A large jump that starts on the day of a producer's release is the signature of an upstream defect; the others are inside their limits or small and unexplained.",
       "misconceptions": [
-        "Lets the order of the registry decide who is blamed",
-        "Guesses from the population, which may not be this complaint's merchant",
-        "Changes the threshold to fix a tie it cannot resolve",
+        "Treats a move inside the limits as an alert",
+        "Chases a small move in the harmless direction with no change behind it",
+        "Reads normal variation in a count as a defect",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 27
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 32
     },
     {
       "id": "checkpoint-4-q1",
@@ -531,9 +535,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 35
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 40
     },
     {
       "id": "review-day3-q1",
@@ -567,8 +571,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 2
     },
     {
@@ -603,8 +607,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
       "slide": 9
     },
     {
@@ -639,9 +643,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 16
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 18
+    },
+    {
+      "id": "checkpoint-late-q1",
+      "type": "single",
+      "prompt": "The build runs on 5 October and every gate passes, but the call-centre file holds September complaints only up to the 19th. The call centre is about 18% of a month's complaints. What should the published September figure do?",
+      "options": [
+        "Be published as usual, because every gate passed",
+        "Be marked provisional, stating the call-centre file is about 63% complete, and be revised when the rest arrives",
+        "Fill the 11 missing days with the call centre's daily average",
+        "Leave out the call-centre channel for September"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Late data is not a defect a rule can see; the published figure must say it is incomplete, and the revision must say what was added.",
+      "misconceptions": [
+        "Treats a gate pass as proof that every source is complete",
+        "",
+        "Repairs missing data by invention, which the next run cannot undo cleanly",
+        "Drops a whole channel, which changes what the figure measures"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 19
     },
     {
       "id": "checkpoint-3-q1",
@@ -675,9 +715,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 23
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 28
     },
     {
       "id": "checkpoint-4-q1",
@@ -711,19 +751,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000,
-      "slide": 29
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 35
     },
     {
       "id": "q-d1-construct",
       "type": "single",
-      "prompt": "Two analysts at Bayyin label the same 200 complaints and split mostly between DEFECT and REFUND. Before measuring anything else, what should the labelling lead settle?",
+      "prompt": "Two analysts at the office label the same 200 complaints and split mostly between DEFECT and REFUND. Before measuring anything else, what should the labelling lead settle?",
       "options": [
-        "Which of the two analysts is more experienced",
-        "Which question the label answers: what is wrong with the product, or what the merchant refused",
-        "Whether to add a seventh category for mixed complaints",
-        "Whether to switch to a different annotation tool"
+        "Which of the two analysts has more experience with consumer complaints",
+        "Which question the label answers: the product's fault or the merchant's refusal",
+        "Whether to add a seventh category for the complaints that mention both of these problems",
+        "Whether to switch to an annotation tool that shows both labels side by side"
       ],
       "key": {
         "indices": [
@@ -747,8 +787,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d1-rise-or-raters",
+      "type": "single",
+      "prompt": "The office's monthly report shows REFUND rising from 22% to 31% of all complaints between March and April, while DEFECT falls from 27% to 19%. Total volume stays flat at about 2,500 complaints a month. In April, three new raters joined the labelling team and two experienced raters left. The head of market monitoring wants to open inspections of refund practices. What should the analyst check first?",
+      "options": [
+        "Whether old and new raters split DEFECT and REFUND differently, on a shared sample",
+        "Whether the merchants with the most REFUND complaints in April are in the same regions as in March",
+        "Whether the rise of nine points in REFUND is significant at about 2,500 complaints a month",
+        "Whether the April complaint texts are longer, since longer texts mention refunds more often"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "REFUND rose by 9 points while DEFECT fell by 8 points at flat volume, in the month the rater team changed. That fits a new reading of the DEFECT and REFUND overlap, a change of instrument, so agreement between old and new raters is checked before the figure is used.",
+      "misconceptions": [
+        "",
+        "Assumes the label measured the same thing in both months and looks for a cause among merchants",
+        "Tests sampling noise when the measuring instrument itself may have changed",
+        "Looks at a feature of the texts instead of at the people who label them"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 10
     },
     {
       "id": "q-d1-exclude",
@@ -782,13 +858,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d1-order",
       "type": "single",
-      "prompt": "Under Bayyin's rule order (warranty, refund, defect, delivery, price, advert), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
+      "prompt": "Under the office's rule order (WARRANTY, REFUND, DEFECT, DELIVERY, PRICE, AD), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
       "options": [
         "DELIVERY, because the missing order is the first fact",
         "DEFECT, because the consumer did not get what they paid for",
@@ -817,18 +893,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d1-wellbeing",
       "type": "single",
-      "prompt": "Why does Bayyin's guideline state who may label complaints describing threats by a merchant's staff, and for how many minutes a day?",
+      "prompt": "Why does the office's guideline state who may label complaints describing threats by a merchant's staff, and for how many minutes a day?",
       "options": [
-        "So that the analysis can exclude those complaints from the rates",
-        "So that the workflow can enforce a limit and the labelling lead can check it from the workload log",
-        "Because distressing complaints are always labelled WARRANTY",
-        "Because a model must label them instead of a person"
+        "So that the analysis can leave those complaints out of the published complaint rates by region",
+        "To limit each rater's exposure to distressing content, in a way the routing can enforce and the lead can check",
+        "Because complaints about threats by a merchant's staff are always labelled WARRANTY",
+        "Because a model must label those complaints instead of a person, under the office's policy"
       ],
       "key": {
         "indices": [
@@ -842,7 +918,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A limit that is written down can be routed and checked; one that is not cannot be enforced.",
+      "explanation": "The rule protects the raters by limiting their exposure to distressing content; written down, the limit can be enforced by the routing and checked in the workload log. A removes data instead of protecting raters, C mixes the wellbeing rule with the category rules, and D removes the human check the course requires.",
       "misconceptions": [
         "Confuses protecting raters with removing data from the analysis",
         "",
@@ -852,8 +928,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d1-first-rule",
+      "type": "single",
+      "prompt": "A complaint in Gulf dialect says the customer saw a sofa advertised at SAR 1,800 and was charged SAR 2,100 at the till. The sofa then arrived nine days late. The customer did not ask for a refund. Guideline v1.0 applies its rules in this order: WARRANTY, REFUND, DEFECT, DELIVERY, PRICE, AD. Which label does the guideline give this complaint?",
+      "options": [
+        "PRICE, because the overcharge of SAR 300 is the larger harm to this customer",
+        "DELIVERY, because the delivery rule comes before the price rule in the order",
+        "AD, because the advertised price of SAR 1,800 was not honoured at the till",
+        "DELIVERY and PRICE together, because the text states both facts clearly"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The first rule that applies decides. Late delivery is rule 4 and a charge above the displayed price is rule 5, so the label is DELIVERY.",
+      "misconceptions": [
+        "Labels by the size of the harm instead of by the rule order",
+        "",
+        "Forgets that a charge above the displayed price is PRICE even when an advert was involved",
+        "Gives two labels in a schema that allows one label per complaint"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 21
     },
     {
       "id": "q-d1-kappa",
@@ -887,18 +999,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d1-rare",
       "type": "single",
       "prompt": "In a pilot of 300 complaints, WARRANTY carries 40 labels and its alpha is 0.16 with an interval from 0.06 to 0.27. R3 labelled DEFECT on all 8 complaints that R1 and R2 both called WARRANTY. What do you report?",
       "options": [
-        "WARRANTY is unreliable and should be removed from the schema",
-        "Agreement is acceptable overall, so WARRANTY needs no comment",
-        "WARRANTY is unreliable in this round, and the pattern points to one rater's reading of the overlap with DEFECT",
-        "The interval is wide, so no conclusion can be drawn about WARRANTY"
+        "WARRANTY is unreliable on these labels and should be removed from the label schema",
+        "Agreement is acceptable overall, so WARRANTY needs no separate comment in the report",
+        "WARRANTY is unreliable, and R3 reads its overlap with DEFECT differently",
+        "The interval is wide, so no conclusion at all can be drawn about WARRANTY yet"
       ],
       "key": {
         "indices": [
@@ -922,8 +1034,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d1-kappa-rare",
+      "type": "single",
+      "prompt": "Two raters label the same 400 complaints as WARRANTY or not WARRANTY.\nBoth raters say WARRANTY: 6 complaints;\nOnly rater A says WARRANTY: 10 complaints;\nOnly rater B says WARRANTY: 8 complaints;\nNeither rater says WARRANTY: 376 complaints.\nThe labelling lead reports 95.5% agreement and calls WARRANTY reliable. What is Cohen's kappa for this table, and what does it show?",
+      "options": [
+        "About 0.25: only 6 of the 24 complaints that either rater called WARRANTY are shared",
+        "About 0.38: most of the 95.5% is chance agreement on complaints that are not WARRANTY",
+        "About 0.93: the agreement expected by chance is this high, so both raters are reliable",
+        "About 0.96: with only two categories, kappa is the same as percent agreement"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Observed agreement is (6 + 376) / 400 = 0.955. Rater A says WARRANTY 16 / 400 = 0.04 of the time, rater B 14 / 400 = 0.035. Chance agreement is 0.04 x 0.035 + 0.96 x 0.965 = 0.928. Kappa = (0.955 - 0.928) / (1 - 0.928) = 0.38: weak agreement on the rare category.",
+      "misconceptions": [
+        "Computes the overlap of positive labels and calls it a chance-corrected figure",
+        "",
+        "Reports the chance agreement itself, and reads a high value as good",
+        "Believes the chance correction disappears when there are two categories"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 29
     },
     {
       "id": "q-d1-majority",
@@ -957,18 +1105,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d1-changelog",
       "type": "single",
-      "prompt": "After revising the guideline, alpha rises from 0.59 to 0.79 overall, and for mixed Arabic and English text from 0.34 to 0.74. What should the agreement report say about mixed text?",
+      "prompt": "After revising the guideline, alpha rises from 0.59 to 0.79 overall. Mixed Arabic and English text, only 15 of the 300 complaints, rises from 0.34 to 0.74 and is still the lowest of the four language varieties. What should the agreement report say about mixed text?",
       "options": [
-        "Nothing: the overall alpha is now acceptable",
-        "That mixed text is now as reliable as the rest",
-        "That it improved most and is still the lowest variety, with its interval and the small number of complaints behind it",
-        "That mixed complaints should be translated to MSA before labelling"
+        "Nothing more: the overall alpha of 0.79 is now acceptable for the whole corpus",
+        "That mixed text is now as reliable as every other variety, at 0.74 against 0.79",
+        "That it rose by 0.40 but is still the lowest, reported with a bootstrap interval and its count of 15",
+        "That mixed complaints should be translated into Modern Standard Arabic before labelling"
       ],
       "key": {
         "indices": [
@@ -983,7 +1131,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Report the gain and the remaining weakness with its interval, so analysts weigh those complaints accordingly.",
+      "explanation": "Report the gain and the remaining weakness, with the interval and the small count, so analysts weigh those complaints accordingly. A lets the overall figure stand for every variety, B reads a large gain as parity although 0.74 is still the lowest, and D proposes a processing step instead of reporting what was measured.",
       "misconceptions": [
         "Lets an overall figure stand for every subgroup",
         "Reads a large gain as parity with the other varieties",
@@ -993,8 +1141,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d1-revise-two",
+      "type": "multi",
+      "prompt": "After pilot round 1, the labelling lead adjudicates 40 disagreements and records a reason code for each.\nRULE_ORDER: 18 decisions, 14 of them on DEFECT against REFUND;\nMISREAD: 15 decisions, spread over all four language varieties;\nDEFINITION: 7 decisions, all of them on PRICE against AD.\nThere is time for one revision of the guideline before round 2. The head of market monitoring needs a reliable PRICE figure for a public consultation. Which TWO changes to guideline v1.1 are best supported by these counts? (Choose TWO.)",
+      "options": [
+        "Rewrite the PRICE and AD definitions, since all 7 DEFINITION decisions fall on that pair",
+        "Add worked examples to the REFUND rule for broken products whose refund was refused",
+        "Retrain the raters with the most disagreements, since 40 disagreements show careless reading",
+        "Replace adjudication with a majority vote of three raters to save the lead's time"
+      ],
+      "key": {
+        "indices": [
+          0,
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "DEFINITION codes say the guideline does not cover a case: 7 of 7 sit on PRICE and AD, which the consultation needs. RULE_ORDER codes pile up on one pair, 14 of 18, which a worked example for rule 2 fixes. Misreads spread over all varieties point at no single guideline change.",
+      "misconceptions": [
+        "",
+        "",
+        "Treats systematic, piled-up splits as careless reading by individuals",
+        "Replaces reasoned decisions with a vote that two raters sharing a misreading can win"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 40
     },
     {
       "id": "q-d2-strata",
@@ -1028,15 +1213,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d2-proxy",
       "type": "single",
-      "prompt": "Why does Bayyin stratify its golden set on a keyword pre-label rather than on the category?",
+      "prompt": "Why does the office stratify its golden set on a keyword pre-label rather than on the category?",
       "options": [
-        "The category is only known after the labelling the gold set is meant to check",
+        "The category is only known after the labelling the golden set is meant to check",
         "Keyword pre-labels are more accurate than experts",
         "Stratifying on the category is forbidden by the guideline",
         "The pre-label makes the sample a simple random sample"
@@ -1063,13 +1248,49 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d2-weighted-share",
+      "type": "single",
+      "prompt": "A golden set of 200 complaints was drawn from 30,000 in two strata, then labelled by experts.\nStratum P, pre-labelled WARRANTY: 2,000 in the corpus; 50 drawn; 20 labelled WARRANTY;\nStratum Q, every other pre-label: 28,000 in the corpus; 150 drawn; 3 labelled WARRANTY.\nThe head of market monitoring asks for the share of WARRANTY complaints in the whole corpus. What estimate should the analyst give?",
+      "options": [
+        "About 4.5%: each stratum's WARRANTY share weighted by its size, 1,360 of 30,000",
+        "About 6.7%: the 2,000 complaints that the pre-label put in WARRANTY, out of 30,000",
+        "About 11.5%: the 23 WARRANTY complaints among the 200 drawn, taken as they are",
+        "About 21%: the plain average of the two strata's WARRANTY shares, 40% and 2%"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Stratum P: 20 / 50 = 0.40 of 2,000 = 800. Stratum Q: 3 / 150 = 0.02 of 28,000 = 560. Together 1,360 / 30,000 = 4.5%. The sample oversampled stratum P, so the unweighted 23 / 200 = 11.5% overstates the share.",
+      "misconceptions": [
+        "",
+        "Trusts the pre-label, which is right only about four times in five",
+        "Uses an oversampled set as if it were a simple random sample",
+        "Averages stratum shares without weighting them by stratum size"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 10
     },
     {
       "id": "q-d2-wilson",
       "type": "single",
-      "prompt": "Rater R3 got 71 of 80 gold questions right. The 95% Wilson interval is 0.7998 to 0.9397; a report rounded to three decimals shows it as 0.800 to 0.940. Bayyin's rule is: at least 30 gold answers and a lower bound of at least 0.80. What is R3's status?",
+      "prompt": "Rater R3 got 71 of 80 gold questions right. The 95% Wilson interval is 0.7998 to 0.9397; a report rounded to three decimals shows it as 0.800 to 0.940. The office's rule is: at least 30 gold answers and a lower bound of at least 0.80. What is R3's status?",
       "options": [
         "Watch: the lower bound is just under 0.80",
         "Too few: 80 answers are not enough",
@@ -1098,13 +1319,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d2-routing",
       "type": "single",
-      "prompt": "A complaint describing threats by a merchant's staff was labelled twice, REFUND and PRICE. Under Bayyin's routing, where does it go?",
+      "prompt": "The office routes labelled complaints by these rules, applied in this order:\n1. A complaint that describes threats by a merchant's staff goes to the restricted queue, worked only by approved raters;\n2. Two labels that disagree go to adjudication;\n3. Two labels that agree are accepted.\nA complaint describing threats by a merchant's staff was labelled REFUND by one rater and PRICE by the other. Where does it go?",
       "options": [
         "Adjudication, because the two labels disagree",
         "Accept the label of the rater with the higher gold accuracy",
@@ -1123,7 +1344,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The wellbeing rule comes first: distressing items go to the restricted queue whatever their labels.",
+      "explanation": "Rule 1 is checked first, so the complaint goes to the restricted queue whatever its labels. A applies the quality rule before the wellbeing rule, B trusts an average accuracy on one item, and C sends distressing content to a rater who is not approved.",
       "misconceptions": [
         "Applies the quality rule before the wellbeing constraint",
         "Trusts an average accuracy on one item",
@@ -1133,8 +1354,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d2-pass-rule",
+      "type": "single",
+      "prompt": "The office's pass rule for raters needs at least 30 gold answers, then the lower end of the 95% interval for gold accuracy at 0.80 or above. After one week, R7 has 12 of 12 gold answers right, with an interval from 0.76 to 1.00. R8 has 76 of 85 right, interval 0.81 to 0.94. R9 has 52 of 60 right, interval 0.76 to 0.93. Which status does each rater get?",
+      "options": [
+        "R7 pass, R8 pass, R9 watch: a perfect score of 12 of 12 cannot be below the line",
+        "R7 too few, R8 pass, R9 pass: R9's accuracy of 0.867 is above the 0.80 line",
+        "R7 too few, R8 pass, R9 watch: count first, then the lower end of the interval",
+        "R7 watch, R8 pass, R9 watch: R7's lower end of 0.76 is under the 0.80 line"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "R7 has 12 answers, fewer than 30: too few to judge. R8's lower end, 0.81, is at least 0.80: pass. R9's accuracy is 52 / 60 = 0.867, but its lower end, 0.76, is under 0.80: watch.",
+      "misconceptions": [
+        "Judges on the score alone and skips the minimum count",
+        "Judges on the point estimate instead of the lower end of the interval",
+        "",
+        "Applies the interval rule but forgets the minimum count that comes first"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 17
     },
     {
       "id": "q-d2-drift",
@@ -1168,8 +1425,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d2-limit",
@@ -1203,18 +1460,54 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d2-drift-who",
+      "type": "single",
+      "prompt": "The drift rule compares each rater's last three days with their own first five days. It flags a drop of at least 0.10 with z of at least 2.\nR2: days 1 to 5, 38 of 40 right; days 8 to 10, 22 of 24 right; z = 0.53;\nR3: days 1 to 5, 30 of 40 right; days 8 to 10, 17 of 24 right; z = 0.37;\nR4: days 1 to 5, 39 of 40 right; days 8 to 10, 17 of 24 right; z = 3.12.\nWhich rater's recent work should go back for re-checking?",
+      "options": [
+        "R3 and R4 alike, since both scored 17 of 24 in the last three days",
+        "R4 only, since it fell about 0.27 from its own baseline with z above 2",
+        "R3 only, since it has been below 0.80 from the first day of the round",
+        "No rater yet, since 24 recent gold answers are too few to judge a change"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "R4 fell from 39 / 40 = 0.975 to 17 / 24 = 0.708, a drop of 0.27 with z = 3.12: drift, so its recent work is re-checked. R3 dropped only 0.04: it is steadily low and needs coaching, not a re-check. R2 dropped 0.03.",
+      "misconceptions": [
+        "Uses a lowest-score rule that cannot tell drift from a steady low level",
+        "",
+        "Confuses a rater who was always low with one who changed",
+        "Ignores that the test already accounts for the number of answers"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 26
     },
     {
       "id": "q-d2-mask",
       "type": "single",
       "prompt": "A masking step replaces phone numbers matching 05 followed by eight Latin digits. A complaint contains a phone number written in Arabic-Indic digits. What happens, and what prevents it?",
       "options": [
-        "Nothing happens: models cannot read Arabic-Indic digits",
-        "The number is caught because it is still a phone number",
-        "The number leaves unmasked; translate digits first and block any text with a long digit run left",
-        "The complaint is dropped from the corpus"
+        "Nothing happens, because models cannot read numbers written in Arabic-Indic digits",
+        "The number is caught anyway, because it is still a phone number that starts with 05",
+        "It passes unmasked; normalise the digits first, and block any long digit run left",
+        "The complaint is dropped from the corpus, because the pattern cannot read its digits"
       ],
       "key": {
         "indices": [
@@ -1238,8 +1531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d2-cost",
@@ -1273,8 +1566,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d2-design-budget",
+      "type": "single",
+      "prompt": "The office must label 12,000 complaints for its yearly review. The head of market monitoring accepts at most 4% wrong labels, and the budget is SAR 20,000. A trial on 300 gold complaints gives these results.\nDouble labelling: SAR 2.10 per accepted label; 0.5% wrong;\nAudited single labelling, 15% audited: SAR 1.05 per accepted label; 4.5% wrong;\nAudited single labelling, 30% audited: SAR 1.30 per accepted label; 3.0% wrong;\nModel pre-labels, each checked by a person: SAR 0.40 per accepted label; 9.0% wrong.\nWhich design should the labelling lead choose?",
+      "options": [
+        "Model pre-labels: SAR 4,800 for 12,000 labels leaves most of the budget for other work",
+        "Audited single at 15%: SAR 12,600, and 4.5% wrong is close enough to the 4% limit",
+        "Audited single at 30%: SAR 15,600, the cheapest design under 4% wrong and within budget",
+        "Double labelling: SAR 25,200, because the lowest error rate is worth any extra cost to the office"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Costs for 12,000 labels: double 2.10 x 12,000 = SAR 25,200, over budget; 15% audit SAR 12,600 but 4.5% wrong; 30% audit SAR 15,600 with 3.0% wrong; model-assisted SAR 4,800 but 9.0% wrong. Only the 30% audit meets both the error limit and the budget.",
+      "misconceptions": [
+        "Compares cost without the error limit",
+        "Bends the owner's limit to save money",
+        "",
+        "Ignores the budget, and the limit that makes a lower error unnecessary"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 37
     },
     {
       "id": "q-d3-dimension",
@@ -1308,8 +1637,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d3-text-load",
@@ -1343,18 +1672,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d3-owner",
       "type": "single",
       "prompt": "A team writes quality rules with SQL, a dimension and a threshold, but no owner. What is the main risk?",
       "options": [
-        "Nobody accepts the threshold, answers when the rule fires, or changes it when the use changes",
-        "The SQL will run more slowly",
-        "The rules cannot be stored in a file",
-        "The dimension cannot be reported"
+        "Nobody accepts the threshold or answers when the rule fires",
+        "The SQL runs more slowly, because rules without an owner are not indexed",
+        "The rules cannot be stored in a file under version control with the pipeline",
+        "The dimension of each rule cannot be reported in the quality report"
       ],
       "key": {
         "indices": [
@@ -1378,8 +1707,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d3-batch-currency",
+      "type": "single",
+      "prompt": "Before publishing, the data engineer profiles the October extract by channel and month. Median amount in the amount_sar column:\nApp, August: 612;\nApp, September: 655;\nApp, October: 174;\nWeb, October: 590.\nEvery row rule passes, including A01 (no amount above SAR 50,000). The app vendor's October release notes mention payments in foreign currencies. The head of market monitoring asks whether October's refund totals can be published. What should the analyst conclude?",
+      "options": [
+        "Publish them: every row rule passed, so each October amount is an allowed value",
+        "Publish them after removing app amounts below the web median of SAR 590 as outliers",
+        "Publish them: a lower median shows that app customers made smaller purchases in October",
+        "Hold the app's October amounts: a September median about 3.75 times October's points to a currency change"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "655 / 174 = 3.76, close to the 3.75 riyals per US dollar peg, and the drop starts with the vendor's release. A defect in a whole batch moves its median while each row stays allowed, so a rule on the batch, not on rows, must decide.",
+      "misconceptions": [
+        "Trusts row rules to see a defect that lives in the batch",
+        "Filters rows to repair a batch-level unit error",
+        "Reads a change by the producer as a change in behaviour",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 9
     },
     {
       "id": "q-d3-severity",
@@ -1413,8 +1778,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d3-clean",
@@ -1448,22 +1813,22 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
-      "id": "q-d3-resubmission",
+      "id": "q-d3-threshold-stop",
       "type": "single",
-      "prompt": "Two complaints have different ids, the same customer key, merchant and product, and arrive one day apart. Which statement is right?",
+      "prompt": "Quarantine rule V01 has a 2% threshold. The November extract has 31,400 complaints, and V01 fails 690 of them. Warning rule U02 fails 5 registry rows. What does the pipeline do?",
       "options": [
-        "They are exact duplicates and the uniqueness rule removes one",
-        "They must both be counted, since their ids differ",
-        "They are a likely resubmission, found by a key and a time window, not by an id rule",
-        "They are invalid rows and should be quarantined"
+        "Quarantines the 690 rows with V01, logs the 5 U02 rows, and publishes the rest",
+        "Gives the 690 complaints the most common region and publishes every complaint",
+        "Stops before publishing, because U02, a warning rule, failed on 5 rows of the registry",
+        "Stops before publishing, because V01 fails 2.2% of rows, above its 2% threshold"
       ],
       "key": {
         "indices": [
-          2
+          3
         ]
       },
       "lo": [
@@ -1473,28 +1838,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Each row is valid; only a near-duplicate key with a window recognises the same complaint sent twice.",
+      "explanation": "690 / 31,400 = 2.2%, above the 2% the owner accepts, so the quarantine rule stops the run. U02 is a warning: it is logged and never stops a run.",
       "misconceptions": [
-        "Confuses resubmissions with export duplicates of the same id",
-        "Trusts the id to identify the underlying complaint",
-        "",
-        "Treats valid rows as defects"
+        "Quarantines without checking the threshold that turns a quarantine into a stop",
+        "Repairs data by invention, which changes the rate of the region it lands in",
+        "Confuses a warning with a blocking rule",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 15
     },
     {
-      "id": "q-d3-precision",
+      "id": "q-d3-reject-dates",
       "type": "single",
-      "prompt": "Matching merchant names, threshold 70 gives precision 0.96 and recall 0.98; threshold 85 gives precision 1.00 and recall 0.95. The matches attribute complaints to merchants in a published report. Which threshold?",
+      "prompt": "The data engineer loads the web channel's November file with declared types and a reject table.\nRows in the file: 8,420;\nRows loaded with their types: 7,180;\nRejected in received_date, error 'could not convert': 1,240;\nThe rejected values look like '25/11/2026';\nEvery rejected row comes from the export job that started on 18 November.\nThe office's reject rule blocks the run when any contract column has a reject. What should the data engineer do?",
       "options": [
-        "85: a wrong match blames a merchant, a miss stays visible",
-        "70: higher recall finds more complaints",
-        "Either: the average of precision and recall is the same",
-        "Neither: fuzzy matching should not be used"
+        "Stop the run, and send the web team the rejected lines to fix the export job of 18 November",
+        "Publish the 7,180 rows that loaded, since the reject table keeps the other rows for later",
+        "Load received_date as text and cast it with TRY_CAST, so that all 8,420 rows are published",
+        "Declare received_date as text in the contract, so that both date formats pass the load"
       ],
       "key": {
         "indices": [
@@ -1508,28 +1874,101 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "When a false match harms someone and a miss can be handled, precision comes first.",
+      "explanation": "1,240 of 8,420 rows, 15%, are rejected, all from one export job: the rejects are not random, so the rule blocks and the producer fixes the format. A silent cast would turn the 1,240 dates into empty values, and dropping them would bias the second half of the month.",
       "misconceptions": [
         "",
-        "Values coverage over the harm of a wrong attribution",
-        "Averages two errors with different consequences",
-        "Rejects a measured method instead of choosing its threshold"
+        "Treats rejected rows as a random loss that does not bias the figure",
+        "Uses a silent cast that turns a format change into missing values",
+        "Weakens the contract to hide a producer's defect"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 19
+    },
+    {
+      "id": "q-d3-which-alert",
+      "type": "single",
+      "prompt": "A monitor tracks the share of email complaints that arrive with an empty region code. Twelve normal months give a mean of 0.040 and a standard deviation of 0.006, and the limits are the mean plus or minus three standard deviations. A month raises an alert only when it falls outside the limits. The last four months read 0.047 in June, 0.055 in July, 0.061 in August and 0.053 in September. Which months raise an alert?",
+      "options": [
+        "June, July, August and September, since all four months are above the mean of 0.040",
+        "July, August and September, since each is more than two standard deviations above the mean",
+        "August only, since 0.061 is the only value above the upper limit of 0.058",
+        "No month, since the four months average 0.054, which is inside the limits"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The limits are 0.040 - 3 x 0.006 = 0.022 and 0.040 + 3 x 0.006 = 0.058. Only August, at 0.061, is outside them.",
+      "misconceptions": [
+        "Uses the mean as if it were a limit",
+        "Uses a two-standard-deviation line, which raises many false alerts over many metrics",
+        "",
+        "Averages the months, which hides the one that is out of its limits"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 25
+    },
+    {
+      "id": "q-d3-alert-cause",
+      "type": "single",
+      "prompt": "In October the monitor raises two alerts for the web channel, while every rule passes. The empty share of the product field rose from a normal mean of 0.06, with a standard deviation of 0.01, to 0.21. The share of PRICE complaints rose from 0.14, with a standard deviation of 0.008, to 0.17. By day, both shares are normal until 14 October and change from 15 October. The producers' change log lists three entries.\n12 October: regions table 2026.3 published;\n15 October: web form 6.2 released, with the product box moved to a second page and a new price-comparison field;\n21 October: call-centre export moved to a new server.\nThe head of market monitoring asks what to do with October's web figures. What is the best response?",
+      "options": [
+        "Publish them: every rule passed, so the two alerts are false alarms of the monitor",
+        "Ask the data engineer about regions table 2026.3, published shortly before the change",
+        "Widen both limits to four standard deviations, so that October falls inside them",
+        "Hold the web figures by product and category from 15 October, and ask about form 6.2"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO7"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The alerts are far out: (0.21 - 0.06) / 0.01 = 15 and (0.17 - 0.14) / 0.008 = 3.75 standard deviations. Both start on 15 October, the day web form 6.2 shipped, and the change concerns the product and price fields. The regions table came three days earlier and touches neither.",
+      "misconceptions": [
+        "Trusts the rules to cover defects nobody imagined",
+        "Picks a change by its nearness in date, not by the first day of the shift",
+        "Moves the limits to make an alert disappear",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 30
     },
     {
       "id": "q-d3-contract",
       "type": "single",
-      "prompt": "A data contract lists ten columns of the prepared table. The producer adds an eleventh, nullable column. Under semantic versioning, what happens?",
+      "prompt": "A data contract at version 1.0.0 lists ten columns of the prepared table. Its checker tests the listed columns and ignores any others. The producer adds an eleventh, nullable column. Under semantic versioning, what happens?",
       "options": [
-        "The contract fails and the version goes to 2.0.0",
-        "The contract passes; the version goes to 1.1.0 if the column is added to it",
-        "The contract fails until every consumer approves",
-        "Nothing can change without a new contract id"
+        "The contract fails, and the version goes to 2.0.0 because the table changed",
+        "The contract passes; the version goes to 1.1.0 once the column is added to it",
+        "The contract fails until every consumer of the table has approved the new column",
+        "Nothing can change in the table without a new contract with a new contract id"
       ],
       "key": {
         "indices": [
@@ -1543,7 +1982,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A contract checks what consumers rely on; an added optional column breaks nobody and is a minor version.",
+      "explanation": "The checker still finds the ten columns consumers rely on, so the contract passes; adding an optional column breaks nobody and is a minor version, 1.1.0. A treats any change as breaking, C asks for sign-off on a compatible change, and D confuses a new version with a new contract.",
       "misconceptions": [
         "Treats any schema change as breaking",
         "",
@@ -1553,18 +1992,55 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d3-breaking-two",
+      "type": "multi",
+      "prompt": "The prepared complaints table is published under contract version 1.2.0. The contract lists category_code and received_date as required columns, each with its type. Which TWO proposed changes need a new major version, 2.0.0, agreed with the consumers before release? (Choose TWO.)",
+      "options": [
+        "Add a nullable column channel_detail that the consumers' current queries do not select",
+        "Rename category_code to category to match the column name in the labelling tool's export",
+        "Write received_date as text in the form DD/MM/YYYY instead of as a date value",
+        "Add a description to the contract's amount_sar property, with no change to the data"
+      ],
+      "key": {
+        "indices": [
+          1,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A renamed required column and a changed type both break a consumer who relies on the contract: they need 2.0.0, agreed by both sides. A new nullable column is compatible (1.3.0), and a description changes no data (1.2.1).",
+      "misconceptions": [
+        "Thinks any new column breaks the consumers who select the columns they use",
+        "",
+        "",
+        "Treats a change to documentation as a change to the data"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 39
     },
     {
       "id": "q-d4-clock",
       "type": "single",
       "prompt": "A preparation notebook adds a column prepared_at = now() and filters complaints received up to today. Two runs on the same extract give different files. What is the best change?",
       "options": [
-        "Run the notebook at the same time every month",
-        "Pass the extract date as a parameter and record the run time only in the run log",
-        "Round now() to the day",
-        "Delete the prepared_at column and keep the filter"
+        "Run the notebook at the same time of day every month, so now() is always similar",
+        "Pass the extract date as a parameter; record the run time in the run log only",
+        "Round now() to the day, so that two runs on the same day give the same file",
+        "Delete the prepared_at column, and keep the filter on complaints received up to today"
       ],
       "key": {
         "indices": [
@@ -1588,18 +2064,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d4-lock",
       "type": "single",
       "prompt": "Two analysts run the same pipeline code on the same extract and get slightly different rounding in one column. Their run logs show different lock-file hashes. What is the most likely cause?",
       "options": [
-        "The extract was read in a different order",
-        "One analyst's laptop is slower",
+        "The extract was read in a different order on the two analysts' machines",
+        "One analyst's laptop is slower, so the engine rounded the values differently",
         "They ran different versions of a package, such as the database engine",
-        "The pipeline has a random seed"
+        "The pipeline has a random seed that differs from one machine to the other"
       ],
       "key": {
         "indices": [
@@ -1623,18 +2099,54 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d4-sorted-same",
+      "type": "single",
+      "prompt": "Two runs of the pipeline on the same extract wrote different bytes for complaints_prepared.csv.\nRun 1: code 4f8d7d5; DuckDB 2.0.0; dedupe rows_out 30,012; on the CI server with 1 thread;\nRun 2: code 4f8d7d5; DuckDB 2.0.0; dedupe rows_out 30,012; on a laptop with 8 threads;\nBoth files sorted by complaint_id: identical bytes.\nWhich cause is most likely?",
+      "options": [
+        "A different DuckDB version on the laptop, which changed how amounts are rounded",
+        "An unseeded shuffle in the dedupe step, which kept other copies of resubmissions",
+        "An output that is not sorted, from an engine that can return rows in any order",
+        "A clock column such as prepared_at, which writes a new time on every run"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Once sorted, the two files are byte for byte the same, so only the row order differed. A multi-threaded engine may return rows in any order unless the output is sorted. Different copies, rounding or a clock column would change the content, not just the order.",
+      "misconceptions": [
+        "Contradicts the run logs, which show the same version",
+        "Would keep different rows, which the identical sorted files rule out",
+        "",
+        "Would change a column's values, which the identical sorted files rule out"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 6
     },
     {
       "id": "q-d4-quarantine",
       "type": "single",
       "prompt": "A quarantine rule fails on 1.2% of rows; its owner's threshold is 3%. Another, blocking rule passes. What does the pipeline do?",
       "options": [
-        "Sets the failing rows aside with the rule id and publishes the rest",
-        "Stops: any failure stops the run",
-        "Publishes every row and logs a warning",
-        "Deletes the failing rows and publishes"
+        "Sets the failing rows aside with the rule id, and publishes the rest",
+        "Stops the run, because any failure of any rule stops the run before publishing",
+        "Publishes every row, including the failing ones, and logs a warning for the owner",
+        "Deletes the failing rows without a record, and publishes the rest of the table"
       ],
       "key": {
         "indices": [
@@ -1658,17 +2170,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d4-clean-checkout",
       "type": "single",
       "prompt": "The pipeline runs on the data engineer's laptop but fails in CI with 'No module named contract'. What does this show?",
       "options": [
-        "CI is misconfigured and should be disabled",
-        "The laptop has a newer Python",
-        "The contract check should be removed",
+        "CI is misconfigured, and the check should be disabled until it passes again",
+        "The laptop has a newer Python than CI, so the module cannot be found there",
+        "The contract check should be removed from the pipeline, since CI cannot import it",
         "A file the pipeline needs was never committed; the clean checkout found it"
       ],
       "key": {
@@ -1693,8 +2205,115 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d4-provisional",
+      "type": "single",
+      "prompt": "The pipeline builds November's figures on 5 December. Normal months bring about 1,050 app, 740 web, 450 call-centre and 250 email complaints. On 5 December the extract holds 1,061 app, 728 web, 162 call-centre and 255 email complaints for November. The call-centre file's last complaint is dated 11 November. The office marks a figure provisional when any source is under 98% complete. What should the published November figure say?",
+      "options": [
+        "Final: every one of the four sources has sent complaints for November, so the build is complete",
+        "Provisional: the web file is short of its normal 740 complaints, with 728 of them on 5 December",
+        "Final, with the call-centre complaints scaled up to their normal 450 before the rate is computed",
+        "Provisional: the call-centre file is about 36% complete, and the figure will be revised"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Call centre: 162 / 450 = 36% of a normal month, and 11 of 30 days = 37%, far under 98%. Web: 728 / 740 = 98.4%, which passes. So the figure is provisional because of the call centre, and the note says when it will be revised.",
+      "misconceptions": [
+        "Takes the presence of a source as proof that it is complete",
+        "Treats normal variation in a count as a late source",
+        "Repairs late data by invention and calls the figure final",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 17
+    },
+    {
+      "id": "q-d4-wait-or-publish",
+      "type": "single",
+      "prompt": "On 7 December the head of market monitoring will choose one region for an inspection programme: the region with the highest November complaint rate per 100,000 residents. An announced programme cannot be cancelled, but the choice can wait a week at no cost. On 5 December R02 reads 60 and R06 reads 55, but the email file for November is only 60% complete because of an outage at the email provider; the rest is promised for 10 December. In a normal month email carries 10% of R02's complaints and 35% of R06's. What should the analyst recommend?",
+      "options": [
+        "Hold the figures and the choice until 10 December: R06's missing 14% could put it first",
+        "Publish R06's figure as final, since only one channel's file is incomplete and most of it arrived",
+        "Publish R06's figure as provisional on 5 December, and let the decision go ahead on 7 December",
+        "Estimate the missing emails from October's count and publish R06's figure as final on 5 December"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "R06 misses 0.40 x 0.35 = 14% of its complaints, so its complete rate could be about 55 / 0.86 = 64; R02 misses 0.40 x 0.10 = 4%, about 60 / 0.96 = 62.5. The missing rows can reverse the ranking, and the choice cannot be undone, so it should wait for the data; a provisional figure suits uses that can be revised. B ignores that email carries 35% of R06's complaints, C feeds a provisional figure into a decision that cannot be undone, and D hides an estimate inside a figure labelled final.",
+      "misconceptions": [
+        "",
+        "Ignores how much of R06's own complaints come through the incomplete channel",
+        "Uses a provisional figure for a decision that cannot be undone",
+        "Hides an estimate inside a figure labelled final"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 17
+    },
+    {
+      "id": "q-d3-resubmission",
+      "type": "single",
+      "prompt": "Two complaints have different ids, the same customer key, merchant and product, and arrive one day apart. Which statement is right?",
+      "options": [
+        "They are exact duplicates and the uniqueness rule removes one",
+        "They must both be counted, since their ids differ",
+        "They are a likely resubmission, found by a key and a time window, not by an id rule",
+        "They are invalid rows and should be quarantined"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each row is valid; only a near-duplicate key with a window recognises the same complaint sent twice.",
+      "misconceptions": [
+        "Confuses resubmissions with export duplicates of the same id",
+        "Trusts the id to identify the underlying complaint",
+        "",
+        "Treats valid rows as defects"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d4-attribution",
@@ -1728,8 +2347,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d4-newer",
@@ -1763,18 +2382,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
     },
     {
       "id": "q-d4-lineage",
       "type": "single",
       "prompt": "Which record would have shown, before republishing, that the dedupe step's key had changed between runs?",
       "options": [
-        "The lineage event of the dedupe job, with its parameters, compared with the previous run's",
-        "The published monthly rate file",
-        "The regions table",
-        "The quarantine file"
+        "The lineage event of the dedupe job, with its parameters, against the last run's",
+        "The published monthly rate file, which shows the figure for every region and month",
+        "The regions table, with the population of each region and the version that was used",
+        "The quarantine file, with every row that a rule set aside and the id of that rule"
       ],
       "key": {
         "indices": [
@@ -1798,18 +2417,90 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d4-lineage-denominator",
+      "type": "single",
+      "prompt": "Two monthly runs give different October figures for region R11. Their lineage events for the enrich step read as follows.\nRun C, 5 November: code c9d05b3; regions_version 2026.2; complaints_dedupe 28,904 rows in, 28,904 out;\nRun D, 5 December: code c9d05b3; regions_version 2026.3; complaints_dedupe 28,904 rows in, 28,904 out.\nEvery other step has the same parameters and row counts in both runs. R11's October rate fell from 61.2 to 55.8 per 100,000, with the same 312 complaints. What is the most likely reason?",
+      "options": [
+        "The regions table 2026.3 raised R11's population by about 10% with the same complaints",
+        "Late arrivals added complaints in other regions, which lowered R11's part of the total",
+        "The dedupe key changed between the two runs and removed real complaints from R11",
+        "The second run is wrong, because a figure for a month already closed should never change"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only regions_version differs, and the complaints are the same. The population behind 61.2 is 312 / 61.2 x 100,000 = 509,800; behind 55.8 it is 559,100, about 9.7% more. The new denominator explains the whole change.",
+      "misconceptions": [
+        "",
+        "Reads a rate per resident as a share of all complaints",
+        "Ignores lineage that shows the dedupe parameters unchanged",
+        "Refuses any revision instead of finding which change moved the figure"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 24
+    },
+    {
+      "id": "q-d4-attribute-key",
+      "type": "single",
+      "prompt": "A stakeholder asks why region R02's August rate went from 40.0 in the September run to 34.5 in the October run. The analyst applies one change at a time, in the order they reached the pipeline.\nSeptember run, 300 complaints: 40.0;\nWith 18 late arrivals added: 42.4;\nWith regions table 2026.2: 40.8;\nWith the new dedupe key: 34.5.\nThe new key removed 49 complaints, only 3 of them resubmissions. How much of the change does the new key explain, and what should the correction do?",
+      "options": [
+        "1.6 points, the change from the regions table, so the new dedupe key can stay",
+        "1.8 points, a third of the fall, since each of the three changes moved the figure equally",
+        "5.5 points, the whole fall, so every change is undone and 40.0 is published again",
+        "6.3 points, more than the whole fall, so the key is fixed and the other two changes kept"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The new key moved the figure from 40.8 to 34.5, a fall of 6.3. Late arrivals raised it by 2.4 and the population lowered it by 1.6, so the net fall is 5.5. The late arrivals and the population are right; the key, which removed 46 complaints that were not resubmissions, is the error. A reads the regions-table step and misses the largest one, B splits the fall evenly without measuring it, and C undoes two correct changes.",
+      "misconceptions": [
+        "Reads one step's effect and misses the largest one",
+        "Splits the effect evenly without measuring it",
+        "Treats every change as wrong, including the two correct ones",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 26
     },
     {
       "id": "q-d4-datasheet",
       "type": "single",
       "prompt": "The datasheet's labelling section gives Krippendorff's alpha 0.789 overall. Mixed Arabic-English complaints had 0.743. What should the section also say?",
       "options": [
-        "Nothing more: the overall figure is above 0.7",
-        "Remove mixed complaints from the table",
-        "Agreement by language variety, with mixed text named as the weakest and a limit for its users",
-        "Only the highest variety, to show the best case"
+        "Nothing more: the overall figure of 0.789 is above 0.7, which is enough for users",
+        "That mixed complaints were removed from the table, so that the agreement is higher",
+        "Agreement by variety, naming mixed text as the weakest and the uses it cannot support",
+        "Only the highest variety, to show users the best case the labels can reach"
       ],
       "key": {
         "indices": [
@@ -1834,8 +2525,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797272882000,
-      "updatedAt": 1797272882000
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000
+    },
+    {
+      "id": "q-d4-datasheet-count",
+      "type": "single",
+      "prompt": "The analyst writes the preprocessing part of the datasheet for November. The run log of the published table reads as follows.\nextract rows_in: 31,120;\ngate rows_in: 31,120; rows_out: 30,284;\ndedupe rows_in: 30,284; rows_out: 30,041;\npublish rows_out: 30,041;\nquarantined case actions: 96.\nA draft sentence says: 'About 1,000 complaints were removed by quality rules and duplicates.' What should the sentence say?",
+      "options": [
+        "'1,079 complaints were removed by quality rules': the extract's 31,120 less the 30,041 published",
+        "'836 complaints were quarantined by quality rules, and 243 resubmissions were removed'",
+        "'932 rows were quarantined': the 836 complaints and the 96 case actions together",
+        "'About 1,100 complaints were removed', rounded up from 1,079 to read more easily"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The gate set aside 31,120 - 30,284 = 836 complaints and dedupe removed 30,284 - 30,041 = 243. Each number comes from the log and keeps its reason, so a reader can check it against the run.",
+      "misconceptions": [
+        "Counts the resubmissions removed by dedupe as failures of quality rules",
+        "",
+        "Adds rows from two different tables into one figure",
+        "Rounds a number that the run log gives exactly"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797340800000,
+      "updatedAt": 1797340800000,
+      "slide": 32
     }
   ]
 }

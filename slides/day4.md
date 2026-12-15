@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -39,8 +39,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · From notebook to pipeline**: Hidden state out, steps with explicit inputs and outputs in, a run log, a lock file, and the same bytes twice
-- **Session 2 · Gates in the pipeline**: Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule
-- **Session 3 · Tracing a changed figure**: Lineage records and run logs show which change moved a published figure, one change at a time
+- **Session 2 · Gates and late sources**: Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule, and a late source either waited for or stated
+- **Session 3 · Lineage and a changed figure**: Run logs and lineage events show which change moved a published figure, one change at a time
 - **Session 4 · Handing over prepared data**: The preparation section of a datasheet, with every number traceable to a run
 
 ### Session 1: From notebook to pipeline
@@ -135,14 +135,15 @@ Find four sources of nondeterminism in a preparation notebook, rewrite it as ste
 - [ ] Two runs, the same bytes, the pinned versions (5 min)
 - [ ] ✱ Stretch: A task runner for the steps
 
-### Session 2: Gates in the pipeline
+### Session 2: Gates and late sources
 
-#### [day4#s2] Gates in the pipeline
+#### [day4#s2] Gates and late sources
 
 *Session 2*
 
 - Quarantine failing rows with the rule that caught them
 - Stop the pipeline on a blocking rule before anything is published
+- Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise
 - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
 
 #### [day4#gates-in-pipeline] Two gates stand between the extract and the published table
@@ -193,6 +194,28 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
     test $? -eq 2
 ```
 
+#### [day4#late-source] The 5 September build published August with 260 complaints still to come
+
+*A source that is late*
+
+- **2,721** August complaints in the extract of 5 September
+- **2,981** August complaints by 5 October: 260 more, received 20 to 31 August
+- **91%** of August was in the published figure
+
+> **What goes wrong.** A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes.
+
+#### [day4#late-choices] Wait, publish with the completeness stated, or revise later
+
+*Decide before the build runs*
+
+| Choice | When it fits | What the published figure says |
+| --- | --- | --- |
+| Wait | the figure triggers an action that is hard to undo | "August: published once the call-centre file is complete" |
+| Publish, with completeness | readers can use a provisional figure | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
+| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 260 late complaints added" |
+
+Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.
+
 #### [day4#checkpoint-2] What does the report show after a blocked run?
 
 *Checkpoint*
@@ -204,27 +227,39 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
 - C. September's figures, unchanged, while the run log says why October stopped
 - D. October's figures with a warning in the log
 
+#### [day4#checkpoint-late] The call-centre file stops on the 19th
+
+*Checkpoint*
+
+**Question:** The build runs on 5 October and every gate passes, but the call-centre file holds September complaints only up to the 19th. The call centre is about 18% of a month's complaints. What should the published September figure do?
+
+- A. Be published as usual, because every gate passed
+- B. Be marked provisional, stating the call-centre file is about 63% complete, and be revised when the rest arrives
+- C. Fill the 11 missing days with the call centre's daily average
+- D. Leave out the call-centre channel for September
+
 #### [day4#lab-4-2] Quarantine and block
 
 Lab 4.2 · 25 min
 
-Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, then run it from a clean checkout on a clean extract and on the August batch.
+Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.
 
 [D4_2_make_pipeline_quarantine.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
 
-- [ ] Quarantine rows with a reason (7 min)
-- [ ] Stop on a blocking rule; publish only after every gate (7 min)
-- [ ] From a clean checkout: pass on clean, fail on the defect (7 min)
-- [ ] The CI workflow that runs it (4 min)
+- [ ] Quarantine rows with a reason (6 min)
+- [ ] Stop on a blocking rule; publish only after every gate (6 min)
+- [ ] From a clean checkout: pass on clean, fail on the defect (6 min)
+- [ ] The CI workflow that runs it (3 min)
+- [ ] A late source: provisional or not (4 min)
 - [ ] ✱ Stretch: A warning that becomes a block after three runs
 
-### Session 3: Tracing a changed figure
+### Session 3: Lineage and a changed figure
 
-#### [day4#s3] Tracing a changed figure
+#### [day4#s3] Lineage and a changed figure
 
 *Session 3*
 
-- Read run logs and lineage records to list what changed between two runs
+- Read run logs and lineage events to list what changed between two runs
 - Attribute a changed figure to each change by recomputing one change at a time
 - Write an incident note with root cause, affected outputs and correction
 
@@ -247,6 +282,39 @@ Add the rules to the pipeline so it quarantines bad rows and stops on a blocking
 | Regions table | 2026.1 | 2026.2 (R04 population +5.5%) |
 | Dedupe key | complaint id | customer, merchant, day |
 | Code | a41c2e7 | c9d05b3 "dedupe on customer, merchant and day" |
+
+#### [day4#lineage-event] A lineage event records which job ran, on what, with which parameters
+
+*Lineage, one event per step and run*
+
+```json
+// file: run_b/lineage.jsonl, the dedupe step
+{"eventType": "COMPLETE",
+ "eventDate": "2026-10-05",
+ "run": {"runId": "run_b-dedupe",
+   "facets": {"code_version": "c9d05b3",
+     "params": {"key": ["customer_key",
+       "merchant_name_raw", "received_date"]}}},
+ "job": {"namespace": "complaints-prep",
+         "name": "dedupe"},
+ "inputs":  [{"name": "complaints_clean",
+              "facets": {"rows": 30500}}],
+ "outputs": [{"name": "complaints_dedupe",
+              "facets": {"rows": 28371}}]}
+```
+
+- **Job**: the step. **Run**: this execution, with its code version and parameters.
+- **Datasets**: what it read and wrote, with row counts.
+- Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.
+
+#### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
+
+*Recap of DS-307: what a metric counts*
+
+- **Exact duplicates.** The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.
+- **Resubmissions.** A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.
+
+> **What goes wrong.** Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.
 
 #### [day4#one-at-a-time] The new dedupe key caused the fall
 
@@ -342,6 +410,17 @@ Use the run logs and lineage of two runs to find why August's complaint rate for
 
 Krippendorff's alpha, pilot round 2 under guideline v1.1. Known limits follow from the lowest bars.
 
+#### [day4#known-limits] A known limit names a use the table cannot support
+
+*Lab 4.4, the known limits*
+
+| Limit | So do not |
+| --- | --- |
+| Mixed Arabic-English text has the lowest agreement, 0.743 | compare categories across language varieties without intervals |
+| WARRANTY is still confused with DEFECT, alpha 0.680 | publish a WARRANTY trend on its own |
+| Complaints without a region are quarantined, not imputed | read a regional rate as a count of all complaints |
+| A month's last days may be incomplete on the 5th | treat a provisional figure as final |
+
 #### [day4#checkpoint-4] Where should the datasheet's numbers come from?
 
 *Checkpoint*
@@ -372,10 +451,10 @@ Write the preparation section of the datasheet for the prepared complaints table
 *Day 4 · wrap-up*
 
 - **Same bytes twice.** No clock, no unseeded randomness, sorted outputs, pinned versions, a run log.
-- **Gates before publishing.** Quarantine with a reason, block before anything is written, prove it from a clean checkout.
-- **One change at a time.** Lineage says what changed; recomputing says how much; the note says which figure is right.
+- **Gates before publishing.** Quarantine with a reason, block before anything is written, and say which sources are late.
+- **One change at a time.** Lineage events say what changed; recomputing says how much; the note says which figure is right.
 
-#### [day4#next] Capstone: Al-Ghadaf Municipality
+#### [day4#next] Capstone: a municipality's maintenance requests
 
 *Next*
 

@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-311/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed
 
-Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
+Participants build the data an analysis depends on for a consumer protection office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules, monitors that catch the defects no rule names, and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
 
 **Who it is for:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
 
@@ -23,7 +23,7 @@ Participants build the data an analysis depends on for Bayyin Consumer Protectio
 
 ## The case study
 
-**Bayyin Consumer Protection Office.** Bayyin is a fictional consumer protection regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed.
+**A consumer protection office.** The case organisation is a fictional consumer protection office, a regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules, profile monitors and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -42,7 +42,7 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day1.md
   - Record edge cases, dialect notes and the limits on distressing content
   - [Lab 1.2: Guideline v1.0 for six categories (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
 - **Session 3: Agreement statistics**
-  - Compute kappa for each pair of raters and explain the chance correction
+  - Apply the kappa of AE-201 to each pair of three raters on six categories
   - Compute Krippendorff's alpha from a coincidence matrix
   - Report agreement by category and language with bootstrap intervals
   - [Lab 1.3: Kappa and alpha on the pilot (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
@@ -77,25 +77,26 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day2.md
   - Compare double, audited single and model-assisted labelling on cost and error
   - [Lab 2.4: Cost per accepted label (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb)
 
-### Day 3: Rules and contracts
+### Day 3: Rules, monitors and contracts
 
 Slides: https://sdaiaacademy.github.io/ds-311/slides/day3.md
 
-- **Session 1: Profiling to rules**
-  - Profile tables for completeness, uniqueness, validity, consistency, accuracy and timeliness
-  - Read anomalies from a profile without help
+- **Session 1: From a profile to owned rules**
+  - Read anomalies across four related tables from a profile without help
+  - Tell a row defect from a batch defect, and write the rule at the right level
   - Write a rule with an owner, a dimension, a threshold and a business reason
   - [Lab 3.1: Profile four tables, propose rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
-- **Session 2: Rules with severity**
+- **Session 2: Rules with severity, and a schema at read**
   - Write a rule as a query that returns the failing rows
   - Give each rule a severity: warn, quarantine or block
   - Show that the rules catch each seeded defect and stay quiet on clean data
+  - Declare a schema at read and keep the rows that do not fit in a reject table
   - [Lab 3.2: Warning and blocking rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
-- **Session 3: Duplicates and merchant matching**
-  - Tell exact duplicates from resubmissions
-  - Normalise Arabic and Latin names and compare them through a transliteration key
-  - Choose a match threshold from precision and recall on labelled pairs
-  - [Lab 3.3: Merchant names across two scripts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb)
+- **Session 3: Profile monitoring for unknown defects**
+  - Profile every month as numbers per channel and set limits from normal months
+  - Read a stability index for a category mix, with its limit set from the baseline
+  - Trace each alert to its first day and its cause, and decide what happens to the figures
+  - [Lab 3.3: A monitor for the defects no rule names (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
 - **Session 4: A data contract**
   - Write a contract for a table in the Open Data Contract Standard
   - Compile its quality clauses to SQL checks
@@ -111,13 +112,14 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day4.md
   - Write preparation steps as functions with explicit inputs and outputs
   - Show with a run log and a hash that two runs give the same table
   - [Lab 4.1: Steps, a runner and a lock file (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
-- **Session 2: Gates in the pipeline**
+- **Session 2: Gates and late sources**
   - Quarantine failing rows with the rule that caught them
   - Stop the pipeline on a blocking rule before anything is published
+  - Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise
   - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
   - [Lab 4.2: Quarantine and block (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
-- **Session 3: Tracing a changed figure**
-  - Read run logs and lineage records to list what changed between two runs
+- **Session 3: Lineage and a changed figure**
+  - Read run logs and lineage events to list what changed between two runs
   - Attribute a changed figure to each change by recomputing one change at a time
   - Write an incident note with root cause, affected outputs and correction
   - [Lab 4.3: Why the August rate changed (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
@@ -150,9 +152,10 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 - **LO1** Draft a labelling guideline with definitions, decision rules and edge cases, and revise it after a pilot, given 300 synthetic complaints labelled by three raters (Applied) Evidence: a versioned guideline whose change log ties each revision to a measured disagreement
 - **LO2** Compute chance-corrected agreement by category and rater, and adjudicate the disagreements, given two rounds of pilot labels (Applied) Evidence: an agreement report with intervals and an adjudicated set
 - **LO3** Configure a labelling workflow with golden-question checks, review queues and rater-drift monitoring, given a simulated round of 2,000 items from six raters, one of whom drifts (Applied) Evidence: a quality-control report that flags the drifting rater and states cost per accepted label
-- **LO4** Implement quality rules with thresholds and severities, and a data contract for the prepared table, given four source tables with seeded defects (Applied) Evidence: rules and a contract that catch each defect and reject a breaking schema change
-- **LO5** Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, given a repository with continuous integration (Performance) Evidence: run logs that pass on clean data and fail on a seeded defect from a clean checkout
-- **LO6** Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their lineage records and a stakeholder asking which figure is right (Performance) Evidence: an incident note with root cause, affected outputs and correction
+- **LO4** Implement quality rules with owners, thresholds and severities, a schema declared at read with a reject table, and a data contract for the prepared table, given four source tables with seeded defects (Applied) Evidence: rules, a reject table and a contract that catch each defect and reject a breaking schema change
+- **LO5** Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, and decide what it publishes when a source is late, given a repository with continuous integration (Performance) Evidence: run logs that pass on clean data and fail on a seeded defect from a clean checkout
+- **LO6** Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their run logs and lineage events, and a stakeholder asking which figure is right (Performance) Evidence: an incident note with root cause, affected outputs and correction
+- **LO7** Configure profile monitoring that flags defects no rule names, such as missingness that jumps after an upstream release, with limits set from normal months, given twelve monthly deliveries and a new one (Applied) Evidence: a monitoring table with limits, the alerts traced to their causes and a decision for each
 
 ## Tools
 
@@ -165,6 +168,8 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 ## Prerequisites
 
 - DS-202 Data Acquisition, Preparation and Quality
+- DS-203 Exploratory Analysis and Visualisation
+- AE-201 Machine Learning Foundations and Model Evaluation
 - FN-102 Command Line, Git and Reproducible Projects
 - Writes Python functions and SQL queries
 - Uses Git and a lock-file environment
@@ -191,6 +196,8 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 - [OpenLineage object model](https://openlineage.io/docs/spec/object-model/)
 - [Dagster documentation](https://docs.dagster.io/)
 - [Gebru et al.: Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
+- [NIST/SEMATECH e-Handbook of Statistical Methods: what are control charts?](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm)
+- [DuckDB: reading faulty CSV files (reject tables)](https://duckdb.org/docs/stable/data/csv/reading_faulty_csv_files)
 
 ### National references
 
@@ -204,4 +211,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit 56bace0
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 1058fd5

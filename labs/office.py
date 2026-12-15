@@ -1,4 +1,4 @@
-"""Shared helpers for the DS-311 labs (case: Bayyin Consumer Protection Office).
+"""Shared helpers for the DS-311 labs (case: a consumer protection office).
 
 Loading the synthetic data, quick mode, checks and safety nets, the agreement and interval
 functions later labs reuse, masking, and one chat-completions call with a cache and a stand-in.
@@ -156,8 +156,8 @@ def residual_digits(text: str) -> bool:
 
 
 # ---------------------------------------------------------------- one model call, cached, with a stand-in
-MODEL = os.environ.get("BAYYIN_MODEL", "google/gemma-4-31b-it:free")
-FALLBACKS = [m for m in os.environ.get("BAYYIN_FALLBACKS", "google/gemma-4-26b-a4b-it:free").split(",") if m]
+MODEL = os.environ.get("DS311_MODEL", "google/gemma-4-31b-it:free")
+FALLBACKS = [m for m in os.environ.get("DS311_FALLBACKS", "google/gemma-4-26b-a4b-it:free").split(",") if m]
 BASE_URL = os.environ.get("LLM_BASE_URL", "https://openrouter.ai/api/v1")
 LAST_SOURCE = {"source": ""}
 

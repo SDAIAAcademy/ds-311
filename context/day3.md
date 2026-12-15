@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -11,15 +11,15 @@ source: "https://sdaiaacademy.github.io/ds-311/slides/day3.html"
 
 # Data Quality, Labelling and Pipelines for Analysis
 
-## Day 3: Rules and contracts
+## Day 3: Rules, monitors and contracts
 
-Turn analysts' requirements into rules and a contract
+Turn analysts’ requirements into rules, monitors and a contract
 
-#### [day3#title] Rules and contracts
+#### [day3#title] Rules, monitors and contracts
 
 *SDAIA Academy · Data Quality, Labelling and Pipelines for Analysis*
 
-Day 3: Turn analysts' requirements into rules and a contract
+Day 3: Turn analysts’ requirements into rules, monitors and a contract
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-311
 
@@ -34,28 +34,28 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. Re-check R6's recent labels; leave R5, whose average is the same
 - D. Wait for more gold answers before doing anything
 
-#### [day3#agenda] Rules and contracts
+#### [day3#agenda] Rules, monitors and contracts
 
 *Today*
 
-- **Session 1 · Profiling to rules**: A profile of each source table, read against the six quality dimensions, becomes rules with owners and thresholds
-- **Session 2 · Rules with severity**: Warn, quarantine or block: a rule as a query that returns failing rows, judged on seeded defects and on clean data
-- **Session 3 · Duplicates and merchant matching**: Exact and near duplicates, and merchant names matched across Arabic and Latin spellings with measured precision
+- **Session 1 · From a profile to owned rules**: Four tables profiled as they arrived; each anomaly becomes a rule with an owner and a threshold, at row or batch level
+- **Session 2 · Rules with severity, and a schema at read**: Warn, quarantine or block, judged on seeded defects and on clean data; types declared at read, with a reject table
+- **Session 3 · Profile monitoring for unknown defects**: Limits set from normal months catch the defects no rule names, such as missingness that jumps after a release
 - **Session 4 · A data contract**: A contract in an open standard that the producer and the consumer of the prepared table both check
 
-### Session 1: Profiling to rules
+### Session 1: From a profile to owned rules
 
-#### [day3#s1] Profiling to rules
+#### [day3#s1] From a profile to owned rules
 
 *Session 1*
 
-- Profile tables for completeness, uniqueness, validity, consistency, accuracy and timeliness
-- Read anomalies from a profile without help
+- Read anomalies across four related tables from a profile without help
+- Tell a row defect from a batch defect, and write the rule at the right level
 - Write a rule with an owner, a dimension, a threshold and a business reason
 
 #### [day3#four-tables] Four tables feed one published rate
 
-*What Bayyin prepares every month*
+*What the consumer protection office prepares every month*
 
 - **Complaints.** The portal extract of 5 September: 30,300 rows, one per complaint, with its category from the labels.
 - **Merchants.** The registry: 153 rows, Arabic and English names, a commercial registration number.
@@ -64,11 +64,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **What goes wrong.** Each table can be correct on its own and the join still wrong: a missing region drops a complaint from the rate silently.
 
-#### [day3#six-dimensions] Six dimensions organise what a profile can show
+#### [day3#six-dimensions] You can profile a table and write a check per dimension; today each check gets an owner
 
-*The NDMO Data Quality domain*
+*Recall from DS-202 and DS-203*
 
-| Dimension | The question | In Bayyin's extract |
+| Dimension | The question | In the office's extract |
 | --- | --- | --- |
 | Completeness | Is the value there? | Region empty on 414 complaints |
 | Uniqueness | Is each thing recorded once? | 60 complaint ids appear twice |
@@ -77,7 +77,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Accuracy | Is the value true? | Amounts of SAR 694,783 |
 | Timeliness | Is it recent enough? | Newest complaint against the extract date |
 
-#### [day3#profile-as-text] Profile the values as they arrived, loaded as text
+**New today:** owners, thresholds and severities; defects in a batch, not a row; rules that run every month.
+
+#### [day3#profile-as-text] Profile all four tables as they arrived, loaded as text
 
 *Lab 3.1, before any rule*
 
@@ -93,7 +95,7 @@ FROM complaints
 ```
 
 - **Why text.** A typed load turns "warranty" or "2027-06-25" into an error or a NULL before anyone sees it.
-- **AI-off.** Lab 3.1 is done without an assistant: reading a profile is the skill.
+- **Across tables.** An orphan action or a region missing from the regions table shows only when two profiles are read together.
 
 #### [day3#profile-findings] The profile points at the anomalies; one query confirms each
 
@@ -166,15 +168,16 @@ Profile four source tables in DuckDB without AI help, find the anomalies, and pr
 - [ ] Rules with dimension, owner and threshold (10 min)
 - [ ] ✱ Stretch: Timeliness: how old is the newest complaint in each extract?
 
-### Session 2: Rules with severity
+### Session 2: Rules with severity, and a schema at read
 
-#### [day3#s2] Rules with severity
+#### [day3#s2] Rules with severity, and a schema at read
 
 *Session 2*
 
 - Write a rule as a query that returns the failing rows
 - Give each rule a severity: warn, quarantine or block
 - Show that the rules catch each seeded defect and stay quiet on clean data
+- Declare a schema at read and keep the rows that do not fit in a reject table
 
 #### [day3#rule-as-query] A rule is a query that returns the failing rows
 
@@ -225,24 +228,36 @@ WHERE coalesce(closed_date, '') <> ''
 
 > **What goes wrong.** A rule that fires on good data trains people to ignore it, and then to switch it off.
 
-#### [day3#pandera] A validation library expresses the same rules as a schema
+#### [day3#schema-at-read] Declare the types at read, and keep the rows that do not fit in a reject table
 
-*The same checks in a framework*
+*Stretch of Lab 3.2: the other way to load*
 
-```python
-# file: Pandera, stretch of Lab 3.2
-pa.DataFrameSchema({
-  "complaint_id": pa.Column(str, unique=True),
-  "category_code": pa.Column(str,
-      pa.Check.isin(SIX)),
-  "amount_sar": pa.Column(float,
-      pa.Check.le(50000), nullable=True),
-})
+```sql
+-- file: schema at read, DuckDB
+SELECT * FROM read_csv('extract_v2.csv',
+  columns = {..., 'received_date': 'DATE',
+             'amount_sar': 'DECIMAL(12,2)', ...},
+  store_rejects = true,
+  rejects_table = 'rejects')
 ```
 
-- Finds the same failures: 120 rows in duplicated ids, 170 codes, 619 amounts.
-- Keeps owners, severities and thresholds outside the schema: you still need them.
-- The SQL rules run where the data is; the schema runs where the DataFrame is.
+| The app vendor's new export | Rows |
+| --- | --- |
+| rows in the file | 30,000 |
+| loaded with their types | 29,726 |
+| rejected: amount written "SAR 1,613.14" | 269 |
+| rejected: date "2026-02-30" | 5 |
+
+Each reject keeps its line, its column, the error and the raw line, so the producer can be shown exactly what broke.
+
+#### [day3#rejects-as-rule] A silent cast turns a format change into missing values
+
+*Text and rules, or types and rejects?*
+
+- **Text, then TRY_CAST.** The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.
+- **Typed at read, with rejects.** The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.
+
+> **At the office.** Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.
 
 #### [day3#checkpoint-2] What should C01 do?
 
@@ -267,99 +282,141 @@ Implement the rule set as SQL with thresholds and severities, catch every seeded
 - [ ] The rule set with thresholds and severities (9 min)
 - [ ] Every seeded defect caught (6 min)
 - [ ] No alarm on the clean tables (5 min)
-- [ ] ✱ Stretch: Three of the rules again in Pandera
+- [ ] ✱ Stretch: A schema declared at read, with a reject table
 
-### Session 3: Duplicates and merchant matching
+### Session 3: Profile monitoring for unknown defects
 
-#### [day3#s3] Duplicates and merchant matching
+#### [day3#s3] Profile monitoring for unknown defects
 
 *Session 3*
 
-- Tell exact duplicates from resubmissions
-- Normalise Arabic and Latin names and compare them through a transliteration key
-- Choose a match threshold from precision and recall on labelled pairs
+- Profile every month as numbers per channel and set limits from normal months
+- Read a stability index for a category mix, with its limit set from the baseline
+- Trace each alert to its first day and its cause, and decide what happens to the figures
 
-#### [day3#exact-vs-near] An exact duplicate is an export fault; a resubmission is a person
+#### [day3#rules-pass-september] Every rule passes, and the delivery is still wrong
 
-*Duplicates*
+*The September 2026 delivery*
 
-- **Exact duplicates: 60.** The same complaint id twice. The portal's export wrote a row again. Rule U01 quarantines the second copy.
-- **Resubmissions: 240.** A new id, the same customer, merchant and product, a day later: the complainant tried again. Each row is valid.
+- **2,405** complaints in the delivery of 5 October
+- **9 of 9** complaint rules of Lab 3.2 pass
+- **0** rows fail any rule
 
-> **What goes wrong.** A key too wide merges real repeat complaints; a key too narrow counts one problem twice. The choice of key changes the rate.
+> **What goes wrong.** A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both suddenly become common.
 
-#### [day3#merchant-spellings] One merchant, written a dozen ways
+#### [day3#month-as-numbers] Turn each month of each channel into the same eleven numbers
 
-*The merchant on a complaint*
+*A profile you can compare*
 
-| As typed by the complainant | Registry |
+| Kind | Numbers | What a change can mean |
+| --- | --- | --- |
+| Volume | rows | a file is late, cut short or sent twice |
+| Missingness | empty share of merchant id, region, closed date | a form or an export stopped sending a field |
+| Mix | share of each of the six categories | a default value, a new screen, a relabelling |
+| Level | median amount | a unit or a currency changed |
+
+Four channels give 44 numbers a month. Twelve normal months, September 2025 to August 2026, are the baseline.
+
+#### [day3#limits-from-normal-months] Twelve normal months set the limits: the mean plus or minus three standard deviations
+
+*How far is too far?*
+
+- **0.157 to 0.233** limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013
+- **0.756** the value in September: z = 44
+
+- z = (value - mean) / standard deviation of the normal months.
+- Three standard deviations: the usual control-chart line.
+- Limits come from your data, not a library default.
+
+#### [day3#five-alerts] Five of 44 numbers are outside their limits
+
+*Lab 3.3, the September delivery*
+
+| Channel | Number | Normal mean | September | z |
+| --- | --- | --- | --- | --- |
+| app | empty merchant id | 0.195 | 0.756 | 44.3 |
+| app | share DELIVERY | 0.212 | 0.392 | 19.1 |
+| app | share REFUND | 0.272 | 0.207 | -8.4 |
+| call centre | rows | 449 | 298 | -8.1 |
+| web | empty closed date | 0.402 | 0.370 | -3.5 |
+
+#### [day3#missingness-jump] The empty merchant id jumped from one in five to nine in ten, on the day of a release
+
+*The first alert, by day*
+
+| Item | Value |
 | --- | --- |
-| مؤسسة النور للإلكترونيات المحدودة | M1001 |
-| AL-NOOR ELECTRONICS CO. | M1001 |
-| Alnoor Elec. | M1001 |
-| النور Electronics | M1001 |
-| شركة الفارسللأزياء المحدودة | M1130 |
+| 1 to 7 September | 0.09 to 0.26 a day |
+| 8 to 30 September | 0.84 to 1.00 a day |
 
-600 raw names in the lab; 300 are labelled with the right registry id, or NONE.
+The producers' change log: on 8 September the portal app 5.0 brought a new merchant search screen. It sends the name the complainant typed, and almost never the registry id.
 
-#### [day3#transliteration-key] Normalise, then compare consonant skeletons
+#### [day3#daily-limit] A day has fewer rows than a month, so its limit is wider
 
-*Lab 3.3, comparing across scripts*
+*Finding the first day*
 
-1. **1 · Normalise** unify أ إ آ, ة, ى; drop legal forms and the article
-2. **2 · Sector** stems in both scripts: «لكترون», "elec"
-3. **3 · Skeleton** consonants in Latin letters
-4. **4 · Key** "nr|electronics"
+- **The daily limit.** p + 3 x sqrt(p x (1 - p) / n), where p is the normal share and n the rows of that day.
+- **In the app.** About 37 complaints a day: the daily limit for an empty merchant id is about 0.39, not 0.233.
 
-«النور للإلكترونيات» and "Al-Noor Electronics" both give `nr|electronics`. The Arabic and English names agree on the key for all 150 merchants.
+With it, both app alerts start on 8 September, the day of the release.
 
-#### [day3#precision-first] Choose the threshold by precision first
+#### [day3#stability-index] A stability index sums the change over all six categories
 
-*Lab 3.3, 300 labelled names*
+*One number for a whole mix*
 
-| Threshold | Matched | Precision | Recall |
+- **Population stability index.** PSI = sum over categories of (new share - normal share) x ln(new share / normal share)
+- **Its limit.** Compute each normal month against the other eleven; the largest value is what chance can do.
+
+| Channel | September | Largest normal month |
+| --- | --- | --- |
+| app | 0.164 | 0.020 |
+| web | 0.011 | 0.024 |
+| call centre | 0.012 | 0.022 |
+| email | 0.020 | 0.032 |
+
+#### [day3#alert-to-cause] An alert says where to look; the change log and the dates say why
+
+*Lab 3.3, task 4*
+
+| Alerts | Evidence | Cause | What happens |
 | --- | --- | --- | --- |
-| 60 | 265 | 1.000 | 0.981 |
-| 70 | 262 | 1.000 | 0.970 |
-| 85 | 259 | 1.000 | 0.959 |
-| 100 | 258 | 1.000 | 0.956 |
+| app: merchant id, DELIVERY, REFUND | start on 8 September, the day app 5.0 shipped | release | hold app figures by merchant and category |
+| call centre: rows | file ends 19 September; export job moved 20 September | late source | wait, or state completeness (Day 4) |
+| web: closed date | small, harmless direction, no change behind it | chance | log it; watch October |
 
-A tie between two merchants returns NONE. The five misses are typing errors in the sector word.
+#### [day3#alerts-cost] With 44 numbers a month, the limit decides how often people are called for nothing
 
-#### [day3#blocking] Blocking compares only names that could match
+*Stretch of Lab 3.3 · recap of DS-307, alerts by chance*
 
-*Stretch of Lab 3.3*
+- **39** alerts in the 12 normal months at two standard deviations
+- **8** alerts in the same months at three standard deviations
 
-**1,354** comparisons when blocked by sector and first letter, of 90,000
+> **What goes wrong.** Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.
 
-- Fine for 600 names; essential for 30,000 complaints a month.
-- A block that is too strict hides true matches: check recall after blocking.
-- Libraries for record linkage do the same with more care.
-
-#### [day3#checkpoint-3] Should a bare name match?
+#### [day3#checkpoint-3] Which alert do you take to the producer first?
 
 *Checkpoint*
 
-**Question:** A complainant writes only «النور», with no sector. Six registry merchants share that name: electronics, furniture, appliances, fashion, auto parts and jewellery. All score 100. What should the matcher return?
+**Question:** The October profile shows four changes. Every rule passes. The web form was updated on 3 October.
 
-- A. The first of the six in the registry
-- B. The one with the most complaints this year
-- C. Raise the threshold until only one remains
-- D. NONE, until someone checks the complaint text
+- A. Email PRICE share 0.14 to 0.15, inside its limits
+- B. App empty closed date 0.40 to 0.37, z = -3.2
+- C. Call-centre rows 441, against a normal mean of 449
+- D. Web empty merchant id 0.19 to 0.62 from 3 October, z = 31
 
-#### [day3#lab-3-3] Merchant names across two scripts
+#### [day3#lab-3-3] A monitor for the defects no rule names
 
 Lab 3.3 · 25 min
 
-Normalise 600 raw merchant names, match them to the registry across Arabic and Latin spellings, choose a threshold, and measure precision and recall on 300 labelled names.
+Profile twelve normal months and the September 2026 delivery per channel, set three-standard-deviation limits, read a stability index for the category mix, and trace five alerts to an app release, a late file and chance.
 
-[D3_3_match_merchant_names.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb)
+[D3_3_monitor_monthly_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
 
-- [ ] Normalise Arabic and Latin names (7 min)
-- [ ] A transliteration key across scripts (6 min)
-- [ ] Score, and choose a threshold (6 min)
-- [ ] Precision and recall on 300 labelled names (6 min)
-- [ ] ✱ Stretch: Blocking: compare fewer pairs
+- [ ] A monthly profile per channel (6 min)
+- [ ] A baseline and control limits (7 min)
+- [ ] A stability index for the category mix (5 min)
+- [ ] From alert to cause (7 min)
+- [ ] ✱ Stretch: How many alerts would the normal months have raised?
 
 ### Session 4: A data contract
 
@@ -388,7 +445,7 @@ Normalise 600 raw merchant names, match them to the registry across Arabic and L
 # file: contract.odcs.yaml
 apiVersion: v3.2.0
 kind: DataContract
-id: bayyin-complaints-prepared
+id: complaints-prepared
 version: 1.0.0
 schema:
 - name: complaints_prepared
@@ -489,7 +546,7 @@ Write an ODCS contract for the prepared complaints table, compile its clauses to
 *Day 3 · wrap-up*
 
 - **A rule has an owner.** Dimension, attributes, threshold and a reason; judged on seeded defects and on clean data.
-- **Precision before recall.** A wrong match blames someone; a tie returns NONE.
+- **Monitor what no rule names.** Limits set from normal months; every alert traced to a cause before anyone acts.
 - **A contract that runs.** The consumer's columns and clauses, compiled to SQL, checked before publishing.
 
 #### [day3#next] Day 4: Pipelines for analysis

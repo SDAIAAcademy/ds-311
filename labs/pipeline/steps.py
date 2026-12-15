@@ -1,4 +1,4 @@
-"""The steps of Bayyin's complaints preparation. Each step reads named tables and writes named tables
+"""The steps of the complaints preparation. Each step reads named tables and writes named tables
 in one DuckDB connection, and returns its row counts. Nothing reads the clock, nothing samples, and
 every output is sorted, so two runs on the same inputs write the same bytes."""
 

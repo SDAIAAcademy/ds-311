@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,20 +12,21 @@ source: "https://sdaiaacademy.github.io/ds-311/"
 
 Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed
 
-Participants build the data an analysis depends on for Bayyin Consumer Protection Office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
+Participants build the data an analysis depends on for a consumer protection office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules, monitors that catch the defects no rule names, and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.
 
 - **Audience:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
-- **Prerequisites:** DS-202 Data Acquisition, Preparation and Quality; FN-102 Command Line, Git and Reproducible Projects; Writes Python functions and SQL queries; Uses Git and a lock-file environment; Setup: a laptop CPU with uv, or Google Colab. Nothing downloads a model; one lab calls a free hosted model and runs without a key on a stand-in. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Bayyin Consumer Protection Office: Bayyin is a fictional consumer protection regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed.
+- **Prerequisites:** DS-202 Data Acquisition, Preparation and Quality; DS-203 Exploratory Analysis and Visualisation; AE-201 Machine Learning Foundations and Model Evaluation; FN-102 Command Line, Git and Reproducible Projects; Writes Python functions and SQL queries; Uses Git and a lock-file environment; Setup: a laptop CPU with uv, or Google Colab. Nothing downloads a model; one lab calls a free hosted model and runs without a key on a stand-in. Run 00_setup_check before Day 1; see labs/README.md.
+- **Case study:** A consumer protection office: The case organisation is a fictional consumer protection office, a regulator with 30,000 synthetic complaints in Modern Standard Arabic, Gulf dialect, English and code-switched text, four source tables and a monthly complaint rate per 100,000 residents that its analysts publish. Participants write and pilot a six-category labelling guideline, measure and adjudicate agreement, run gold checks, review queues and drift monitoring over six raters, turn requirements into severity rules, profile monitors and an open-standard contract, and package the preparation as a pipeline that quarantines, blocks and leaves lineage. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
 
 - LO1 (Applied): Draft a labelling guideline with definitions, decision rules and edge cases, and revise it after a pilot, given 300 synthetic complaints labelled by three raters
 - LO2 (Applied): Compute chance-corrected agreement by category and rater, and adjudicate the disagreements, given two rounds of pilot labels
 - LO3 (Applied): Configure a labelling workflow with golden-question checks, review queues and rater-drift monitoring, given a simulated round of 2,000 items from six raters, one of whom drifts
-- LO4 (Applied): Implement quality rules with thresholds and severities, and a data contract for the prepared table, given four source tables with seeded defects
-- LO5 (Performance): Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, given a repository with continuous integration
-- LO6 (Performance): Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their lineage records and a stakeholder asking which figure is right
+- LO4 (Applied): Implement quality rules with owners, thresholds and severities, a schema declared at read with a reject table, and a data contract for the prepared table, given four source tables with seeded defects
+- LO5 (Performance): Build a reproducible preparation pipeline from raw extracts to an analysis-ready table that stops on a blocking rule, and decide what it publishes when a source is late, given a repository with continuous integration
+- LO6 (Performance): Diagnose why an analytical figure changed after a data refresh and decide on the correction, given two runs, their run logs and lineage events, and a stakeholder asking which figure is right
+- LO7 (Applied): Configure profile monitoring that flags defects no rule names, such as missingness that jumps after an upstream release, with limits set from normal months, given twelve monthly deliveries and a new one
 
 ## Day 1: Labels are measurements
 
@@ -43,28 +44,28 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Labels.** A guideline, a pilot, agreement, adjudication and a revision.
-- **Day 2 · Operations.** A golden set, gold checks, review queues, drift and cost.
-- **Day 3 · Rules.** Profiles, severity rules, merchant matching and a contract.
-- **Day 4 · Pipelines.** Steps, gates, lineage, a changed figure and a datasheet.
+- **Day 1 · Labels.** A guideline, a pilot, agreement and a revision.
+- **Day 2 · Operations.** Gold checks, review queues, drift and cost.
+- **Day 3 · Rules.** Owned rules, a schema at read, monitors and a contract.
+- **Day 4 · Pipelines.** Gates, late sources, lineage and a datasheet.
 
-> **Day 5 · Capstone.** A labelled, quality-gated table for a second case, in a public repository, reviewed live while the assessor seeds a defect.
+> **Day 5 · Capstone.** A labelled, quality-gated table for a second case, reviewed live while the assessor seeds a defect.
 
 #### [day1#measure-then-decide] Every claim about the data is measured before it is trusted
 
 *How this course works*
 
-- **Labels are measurements.** They have a construct, an instrument and an error, like any other measurement.
-- **Rules have owners.** A threshold is a business decision someone signs, not a default in a library.
-- **Runs leave evidence.** Run logs and lineage answer "why did this number change" without guessing.
+- **Labels are measurements.** A construct, an instrument and an error.
+- **Rules have owners.** A threshold is a decision someone signs, not a library default.
+- **Runs leave evidence.** Run logs and lineage explain a changed number.
 
-> **AI policy.** AI off for the supervised check and for the first lab of Day 1 and Day 3. In the other labs an assistant may explain an error but not write the guideline or the rules. In the capstone anything goes, and model pre-labels are always checked by a person.
+> **AI policy.** AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write the guideline or the rules.
 
-#### [day1#bayyin-office] Bayyin Consumer Protection Office and its complaints
+#### [day1#case-office] A consumer protection office and its complaints
 
 *One case study all week*
 
-A fictional regulator with 30,000 synthetic complaints in Arabic and English. Its analysts publish a monthly complaint rate per 100,000 residents by region.
+The case organisation: a fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.
 
 - **Head of market monitoring.** Owns the monthly rate.
 - **Labelling lead.** Also the adjudicator.
@@ -77,21 +78,21 @@ A fictional regulator with 30,000 synthetic complaints in Arabic and English. It
 
 | Data | Size | Used on |
 | --- | --- | --- |
-| Complaint texts in MSA, Gulf dialect, English and mixed | 30,000 | Days 1 and 2 |
+| Complaint texts in four language varieties | 30,000 | Days 1 and 2 |
 | Pilot labels: three raters, two rounds | 300 x 3 x 2 | Day 1 |
-| An operations round: six raters over ten days | 2,986 labels | Day 2 |
+| Six raters over ten days | 2,986 labels | Day 2 |
 | Four source tables with seeded defects | 30,300 rows | Days 3 and 4 |
 | Two pipeline runs with lineage records | 2 runs | Day 4 |
 
-About 18% of the texts carry planted personal data (phone numbers, e-mail addresses, ID numbers, IBANs). It is masked before any model call on Day 2.
+About 18% of the texts carry planted personal data, masked before any model call on Day 2.
 
 #### [day1#setup-check] Clone, sync, run the setup check
 
 *Lab environment*
 
-1. Every lab starts from a **supplied reference state**: a file in `labs/data/`. No lab needs an earlier one.
-2. Run `00_setup_check.ipynb` once. It imports every package and reads one file of each kind.
-3. One lab on Day 2 calls a free hosted model. Without a key it runs on a scripted stand-in.
+1. Every lab starts from a **supplied state** in `labs/data/`; no lab needs an earlier one.
+2. Run `00_setup_check.ipynb` once.
+3. One Day 2 lab can call a free hosted model; without a key it uses a scripted stand-in.
 
 ```bash
 # file: terminal (local option)
@@ -107,7 +108,7 @@ uv run jupyter lab
 
 - **Session 1 · What a label measures**: A label is a measurement of a construct, and disagreement shows where the construct is unclear
 - **Session 2 · Writing a guideline**: Definitions, ordered decision rules, edge cases and the rules for raters' wellbeing, written as a versioned document
-- **Session 3 · Agreement statistics**: Percent agreement, Cohen's kappa and Krippendorff's alpha, by category, rater and language, with intervals
+- **Session 3 · Agreement statistics**: Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals
 - **Session 4 · Adjudication and revision**: Disagreements decided against the guideline with a reason, and a revision that the next round measures
 
 ### Session 1: What a label measures
@@ -128,18 +129,18 @@ uv run jupyter lab
 - **Instrument.** A person reading text under a guideline. Change the guideline and you change the instrument.
 - **Error.** Two people reading the same complaint give different labels. That spread is measurable.
 
-> **So.** A complaint rate by category is only as reliable as the labels under it. The analyst who publishes it owns that reliability.
+> **So.** A rate by category is only as reliable as the labels under it.
 
 #### [day1#labels-feed-decisions] Labels become figures, and figures become enforcement
 
-*Why it matters at Bayyin*
+*Why it matters at the office*
 
 1. **1 · Complaint** free text, any dialect
 2. **2 · Label** one of six categories
 3. **3 · Figure** rate by category, region, merchant
 4. **4 · Action** inspection, warning, public notice
 
-If raters split REFUND and DEFECT differently from month to month, a rise in refund refusals can be a change of raters, not of merchants.
+If raters split REFUND and DEFECT differently each month, a rise in refusals can be a change of raters, not merchants.
 
 #### [day1#six-categories] Six categories, and the overlaps already visible
 
@@ -158,12 +159,12 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 *The same text, two honest readings*
 
-**Complaint C103462, Gulf dialect:** شريت خزانة من الفارس للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
+**Complaint C103462, Gulf dialect:** شريت خزانة من التاجر 04 للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
 
 - **Rater who says DEFECT.** Measured "what is wrong with the product".
 - **Rater who says REFUND.** Measured "what did the merchant refuse".
 
-> **Neither rater is careless.** The schema has not said which question the label answers.
+> **Neither is careless.** The schema never said which question the label answers.
 
 #### [day1#disagreement-is-signal] Disagreement shows where the construct is unclear
 
@@ -171,8 +172,8 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 - **Random** disagreement: tiredness, a misread word. It spreads over every pair of categories.
 - **Systematic** disagreement: two readings of the schema. It piles up on one pair, such as DEFECT and REFUND.
-- Systematic splits are fixed by the **guideline**; random ones by training, workload and checks.
-- Some items are genuinely ambiguous: record them as edge cases rather than forcing a vote.
+- The **guideline** fixes systematic splits; training and checks fix random ones.
+- Genuinely ambiguous items become edge cases, not votes.
 
 #### [day1#forty-complaint-splits] On 40 complaints, three people agreed on 26
 
@@ -188,17 +189,15 @@ If raters split REFUND and DEFECT differently from month to month, a rise in ref
 
 **0.68 to 0.85** pairwise percent agreement
 
-Pairs of people who disagreed, counted by the two categories they gave.
+Disagreeing pairs, by the two categories given.
 
 #### [day1#annotation-tools] The tool records labels; it does not define them
 
 *Where labelling happens*
 
-- **Annotation platforms.** Label Studio, Argilla: queues, several raters per item, export with rater ids.
-- **A locked spreadsheet.** Validation lists for the codes, protected columns, one sheet per rater.
+- **Annotation platforms.** Label Studio, Argilla: queues, several raters per item.
+- **A locked spreadsheet.** Validation lists, protected columns, one sheet per rater.
 - **What all need.** Rater id, item id, guideline version and time spent on every label.
-
-This week's labs use files with those four fields, so every number can be recomputed on a laptop.
 
 #### [day1#checkpoint-1] What does a pile of splits on one pair tell you?
 
@@ -243,8 +242,8 @@ Label 40 complaints with only the six category names (AI-off), compare with two 
 - **Decision rules.** An order that resolves every overlap to one label.
 - **Edge cases.** Decided examples raters can match against.
 - **Language notes.** Dialect words and code-switching that signal a fact.
-- **Wellbeing.** Who labels distressing content, and for how long.
-- **Version and change log.** Every label records the version it was made under.
+- **Wellbeing.** Who labels distressing content.
+- **Version and change log.** Each label records its version.
 
 #### [day1#definition-with-excludes] An exclude names where the case goes instead
 
@@ -285,8 +284,8 @@ def decide(f):
     ...
 ```
 
-- **Facts, not words.** Ten yes-or-no facts a reader takes from the text, in any language.
-- **A test set.** Twelve edge cases the labelling lead already decided. All twelve must pass.
+- **Facts, not words.** Ten yes-or-no facts read from the text, in any language.
+- **A test set.** Twelve decided edge cases; all must pass.
 
 #### [day1#dialect-and-code-switching] The same fact, written four ways
 
@@ -299,7 +298,7 @@ def decide(f):
 | Mixed | طلبت refund ورفضوا. |
 | English | I asked for a refund and they refused. |
 
-About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.
+About 28% of the office's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.
 
 #### [day1#distressing-content-rule] The guideline says who labels distressing content, and for how long
 
@@ -307,10 +306,10 @@ About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and Engli
 
 - About 3% of complaints describe threats or abuse by a merchant's staff.
 - Only raters who opted in and were briefed label them.
-- A daily limit, 60 minutes at Bayyin, and a break after every 20.
-- A risk to someone's safety goes to the duty officer the same day.
+- A daily limit of 60 minutes, with a break after every 20.
+- A safety risk goes to the duty officer the same day.
 
-- **Why in the guideline.** A limit nobody wrote down cannot be enforced or checked. On Day 2 you check it from the workload log.
+- **Why in the guideline.** An unwritten limit cannot be checked. Day 2 checks it from the workload log.
 
 #### [day1#guideline-versions] Every label carries the guideline version it was made under
 
@@ -320,7 +319,7 @@ About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and Engli
 2. **v1.0** definitions, rules, edge cases: Lab 1.2
 3. **v1.1** revised from adjudication: Lab 1.4, pilot round 2
 
-> **Rule of thumb.** A change that alters what a label means needs a new version; old labels are re-checked or flagged, never silently mixed.
+> **Rule of thumb.** A change in meaning needs a new version; old labels are re-checked or flagged, never silently mixed.
 
 #### [day1#checkpoint-2] Which rule decides this complaint?
 
@@ -354,43 +353,19 @@ Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, 
 
 *Session 3*
 
-- Compute kappa for each pair of raters and explain the chance correction
+- Apply the kappa of AE-201 to each pair of three raters on six categories
 - Compute Krippendorff's alpha from a coincidence matrix
 - Report agreement by category and language with bootstrap intervals
 
-#### [day1#percent-agreement-flatters] Percent agreement counts luck as skill
+#### [day1#cohen-kappa] Kappa: the share of possible agreement above chance, once for each pair
 
-*The first number everyone computes*
+*Recap of AE-201, on six categories and three raters*
 
-- **0.54** all three raters agree, round 1
-- **0.65 to 0.70** agreement of each pair
-- **0.20** pair agreement expected by chance
-
-Chance agreement for two raters is the sum over categories of pa(c) x pb(c): how often they would match if each labelled at random with their own frequencies.
-
-#### [day1#prevalence-paradox] With a dominant category, 90% agreement can be worth nothing
-
-*Why chance correction matters*
-
-|  | Rater A says "yes" 90% | Rater B says "yes" 90% |
-| --- | --- | --- |
-| Agreement by chance | 0.9 x 0.9 + 0.1 x 0.1 = 0.82 |  |
-| Observed agreement | 0.90 |  |
-| Kappa | (0.90 - 0.82) / (1 - 0.82) = 0.44 |  |
-
-> **What goes wrong.** A rare category such as WARRANTY looks reliable on percent agreement because both raters almost always say "no".
-
-#### [day1#cohen-kappa] Kappa: the share of possible agreement above chance
-
-*Two raters*
-
-```python
-# file: Lab 1.3
-def kappa(a, b):
-    po = mean(x == y for x, y in zip(a, b))
-    pe = chance_agreement(a, b)
-    return (po - pe) / (1 - pe)
-```
+| Round 1, 300 complaints | Value |
+| --- | --- |
+| All three raters agree | 0.54 |
+| Agreement of each pair | 0.65 to 0.70 |
+| Pair agreement expected by chance | 0.20 |
 
 | Item | Value |
 | --- | --- |
@@ -398,7 +373,7 @@ def kappa(a, b):
 | R1 and R3 | 0.619 |
 | R2 and R3 | 0.564 |
 
-Cohen's kappa compares exactly two raters, each labelling every item. Three raters give three kappas.
+Cohen's kappa compares exactly two raters. Three raters give three kappas, and none of them uses every label.
 
 #### [day1#krippendorff-alpha] Krippendorff's alpha compares observed with expected disagreement
 
@@ -411,7 +386,7 @@ Cohen's kappa compares exactly two raters, each labelling every item. Three rate
 
 **0.594** alpha, round 1, three raters, 300 complaints
 
-- A rater who skipped twenty complaints changes it only to 0.591: alpha uses whatever labels each item has.
+- With twenty labels missing it is 0.591: alpha uses the labels each item has.
 
 #### [day1#coincidence-matrix] The off-diagonal cells name the pairs to fix
 
@@ -460,7 +435,7 @@ Of 40 WARRANTY labels in round 1, the coincidences put 20 against DEFECT and onl
 - Alpha by category, with the number of labels each rests on.
 - Alpha by rater pair or with each rater left out, to find one reader who differs.
 - Alpha by language variety.
-- The guideline version, the raters and the sample it was measured on.
+- The guideline version, raters and sample.
 
 #### [day1#checkpoint-3] Which agreement figure do you trust?
 
@@ -482,7 +457,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 [D1_3_compute_kappa_alpha.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 
 - [ ] Percent agreement, and why it flatters (4 min)
-- [ ] Cohen's kappa for each pair of raters (6 min)
+- [ ] Kappa for each pair of raters, as in AE-201 (6 min)
 - [ ] Krippendorff's alpha from the coincidence matrix (7 min)
 - [ ] By category and by variety, with intervals (8 min)
 - [ ] ✱ Stretch: Alpha when one rater skipped twenty complaints
@@ -504,7 +479,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 **8 of 28** majorities in the 30 disagreements that the adjudicator overturned
 
 - Two raters who share a misreading outvote the one who read the rule.
-- A vote has no reason attached, so it teaches the guideline nothing.
+- A vote has no reason, so it teaches the guideline nothing.
 - Adjudication applies the guideline, and records why.
 
 #### [day1#adjudication-methods] Choose the adjudication method by the kind of disagreement
@@ -526,7 +501,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 - **MISREAD.** A rater missed a fact, often in dialect or mixed text. The language notes may need a line.
 - **DEFINITION.** The definition did not cover the case. The guideline must change.
 
-Counted over the 30 disagreements, the codes say which part of the guideline to revise.
+Counted over 30 disagreements, the codes say what to revise.
 
 #### [day1#adjudicate-from-facts] Agree on the facts, and the rules give the label
 
@@ -592,7 +567,7 @@ Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.
 
 *Day 1 · wrap-up*
 
-- **Labels are measurements.** A construct, an instrument and an error. Measure the error twice before trusting a figure.
+- **Labels are measurements.** Measure their error before trusting a figure.
 - **Correct for chance.** Report alpha with an interval, by category and by language, not percent agreement alone.
 - **Revise with evidence.** Adjudicate with reasons; tie each change to a count; measure again.
 
@@ -600,7 +575,7 @@ Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.
 
 *Next*
 
-Keep guideline v1.1 and your agreement report. Tomorrow: a golden set, gold checks over six raters, a drifting rater, and the cost of each labelling design.
+Keep guideline v1.1 and your agreement report. Tomorrow: gold checks over six raters, a drifting rater, and the cost of each design.
 
 ## Day 2: Golden sets and labelling operations
 
@@ -662,7 +637,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **18** mixed Arabic and English
 - **2** WARRANTY in mixed text
 
-A rater who misses every WARRANTY complaint still scores above 98% on this gold set.
+A rater who misses every WARRANTY complaint still scores above 98% on this golden set.
 
 #### [day2#stratify-on-known-fields] Stratify on what is known before labelling
 
@@ -722,7 +697,7 @@ Each drawn complaint stands for Nh / nh complaints of its stratum.
 
 *Checkpoint*
 
-**Question:** Bayyin must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?
+**Question:** The office must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?
 
 - A. The true category of each complaint
 - B. Nothing: draw a random sample of 480 instead
@@ -830,7 +805,7 @@ Tomorrow's work: 3.5 adjudicator hours, 8.3 hours of re-labelling, 3.6 hours in 
 
 *Checkpoint*
 
-**Question:** A new rater has answered 12 gold questions and got all 12 right. Bayyin's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?
+**Question:** A new rater has answered 12 gold questions and got all 12 right. The office's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?
 
 - A. Pass: 100% accuracy
 - B. Too few: keep giving gold questions until 30
@@ -1010,7 +985,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
 
 #### [day2#prelabel-call] One chat-completions call per masked complaint
 
-*Fahis, the pre-labelling step*
+*The pre-labelling step*
 
 Prompt for System message:
 
@@ -1086,21 +1061,21 @@ Mask and classify complaints before any model call, pre-label the masked ones th
 - **Own baseline for drift.** A team rule finds the lowest; an own-baseline rule finds who changed.
 - **Mask, classify, then count cost.** Nothing Restricted leaves; cost is compared within the error limit.
 
-#### [day2#next] Day 3: Rules and contracts
+#### [day2#next] Day 3: Rules, monitors and contracts
 
 *Next*
 
 Four source tables with seeded defects. The first lab is AI-off: read a profile and propose rules on your own.
 
-## Day 3: Rules and contracts
+## Day 3: Rules, monitors and contracts
 
-Turn analysts' requirements into rules and a contract
+Turn analysts’ requirements into rules, monitors and a contract
 
-#### [day3#title] Rules and contracts
+#### [day3#title] Rules, monitors and contracts
 
 *SDAIA Academy · Data Quality, Labelling and Pipelines for Analysis*
 
-Day 3: Turn analysts' requirements into rules and a contract
+Day 3: Turn analysts’ requirements into rules, monitors and a contract
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-311
 
@@ -1115,28 +1090,28 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. Re-check R6's recent labels; leave R5, whose average is the same
 - D. Wait for more gold answers before doing anything
 
-#### [day3#agenda] Rules and contracts
+#### [day3#agenda] Rules, monitors and contracts
 
 *Today*
 
-- **Session 1 · Profiling to rules**: A profile of each source table, read against the six quality dimensions, becomes rules with owners and thresholds
-- **Session 2 · Rules with severity**: Warn, quarantine or block: a rule as a query that returns failing rows, judged on seeded defects and on clean data
-- **Session 3 · Duplicates and merchant matching**: Exact and near duplicates, and merchant names matched across Arabic and Latin spellings with measured precision
+- **Session 1 · From a profile to owned rules**: Four tables profiled as they arrived; each anomaly becomes a rule with an owner and a threshold, at row or batch level
+- **Session 2 · Rules with severity, and a schema at read**: Warn, quarantine or block, judged on seeded defects and on clean data; types declared at read, with a reject table
+- **Session 3 · Profile monitoring for unknown defects**: Limits set from normal months catch the defects no rule names, such as missingness that jumps after a release
 - **Session 4 · A data contract**: A contract in an open standard that the producer and the consumer of the prepared table both check
 
-### Session 1: Profiling to rules
+### Session 1: From a profile to owned rules
 
-#### [day3#s1] Profiling to rules
+#### [day3#s1] From a profile to owned rules
 
 *Session 1*
 
-- Profile tables for completeness, uniqueness, validity, consistency, accuracy and timeliness
-- Read anomalies from a profile without help
+- Read anomalies across four related tables from a profile without help
+- Tell a row defect from a batch defect, and write the rule at the right level
 - Write a rule with an owner, a dimension, a threshold and a business reason
 
 #### [day3#four-tables] Four tables feed one published rate
 
-*What Bayyin prepares every month*
+*What the consumer protection office prepares every month*
 
 - **Complaints.** The portal extract of 5 September: 30,300 rows, one per complaint, with its category from the labels.
 - **Merchants.** The registry: 153 rows, Arabic and English names, a commercial registration number.
@@ -1145,11 +1120,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **What goes wrong.** Each table can be correct on its own and the join still wrong: a missing region drops a complaint from the rate silently.
 
-#### [day3#six-dimensions] Six dimensions organise what a profile can show
+#### [day3#six-dimensions] You can profile a table and write a check per dimension; today each check gets an owner
 
-*The NDMO Data Quality domain*
+*Recall from DS-202 and DS-203*
 
-| Dimension | The question | In Bayyin's extract |
+| Dimension | The question | In the office's extract |
 | --- | --- | --- |
 | Completeness | Is the value there? | Region empty on 414 complaints |
 | Uniqueness | Is each thing recorded once? | 60 complaint ids appear twice |
@@ -1158,7 +1133,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Accuracy | Is the value true? | Amounts of SAR 694,783 |
 | Timeliness | Is it recent enough? | Newest complaint against the extract date |
 
-#### [day3#profile-as-text] Profile the values as they arrived, loaded as text
+**New today:** owners, thresholds and severities; defects in a batch, not a row; rules that run every month.
+
+#### [day3#profile-as-text] Profile all four tables as they arrived, loaded as text
 
 *Lab 3.1, before any rule*
 
@@ -1174,7 +1151,7 @@ FROM complaints
 ```
 
 - **Why text.** A typed load turns "warranty" or "2027-06-25" into an error or a NULL before anyone sees it.
-- **AI-off.** Lab 3.1 is done without an assistant: reading a profile is the skill.
+- **Across tables.** An orphan action or a region missing from the regions table shows only when two profiles are read together.
 
 #### [day3#profile-findings] The profile points at the anomalies; one query confirms each
 
@@ -1247,15 +1224,16 @@ Profile four source tables in DuckDB without AI help, find the anomalies, and pr
 - [ ] Rules with dimension, owner and threshold (10 min)
 - [ ] ✱ Stretch: Timeliness: how old is the newest complaint in each extract?
 
-### Session 2: Rules with severity
+### Session 2: Rules with severity, and a schema at read
 
-#### [day3#s2] Rules with severity
+#### [day3#s2] Rules with severity, and a schema at read
 
 *Session 2*
 
 - Write a rule as a query that returns the failing rows
 - Give each rule a severity: warn, quarantine or block
 - Show that the rules catch each seeded defect and stay quiet on clean data
+- Declare a schema at read and keep the rows that do not fit in a reject table
 
 #### [day3#rule-as-query] A rule is a query that returns the failing rows
 
@@ -1306,24 +1284,36 @@ WHERE coalesce(closed_date, '') <> ''
 
 > **What goes wrong.** A rule that fires on good data trains people to ignore it, and then to switch it off.
 
-#### [day3#pandera] A validation library expresses the same rules as a schema
+#### [day3#schema-at-read] Declare the types at read, and keep the rows that do not fit in a reject table
 
-*The same checks in a framework*
+*Stretch of Lab 3.2: the other way to load*
 
-```python
-# file: Pandera, stretch of Lab 3.2
-pa.DataFrameSchema({
-  "complaint_id": pa.Column(str, unique=True),
-  "category_code": pa.Column(str,
-      pa.Check.isin(SIX)),
-  "amount_sar": pa.Column(float,
-      pa.Check.le(50000), nullable=True),
-})
+```sql
+-- file: schema at read, DuckDB
+SELECT * FROM read_csv('extract_v2.csv',
+  columns = {..., 'received_date': 'DATE',
+             'amount_sar': 'DECIMAL(12,2)', ...},
+  store_rejects = true,
+  rejects_table = 'rejects')
 ```
 
-- Finds the same failures: 120 rows in duplicated ids, 170 codes, 619 amounts.
-- Keeps owners, severities and thresholds outside the schema: you still need them.
-- The SQL rules run where the data is; the schema runs where the DataFrame is.
+| The app vendor's new export | Rows |
+| --- | --- |
+| rows in the file | 30,000 |
+| loaded with their types | 29,726 |
+| rejected: amount written "SAR 1,613.14" | 269 |
+| rejected: date "2026-02-30" | 5 |
+
+Each reject keeps its line, its column, the error and the raw line, so the producer can be shown exactly what broke.
+
+#### [day3#rejects-as-rule] A silent cast turns a format change into missing values
+
+*Text and rules, or types and rejects?*
+
+- **Text, then TRY_CAST.** The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.
+- **Typed at read, with rejects.** The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.
+
+> **At the office.** Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.
 
 #### [day3#checkpoint-2] What should C01 do?
 
@@ -1348,99 +1338,141 @@ Implement the rule set as SQL with thresholds and severities, catch every seeded
 - [ ] The rule set with thresholds and severities (9 min)
 - [ ] Every seeded defect caught (6 min)
 - [ ] No alarm on the clean tables (5 min)
-- [ ] ✱ Stretch: Three of the rules again in Pandera
+- [ ] ✱ Stretch: A schema declared at read, with a reject table
 
-### Session 3: Duplicates and merchant matching
+### Session 3: Profile monitoring for unknown defects
 
-#### [day3#s3] Duplicates and merchant matching
+#### [day3#s3] Profile monitoring for unknown defects
 
 *Session 3*
 
-- Tell exact duplicates from resubmissions
-- Normalise Arabic and Latin names and compare them through a transliteration key
-- Choose a match threshold from precision and recall on labelled pairs
+- Profile every month as numbers per channel and set limits from normal months
+- Read a stability index for a category mix, with its limit set from the baseline
+- Trace each alert to its first day and its cause, and decide what happens to the figures
 
-#### [day3#exact-vs-near] An exact duplicate is an export fault; a resubmission is a person
+#### [day3#rules-pass-september] Every rule passes, and the delivery is still wrong
 
-*Duplicates*
+*The September 2026 delivery*
 
-- **Exact duplicates: 60.** The same complaint id twice. The portal's export wrote a row again. Rule U01 quarantines the second copy.
-- **Resubmissions: 240.** A new id, the same customer, merchant and product, a day later: the complainant tried again. Each row is valid.
+- **2,405** complaints in the delivery of 5 October
+- **9 of 9** complaint rules of Lab 3.2 pass
+- **0** rows fail any rule
 
-> **What goes wrong.** A key too wide merges real repeat complaints; a key too narrow counts one problem twice. The choice of key changes the rate.
+> **What goes wrong.** A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both suddenly become common.
 
-#### [day3#merchant-spellings] One merchant, written a dozen ways
+#### [day3#month-as-numbers] Turn each month of each channel into the same eleven numbers
 
-*The merchant on a complaint*
+*A profile you can compare*
 
-| As typed by the complainant | Registry |
+| Kind | Numbers | What a change can mean |
+| --- | --- | --- |
+| Volume | rows | a file is late, cut short or sent twice |
+| Missingness | empty share of merchant id, region, closed date | a form or an export stopped sending a field |
+| Mix | share of each of the six categories | a default value, a new screen, a relabelling |
+| Level | median amount | a unit or a currency changed |
+
+Four channels give 44 numbers a month. Twelve normal months, September 2025 to August 2026, are the baseline.
+
+#### [day3#limits-from-normal-months] Twelve normal months set the limits: the mean plus or minus three standard deviations
+
+*How far is too far?*
+
+- **0.157 to 0.233** limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013
+- **0.756** the value in September: z = 44
+
+- z = (value - mean) / standard deviation of the normal months.
+- Three standard deviations: the usual control-chart line.
+- Limits come from your data, not a library default.
+
+#### [day3#five-alerts] Five of 44 numbers are outside their limits
+
+*Lab 3.3, the September delivery*
+
+| Channel | Number | Normal mean | September | z |
+| --- | --- | --- | --- | --- |
+| app | empty merchant id | 0.195 | 0.756 | 44.3 |
+| app | share DELIVERY | 0.212 | 0.392 | 19.1 |
+| app | share REFUND | 0.272 | 0.207 | -8.4 |
+| call centre | rows | 449 | 298 | -8.1 |
+| web | empty closed date | 0.402 | 0.370 | -3.5 |
+
+#### [day3#missingness-jump] The empty merchant id jumped from one in five to nine in ten, on the day of a release
+
+*The first alert, by day*
+
+| Item | Value |
 | --- | --- |
-| مؤسسة النور للإلكترونيات المحدودة | M1001 |
-| AL-NOOR ELECTRONICS CO. | M1001 |
-| Alnoor Elec. | M1001 |
-| النور Electronics | M1001 |
-| شركة الفارسللأزياء المحدودة | M1130 |
+| 1 to 7 September | 0.09 to 0.26 a day |
+| 8 to 30 September | 0.84 to 1.00 a day |
 
-600 raw names in the lab; 300 are labelled with the right registry id, or NONE.
+The producers' change log: on 8 September the portal app 5.0 brought a new merchant search screen. It sends the name the complainant typed, and almost never the registry id.
 
-#### [day3#transliteration-key] Normalise, then compare consonant skeletons
+#### [day3#daily-limit] A day has fewer rows than a month, so its limit is wider
 
-*Lab 3.3, comparing across scripts*
+*Finding the first day*
 
-1. **1 · Normalise** unify أ إ آ, ة, ى; drop legal forms and the article
-2. **2 · Sector** stems in both scripts: «لكترون», "elec"
-3. **3 · Skeleton** consonants in Latin letters
-4. **4 · Key** "nr|electronics"
+- **The daily limit.** p + 3 x sqrt(p x (1 - p) / n), where p is the normal share and n the rows of that day.
+- **In the app.** About 37 complaints a day: the daily limit for an empty merchant id is about 0.39, not 0.233.
 
-«النور للإلكترونيات» and "Al-Noor Electronics" both give `nr|electronics`. The Arabic and English names agree on the key for all 150 merchants.
+With it, both app alerts start on 8 September, the day of the release.
 
-#### [day3#precision-first] Choose the threshold by precision first
+#### [day3#stability-index] A stability index sums the change over all six categories
 
-*Lab 3.3, 300 labelled names*
+*One number for a whole mix*
 
-| Threshold | Matched | Precision | Recall |
+- **Population stability index.** PSI = sum over categories of (new share - normal share) x ln(new share / normal share)
+- **Its limit.** Compute each normal month against the other eleven; the largest value is what chance can do.
+
+| Channel | September | Largest normal month |
+| --- | --- | --- |
+| app | 0.164 | 0.020 |
+| web | 0.011 | 0.024 |
+| call centre | 0.012 | 0.022 |
+| email | 0.020 | 0.032 |
+
+#### [day3#alert-to-cause] An alert says where to look; the change log and the dates say why
+
+*Lab 3.3, task 4*
+
+| Alerts | Evidence | Cause | What happens |
 | --- | --- | --- | --- |
-| 60 | 265 | 1.000 | 0.981 |
-| 70 | 262 | 1.000 | 0.970 |
-| 85 | 259 | 1.000 | 0.959 |
-| 100 | 258 | 1.000 | 0.956 |
+| app: merchant id, DELIVERY, REFUND | start on 8 September, the day app 5.0 shipped | release | hold app figures by merchant and category |
+| call centre: rows | file ends 19 September; export job moved 20 September | late source | wait, or state completeness (Day 4) |
+| web: closed date | small, harmless direction, no change behind it | chance | log it; watch October |
 
-A tie between two merchants returns NONE. The five misses are typing errors in the sector word.
+#### [day3#alerts-cost] With 44 numbers a month, the limit decides how often people are called for nothing
 
-#### [day3#blocking] Blocking compares only names that could match
+*Stretch of Lab 3.3 · recap of DS-307, alerts by chance*
 
-*Stretch of Lab 3.3*
+- **39** alerts in the 12 normal months at two standard deviations
+- **8** alerts in the same months at three standard deviations
 
-**1,354** comparisons when blocked by sector and first letter, of 90,000
+> **What goes wrong.** Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.
 
-- Fine for 600 names; essential for 30,000 complaints a month.
-- A block that is too strict hides true matches: check recall after blocking.
-- Libraries for record linkage do the same with more care.
-
-#### [day3#checkpoint-3] Should a bare name match?
+#### [day3#checkpoint-3] Which alert do you take to the producer first?
 
 *Checkpoint*
 
-**Question:** A complainant writes only «النور», with no sector. Six registry merchants share that name: electronics, furniture, appliances, fashion, auto parts and jewellery. All score 100. What should the matcher return?
+**Question:** The October profile shows four changes. Every rule passes. The web form was updated on 3 October.
 
-- A. The first of the six in the registry
-- B. The one with the most complaints this year
-- C. Raise the threshold until only one remains
-- D. NONE, until someone checks the complaint text
+- A. Email PRICE share 0.14 to 0.15, inside its limits
+- B. App empty closed date 0.40 to 0.37, z = -3.2
+- C. Call-centre rows 441, against a normal mean of 449
+- D. Web empty merchant id 0.19 to 0.62 from 3 October, z = 31
 
-#### [day3#lab-3-3] Merchant names across two scripts
+#### [day3#lab-3-3] A monitor for the defects no rule names
 
 Lab 3.3 · 25 min
 
-Normalise 600 raw merchant names, match them to the registry across Arabic and Latin spellings, choose a threshold, and measure precision and recall on 300 labelled names.
+Profile twelve normal months and the September 2026 delivery per channel, set three-standard-deviation limits, read a stability index for the category mix, and trace five alerts to an app release, a late file and chance.
 
-[D3_3_match_merchant_names.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_match_merchant_names.ipynb)
+[D3_3_monitor_monthly_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
 
-- [ ] Normalise Arabic and Latin names (7 min)
-- [ ] A transliteration key across scripts (6 min)
-- [ ] Score, and choose a threshold (6 min)
-- [ ] Precision and recall on 300 labelled names (6 min)
-- [ ] ✱ Stretch: Blocking: compare fewer pairs
+- [ ] A monthly profile per channel (6 min)
+- [ ] A baseline and control limits (7 min)
+- [ ] A stability index for the category mix (5 min)
+- [ ] From alert to cause (7 min)
+- [ ] ✱ Stretch: How many alerts would the normal months have raised?
 
 ### Session 4: A data contract
 
@@ -1469,7 +1501,7 @@ Normalise 600 raw merchant names, match them to the registry across Arabic and L
 # file: contract.odcs.yaml
 apiVersion: v3.2.0
 kind: DataContract
-id: bayyin-complaints-prepared
+id: complaints-prepared
 version: 1.0.0
 schema:
 - name: complaints_prepared
@@ -1570,7 +1602,7 @@ Write an ODCS contract for the prepared complaints table, compile its clauses to
 *Day 3 · wrap-up*
 
 - **A rule has an owner.** Dimension, attributes, threshold and a reason; judged on seeded defects and on clean data.
-- **Precision before recall.** A wrong match blames someone; a tie returns NONE.
+- **Monitor what no rule names.** Limits set from normal months; every alert traced to a cause before anyone acts.
 - **A contract that runs.** The consumer's columns and clauses, compiled to SQL, checked before publishing.
 
 #### [day3#next] Day 4: Pipelines for analysis
@@ -1607,8 +1639,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · From notebook to pipeline**: Hidden state out, steps with explicit inputs and outputs in, a run log, a lock file, and the same bytes twice
-- **Session 2 · Gates in the pipeline**: Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule
-- **Session 3 · Tracing a changed figure**: Lineage records and run logs show which change moved a published figure, one change at a time
+- **Session 2 · Gates and late sources**: Rules run inside the pipeline: warnings logged, bad rows quarantined, publication stopped by a blocking rule, and a late source either waited for or stated
+- **Session 3 · Lineage and a changed figure**: Run logs and lineage events show which change moved a published figure, one change at a time
 - **Session 4 · Handing over prepared data**: The preparation section of a datasheet, with every number traceable to a run
 
 ### Session 1: From notebook to pipeline
@@ -1703,14 +1735,15 @@ Find four sources of nondeterminism in a preparation notebook, rewrite it as ste
 - [ ] Two runs, the same bytes, the pinned versions (5 min)
 - [ ] ✱ Stretch: A task runner for the steps
 
-### Session 2: Gates in the pipeline
+### Session 2: Gates and late sources
 
-#### [day4#s2] Gates in the pipeline
+#### [day4#s2] Gates and late sources
 
 *Session 2*
 
 - Quarantine failing rows with the rule that caught them
 - Stop the pipeline on a blocking rule before anything is published
+- Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise
 - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
 
 #### [day4#gates-in-pipeline] Two gates stand between the extract and the published table
@@ -1761,6 +1794,28 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
     test $? -eq 2
 ```
 
+#### [day4#late-source] The 5 September build published August with 260 complaints still to come
+
+*A source that is late*
+
+- **2,721** August complaints in the extract of 5 September
+- **2,981** August complaints by 5 October: 260 more, received 20 to 31 August
+- **91%** of August was in the published figure
+
+> **What goes wrong.** A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes.
+
+#### [day4#late-choices] Wait, publish with the completeness stated, or revise later
+
+*Decide before the build runs*
+
+| Choice | When it fits | What the published figure says |
+| --- | --- | --- |
+| Wait | the figure triggers an action that is hard to undo | "August: published once the call-centre file is complete" |
+| Publish, with completeness | readers can use a provisional figure | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
+| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 260 late complaints added" |
+
+Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.
+
 #### [day4#checkpoint-2] What does the report show after a blocked run?
 
 *Checkpoint*
@@ -1772,27 +1827,39 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
 - C. September's figures, unchanged, while the run log says why October stopped
 - D. October's figures with a warning in the log
 
+#### [day4#checkpoint-late] The call-centre file stops on the 19th
+
+*Checkpoint*
+
+**Question:** The build runs on 5 October and every gate passes, but the call-centre file holds September complaints only up to the 19th. The call centre is about 18% of a month's complaints. What should the published September figure do?
+
+- A. Be published as usual, because every gate passed
+- B. Be marked provisional, stating the call-centre file is about 63% complete, and be revised when the rest arrives
+- C. Fill the 11 missing days with the call centre's daily average
+- D. Leave out the call-centre channel for September
+
 #### [day4#lab-4-2] Quarantine and block
 
 Lab 4.2 · 25 min
 
-Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, then run it from a clean checkout on a clean extract and on the August batch.
+Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.
 
 [D4_2_make_pipeline_quarantine.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
 
-- [ ] Quarantine rows with a reason (7 min)
-- [ ] Stop on a blocking rule; publish only after every gate (7 min)
-- [ ] From a clean checkout: pass on clean, fail on the defect (7 min)
-- [ ] The CI workflow that runs it (4 min)
+- [ ] Quarantine rows with a reason (6 min)
+- [ ] Stop on a blocking rule; publish only after every gate (6 min)
+- [ ] From a clean checkout: pass on clean, fail on the defect (6 min)
+- [ ] The CI workflow that runs it (3 min)
+- [ ] A late source: provisional or not (4 min)
 - [ ] ✱ Stretch: A warning that becomes a block after three runs
 
-### Session 3: Tracing a changed figure
+### Session 3: Lineage and a changed figure
 
-#### [day4#s3] Tracing a changed figure
+#### [day4#s3] Lineage and a changed figure
 
 *Session 3*
 
-- Read run logs and lineage records to list what changed between two runs
+- Read run logs and lineage events to list what changed between two runs
 - Attribute a changed figure to each change by recomputing one change at a time
 - Write an incident note with root cause, affected outputs and correction
 
@@ -1815,6 +1882,39 @@ Add the rules to the pipeline so it quarantines bad rows and stops on a blocking
 | Regions table | 2026.1 | 2026.2 (R04 population +5.5%) |
 | Dedupe key | complaint id | customer, merchant, day |
 | Code | a41c2e7 | c9d05b3 "dedupe on customer, merchant and day" |
+
+#### [day4#lineage-event] A lineage event records which job ran, on what, with which parameters
+
+*Lineage, one event per step and run*
+
+```json
+// file: run_b/lineage.jsonl, the dedupe step
+{"eventType": "COMPLETE",
+ "eventDate": "2026-10-05",
+ "run": {"runId": "run_b-dedupe",
+   "facets": {"code_version": "c9d05b3",
+     "params": {"key": ["customer_key",
+       "merchant_name_raw", "received_date"]}}},
+ "job": {"namespace": "complaints-prep",
+         "name": "dedupe"},
+ "inputs":  [{"name": "complaints_clean",
+              "facets": {"rows": 30500}}],
+ "outputs": [{"name": "complaints_dedupe",
+              "facets": {"rows": 28371}}]}
+```
+
+- **Job**: the step. **Run**: this execution, with its code version and parameters.
+- **Datasets**: what it read and wrote, with row counts.
+- Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.
+
+#### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
+
+*Recap of DS-307: what a metric counts*
+
+- **Exact duplicates.** The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.
+- **Resubmissions.** A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.
+
+> **What goes wrong.** Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.
 
 #### [day4#one-at-a-time] The new dedupe key caused the fall
 
@@ -1910,6 +2010,17 @@ Use the run logs and lineage of two runs to find why August's complaint rate for
 
 Krippendorff's alpha, pilot round 2 under guideline v1.1. Known limits follow from the lowest bars.
 
+#### [day4#known-limits] A known limit names a use the table cannot support
+
+*Lab 4.4, the known limits*
+
+| Limit | So do not |
+| --- | --- |
+| Mixed Arabic-English text has the lowest agreement, 0.743 | compare categories across language varieties without intervals |
+| WARRANTY is still confused with DEFECT, alpha 0.680 | publish a WARRANTY trend on its own |
+| Complaints without a region are quarantined, not imputed | read a regional rate as a count of all complaints |
+| A month's last days may be incomplete on the 5th | treat a provisional figure as final |
+
 #### [day4#checkpoint-4] Where should the datasheet's numbers come from?
 
 *Checkpoint*
@@ -1940,10 +2051,10 @@ Write the preparation section of the datasheet for the prepared complaints table
 *Day 4 · wrap-up*
 
 - **Same bytes twice.** No clock, no unseeded randomness, sorted outputs, pinned versions, a run log.
-- **Gates before publishing.** Quarantine with a reason, block before anything is written, prove it from a clean checkout.
-- **One change at a time.** Lineage says what changed; recomputing says how much; the note says which figure is right.
+- **Gates before publishing.** Quarantine with a reason, block before anything is written, and say which sources are late.
+- **One change at a time.** Lineage events say what changed; recomputing says how much; the note says which figure is right.
 
-#### [day4#next] Capstone: Al-Ghadaf Municipality
+#### [day4#next] Capstone: a municipality's maintenance requests
 
 *Next*
 
@@ -1951,13 +2062,13 @@ A guideline, agreement, rules, a contract and a gated pipeline for maintenance r
 
 ## Capstone: Capstone project presentations
 
-A labelled, quality-gated table for Al-Ghadaf Municipality, reviewed live with a seeded defect
+A labelled, quality-gated table for a municipality, reviewed live with a seeded defect
 
 #### [capstone#title] Capstone project presentations
 
 *SDAIA Academy · Data Quality, Labelling and Pipelines for Analysis*
 
-Capstone: A labelled, quality-gated table for Al-Ghadaf Municipality, reviewed live with a seeded defect
+Capstone: A labelled, quality-gated table for a municipality, reviewed live with a seeded defect
 
 Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · DS-311
 
@@ -1969,7 +2080,7 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 - **Presentations with a seeded defect**: ten minutes each, the defect run live
 - **Review and closing**: peer feedback, the trainer's review, what next
 
-#### [capstone#the-case] Al-Ghadaf Municipality wants a figure it can defend
+#### [capstone#the-case] A municipality wants a figure it can defend
 
 *The capstone case*
 
@@ -1977,7 +2088,7 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 - **The tables.** The request extract, seven districts with populations, contractors and work orders with costs.
 - **The figure.** Requests per 10,000 residents by district and category, and repair cost per contractor.
 
-The same chain as Bayyin's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.
+The same chain as the consumer protection office's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.
 
 #### [capstone#hand-in] What each repository holds
 

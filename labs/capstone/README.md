@@ -1,12 +1,12 @@
-# Capstone · Al-Ghadaf Municipality (بلدية الغضف)
+# Capstone · A municipality (بلدية) and its maintenance requests
 
-Al-Ghadaf Municipality, a fictional municipality of seven districts, receives about 2,000
+A fictional municipality of seven districts (the capstone organisation) receives about 2,000
 maintenance requests a year through its app, its call centre and its website, in Arabic, Gulf
 dialect, English and a mix. Its planning team wants a monthly figure: **requests per 10,000
 residents by district and category**, and the average repair cost per contractor. Nobody has
 labelled the requests consistently, and the extracts have never been checked.
 
-You build what Bayyin built this week, for Al-Ghadaf: a labelling guideline tested by agreement, the
+You build what the consumer protection office built this week, for the municipality: a labelling guideline tested by agreement, the
 quality rules and a contract, and a pipeline that publishes the figure only when the data passes.
 
 ## The data
@@ -70,7 +70,7 @@ never accepted unseen, and no request text classified Restricted or above is sen
 ## README template for your repository
 
 ```markdown
-# Al-Ghadaf maintenance requests: a labelled, quality-gated table
+# Maintenance requests of a municipality: a labelled, quality-gated table
 
 ## The figure
 Requests per 10,000 residents by district and category, monthly; average repair cost per contractor.
