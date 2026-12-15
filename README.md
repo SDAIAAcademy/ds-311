@@ -88,6 +88,7 @@ Rubric: guideline and agreement 25, rules and contract 25, pipeline 25, incident
 
 - DS-202 Data Acquisition, Preparation and Quality
 - DS-203 Exploratory Analysis and Visualisation
+- AE-201 Machine Learning Foundations and Model Evaluation
 - FN-102 Command Line, Git and Reproducible Projects
 - Writes Python functions and SQL queries
 - Uses Git and a lock-file environment
