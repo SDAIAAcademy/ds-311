@@ -10,3 +10,7 @@
 - Tightened: Day 1 slide text (2,790 to 2,572 words on slides) without removing a slide.
 - Added: 20 exam-style practice questions, one for each teaching session and four more on monitoring, reject tables, late sources and lineage. Removed `q-d3-precision`; `q-d3-resubmission` moved to Day 4 Session 3. Options of 13 older questions rewritten so that the key is not the longest option.
 - Sources: the NIST/SEMATECH e-Handbook page on control charts and the DuckDB page on reading faulty CSV files.
+- Review: kappa is recalled from AE-201 in one slide, `cohen-kappa`, which absorbs `percent-agreement-flatters` and `prevalence-paradox` (removed; ids not reused); AE-201 is a prerequisite. Lab 1.3 step 2 names AE-201.
+- Review: `alerts-cost` recalls DS-307 (alerts raised by chance) and `dedupe-key` recalls DS-307 (what a metric counts).
+- Review: Lab 4.2 gains step 5, "A late source: provisional or not" (4 minutes; steps 1 to 4 now 6, 6, 6 and 3): completeness per channel of the September delivery, by last day received and by rows against the normal months.
+- Review: twelve practice questions corrected or reworded: they state the rule or figure their key depends on (`q-d4-attribute-key` recomputed: 40.0, 42.4, 40.8, 34.5); "golden set" throughout.
