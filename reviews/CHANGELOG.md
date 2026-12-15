@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.2.1 (2026-12-15)
+
+- Day 2, session 2: the notes of `gold-accuracy-interval`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage with small counts). The interval is used here as a tool; DS-309 is not a prerequisite.
+
 ## 2027.2.0 (2026-12-14)
 
 - Replaced: Day 3 Session 3 "Duplicates and merchant matching" by "Profile monitoring for unknown defects". Matching names without a clean key is taught in DS-202. The new session profiles each month per channel, sets three-standard-deviation limits from twelve normal months, reads a population stability index for the category mix with its limit set from the baseline, and traces five alerts to an app release, a late file and chance. New slides `rules-pass-september`, `month-as-numbers`, `limits-from-normal-months`, `five-alerts`, `missingness-jump`, `daily-limit`, `stability-index`, `alert-to-cause`, `alerts-cost` and checkpoint `checkpoint-3`.
