@@ -199,7 +199,7 @@ Lab 1.1 · 25 min
 
 Label 40 complaints with only the six category names (AI-off), compare with two neighbours' labels, and find the category pairs and complaints that split you.
 
-[D1_1_label_40_complaints.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_1_label_40_complaints.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_1_label_40_complaints.ipynb)
 
 - [ ] Label 40 complaints with only the six category names (12 min)
 - [ ] Load two neighbours' labels (3 min)
@@ -321,7 +321,7 @@ Lab 1.2 · 25 min
 
 Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, and test its decision rules on twelve edge cases.
 
-[D1_2_write_definitions_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
 
 - [ ] Definitions with includes and excludes (7 min)
 - [ ] Decision rules in order (6 min)
@@ -437,7 +437,7 @@ Lab 1.3 · 25 min
 
 Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot complaints labelled by three raters, by category and language variety, with bootstrap intervals.
 
-[D1_3_compute_kappa_alpha.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 
 - [ ] Percent agreement, and why it flatters (4 min)
 - [ ] Kappa for each pair of raters, as in AE-201 (6 min)
@@ -538,7 +538,7 @@ Lab 1.4 · 25 min
 
 Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.1 with a change log tied to the counts, and compare alpha in round 1 and round 2.
 
-[D1_4_adjudicate_30_disagreements.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_4_adjudicate_30_disagreements.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_4_adjudicate_30_disagreements.ipynb)
 
 - [ ] Sort the 30 disagreements by category pair (5 min)
 - [ ] Adjudicate: a decision and a reason code each (8 min)

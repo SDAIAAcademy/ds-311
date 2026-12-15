@@ -216,7 +216,7 @@ Lab 1.1 · 25 min
 
 Label 40 complaints with only the six category names (AI-off), compare with two neighbours' labels, and find the category pairs and complaints that split you.
 
-[D1_1_label_40_complaints.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_1_label_40_complaints.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_1_label_40_complaints.ipynb)
 
 - [ ] Label 40 complaints with only the six category names (12 min)
 - [ ] Load two neighbours' labels (3 min)
@@ -338,7 +338,7 @@ Lab 1.2 · 25 min
 
 Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, and test its decision rules on twelve edge cases.
 
-[D1_2_write_definitions_rules.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
 
 - [ ] Definitions with includes and excludes (7 min)
 - [ ] Decision rules in order (6 min)
@@ -454,7 +454,7 @@ Lab 1.3 · 25 min
 
 Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot complaints labelled by three raters, by category and language variety, with bootstrap intervals.
 
-[D1_3_compute_kappa_alpha.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 
 - [ ] Percent agreement, and why it flatters (4 min)
 - [ ] Kappa for each pair of raters, as in AE-201 (6 min)
@@ -555,7 +555,7 @@ Lab 1.4 · 25 min
 
 Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.1 with a change log tied to the counts, and compare alpha in round 1 and round 2.
 
-[D1_4_adjudicate_30_disagreements.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_4_adjudicate_30_disagreements.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_4_adjudicate_30_disagreements.ipynb)
 
 - [ ] Sort the 30 disagreements by category pair (5 min)
 - [ ] Adjudicate: a decision and a reason code each (8 min)
@@ -710,7 +710,7 @@ Lab 2.1 · 25 min
 
 Draw a 240-complaint golden set stratified by language variety and pre-label with a floor per stratum, compare its coverage with a random sample, and weight it back to the population.
 
-[D2_1_draw_stratified_golden.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_1_draw_stratified_golden.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_1_draw_stratified_golden.ipynb)
 
 - [ ] What a random sample of 240 misses (4 min)
 - [ ] Strata from what is known before labelling (6 min)
@@ -818,7 +818,7 @@ Lab 2.2 · 25 min
 
 Score six raters on the gold questions of a 2,000-item round with Wilson intervals, set a pass rule, and route every item to acceptance, adjudication or the restricted queue.
 
-[D2_2_set_gold_question.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_2_set_gold_question.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_2_set_gold_question.ipynb)
 
 - [ ] Gold accuracy per rater, with an interval (6 min)
 - [ ] A pass rule with a minimum count (5 min)
@@ -927,7 +927,7 @@ Lab 2.3 · 25 min
 
 Track gold accuracy per rater over ten days, flag the rater who drifts against their own baseline, tell drift from steady low accuracy, and check distressing-content minutes against the guideline.
 
-[D2_3_find_drifting_rater.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_3_find_drifting_rater.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_3_find_drifting_rater.ipynb)
 
 - [ ] Gold accuracy by rater and day (5 min)
 - [ ] A drift rule against each rater's own baseline (8 min)
@@ -1045,7 +1045,7 @@ Lab 2.4 · 25 min
 
 Mask and classify complaints before any model call, pre-label the masked ones through a chat-completions endpoint, and compare cost per accepted label and error across double, audited single and model-assisted labelling.
 
-[D2_4_compare_cost_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D2_4_compare_cost_per.ipynb)
 
 - [ ] Mask personal data; classify what may leave (7 min)
 - [ ] Pre-label masked complaints through the endpoint (5 min)
@@ -1217,7 +1217,7 @@ Lab 3.1 · 25 min
 
 Profile four source tables in DuckDB without AI help, find the anomalies, and propose rules with a dimension, an owner, a threshold and a reason.
 
-[D3_1_profile_four_source.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
 
 - [ ] Profile each table in DuckDB (8 min)
 - [ ] Five anomalies from the profile (7 min)
@@ -1332,7 +1332,7 @@ Lab 3.2 · 25 min
 
 Implement the rule set as SQL with thresholds and severities, catch every seeded defect in the four tables, and show no false alarm on the clean tables.
 
-[D3_2_implement_warning_blocking.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
 
 - [ ] A rule as a query that returns failing rows (5 min)
 - [ ] The rule set with thresholds and severities (9 min)
@@ -1466,7 +1466,7 @@ Lab 3.3 · 25 min
 
 Profile twelve normal months and the September 2026 delivery per channel, set three-standard-deviation limits, read a stability index for the category mix, and trace five alerts to an app release, a late file and chance.
 
-[D3_3_monitor_monthly_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
 
 - [ ] A monthly profile per channel (6 min)
 - [ ] A baseline and control limits (7 min)
@@ -1589,7 +1589,7 @@ Lab 3.4 · 25 min
 
 Write an ODCS contract for the prepared complaints table, compile its clauses to SQL, pass it on today's table, and make a producer's breaking change fail while an added column passes.
 
-[D3_4_write_contract_prepared.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb)
 
 - [ ] The schema part of the contract (7 min)
 - [ ] Quality clauses from the rules (5 min)
@@ -1727,7 +1727,7 @@ Lab 4.1 · 25 min
 
 Find four sources of nondeterminism in a preparation notebook, rewrite it as steps with a runner that writes a run log, and show two runs give the same bytes with the versions the lock file pins.
 
-[D4_1_convert_preparation_notebook.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
 
 - [ ] Four sources of nondeterminism (5 min)
 - [ ] Steps with explicit inputs and outputs (9 min)
@@ -1844,7 +1844,7 @@ Lab 4.2 · 25 min
 
 Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.
 
-[D4_2_make_pipeline_quarantine.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
 
 - [ ] Quarantine rows with a reason (6 min)
 - [ ] Stop on a blocking rule; publish only after every gate (6 min)
@@ -1957,7 +1957,7 @@ Lab 4.3 · 25 min
 
 Use the run logs and lineage of two runs to find why August's complaint rate for one region changed, attribute the change, list the affected outputs and write the incident note.
 
-[D4_3_use_run_logs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
 
 - [ ] What changed between the two runs (6 min)
 - [ ] Recompute one change at a time (9 min)
@@ -2038,7 +2038,7 @@ Lab 4.4 · 25 min
 
 Write the preparation section of the datasheet for the prepared complaints table from the run log, the rule results and the agreement report, and check every number against the run.
 
-[D4_4_write_preparation_section.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb)
 
 - [ ] What a user of the table needs to know (4 min)
 - [ ] Fill the section from the run log and rule results (9 min)

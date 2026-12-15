@@ -127,7 +127,7 @@ Lab 4.1 · 25 min
 
 Find four sources of nondeterminism in a preparation notebook, rewrite it as steps with a runner that writes a run log, and show two runs give the same bytes with the versions the lock file pins.
 
-[D4_1_convert_preparation_notebook.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_1_convert_preparation_notebook.ipynb)
 
 - [ ] Four sources of nondeterminism (5 min)
 - [ ] Steps with explicit inputs and outputs (9 min)
@@ -244,7 +244,7 @@ Lab 4.2 · 25 min
 
 Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.
 
-[D4_2_make_pipeline_quarantine.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_2_make_pipeline_quarantine.ipynb)
 
 - [ ] Quarantine rows with a reason (6 min)
 - [ ] Stop on a blocking rule; publish only after every gate (6 min)
@@ -357,7 +357,7 @@ Lab 4.3 · 25 min
 
 Use the run logs and lineage of two runs to find why August's complaint rate for one region changed, attribute the change, list the affected outputs and write the incident note.
 
-[D4_3_use_run_logs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_3_use_run_logs.ipynb)
 
 - [ ] What changed between the two runs (6 min)
 - [ ] Recompute one change at a time (9 min)
@@ -438,7 +438,7 @@ Lab 4.4 · 25 min
 
 Write the preparation section of the datasheet for the prepared complaints table from the run log, the rule results and the agreement report, and check every number against the run.
 
-[D4_4_write_preparation_section.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D4_4_write_preparation_section.ipynb)
 
 - [ ] What a user of the table needs to know (4 min)
 - [ ] Fill the section from the run log and rule results (9 min)

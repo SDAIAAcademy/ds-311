@@ -161,7 +161,7 @@ Lab 3.1 · 25 min
 
 Profile four source tables in DuckDB without AI help, find the anomalies, and propose rules with a dimension, an owner, a threshold and a reason.
 
-[D3_1_profile_four_source.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_1_profile_four_source.ipynb)
 
 - [ ] Profile each table in DuckDB (8 min)
 - [ ] Five anomalies from the profile (7 min)
@@ -276,7 +276,7 @@ Lab 3.2 · 25 min
 
 Implement the rule set as SQL with thresholds and severities, catch every seeded defect in the four tables, and show no false alarm on the clean tables.
 
-[D3_2_implement_warning_blocking.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_2_implement_warning_blocking.ipynb)
 
 - [ ] A rule as a query that returns failing rows (5 min)
 - [ ] The rule set with thresholds and severities (9 min)
@@ -410,7 +410,7 @@ Lab 3.3 · 25 min
 
 Profile twelve normal months and the September 2026 delivery per channel, set three-standard-deviation limits, read a stability index for the category mix, and trace five alerts to an app release, a late file and chance.
 
-[D3_3_monitor_monthly_profiles.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_3_monitor_monthly_profiles.ipynb)
 
 - [ ] A monthly profile per channel (6 min)
 - [ ] A baseline and control limits (7 min)
@@ -533,7 +533,7 @@ Lab 3.4 · 25 min
 
 Write an ODCS contract for the prepared complaints table, compile its clauses to SQL, pass it on today's table, and make a producer's breaking change fail while an added column passes.
 
-[D3_4_write_contract_prepared.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D3_4_write_contract_prepared.ipynb)
 
 - [ ] The schema part of the contract (7 min)
 - [ ] Quality clauses from the rules (5 min)
