@@ -99,7 +99,7 @@
       "day": "day1",
       "session": 2,
       "level": "apply",
-      "prompt": "Under the office's rule order (warranty, refund, defect, delivery, price, advert), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
+      "prompt": "Under the office's rule order (WARRANTY, REFUND, DEFECT, DELIVERY, PRICE, AD), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
       "options": [
         "DELIVERY, because the missing order is the first fact",
         "DEFECT, because the consumer did not get what they paid for",
@@ -131,14 +131,14 @@
       "prompt": "Why does the office's guideline state who may label complaints describing threats by a merchant's staff, and for how many minutes a day?",
       "options": [
         "So that the analysis can leave those complaints out of the published complaint rates by region",
-        "So that the routing can enforce a limit, and the lead can check it in the workload log",
+        "To limit each rater's exposure to distressing content, in a way the routing can enforce and the lead can check",
         "Because complaints about threats by a merchant's staff are always labelled WARRANTY",
         "Because a model must label those complaints instead of a person, under the office's policy"
       ],
       "correct": [
         1
       ],
-      "explanation": "A limit that is written down can be routed and checked; one that is not cannot be enforced.",
+      "explanation": "The rule protects the raters by limiting their exposure to distressing content; written down, the limit can be enforced by the routing and checked in the workload log. A removes data instead of protecting raters, C mixes the wellbeing rule with the category rules, and D removes the human check the course requires.",
       "misconceptions": [
         "Confuses protecting raters with removing data from the analysis",
         "",
@@ -305,17 +305,17 @@
       "day": "day1",
       "session": 4,
       "level": "evaluate",
-      "prompt": "After revising the guideline, alpha rises from 0.59 to 0.79 overall, and for mixed Arabic and English text from 0.34 to 0.74. What should the agreement report say about mixed text?",
+      "prompt": "After revising the guideline, alpha rises from 0.59 to 0.79 overall. Mixed Arabic and English text, only 15 of the 300 complaints, rises from 0.34 to 0.74 and is still the lowest of the four language varieties. What should the agreement report say about mixed text?",
       "options": [
         "Nothing more: the overall alpha of 0.79 is now acceptable for the whole corpus",
         "That mixed text is now as reliable as every other variety, at 0.74 against 0.79",
-        "That it improved most and is still lowest, with its interval and its small count",
+        "That it improved most and is still the lowest, with its interval and its count of 15",
         "That mixed complaints should be translated into Modern Standard Arabic before labelling"
       ],
       "correct": [
         2
       ],
-      "explanation": "Report the gain and the remaining weakness with its interval, so analysts weigh those complaints accordingly.",
+      "explanation": "Report the gain and the remaining weakness, with the interval and the small count, so analysts weigh those complaints accordingly. A lets the overall figure stand for every variety, B reads a large gain as parity although 0.74 is still the lowest, and D proposes a processing step instead of reporting what was measured.",
       "misconceptions": [
         "Lets an overall figure stand for every subgroup",
         "Reads a large gain as parity with the other varieties",
@@ -396,7 +396,7 @@
       "level": "understand",
       "prompt": "Why does the office stratify its golden set on a keyword pre-label rather than on the category?",
       "options": [
-        "The category is only known after the labelling the gold set is meant to check",
+        "The category is only known after the labelling the golden set is meant to check",
         "Keyword pre-labels are more accurate than experts",
         "Stratifying on the category is forbidden by the guideline",
         "The pre-label makes the sample a simple random sample"
@@ -482,7 +482,7 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
-      "prompt": "A complaint describing threats by a merchant's staff was labelled twice, REFUND and PRICE. Under the office's routing, where does it go?",
+      "prompt": "The office routes labelled complaints by these rules, applied in this order:\n1. A complaint that describes threats by a merchant's staff goes to the restricted queue, worked only by approved raters;\n2. Two labels that disagree go to adjudication;\n3. Two labels that agree are accepted.\nA complaint describing threats by a merchant's staff was labelled REFUND by one rater and PRICE by the other. Where does it go?",
       "options": [
         "Adjudication, because the two labels disagree",
         "Accept the label of the rater with the higher gold accuracy",
@@ -492,7 +492,7 @@
       "correct": [
         3
       ],
-      "explanation": "The wellbeing rule comes first: distressing items go to the restricted queue whatever their labels.",
+      "explanation": "Rule 1 is checked first, so the complaint goes to the restricted queue whatever its labels. A applies the quality rule before the wellbeing rule, B trusts an average accuracy on one item, and C sends distressing content to a rater who is not approved.",
       "misconceptions": [
         "Applies the quality rule before the wellbeing constraint",
         "Trusts an average accuracy on one item",
@@ -633,7 +633,7 @@
       "options": [
         "Nothing happens, because models cannot read numbers written in Arabic-Indic digits",
         "The number is caught anyway, because it is still a phone number that starts with 05",
-        "It leaves unmasked; translate the digits first, and block any long digit run left",
+        "It passes unmasked; normalise the digits first, and block any long digit run left",
         "The complaint is dropped from the corpus, because the pattern cannot read its digits"
       ],
       "correct": [
@@ -810,7 +810,7 @@
         "Publish them: every row rule passed, so each October amount is an allowed value",
         "Publish them after removing app amounts below the web median of SAR 590 as outliers",
         "Publish them: a lower median shows that app customers made smaller purchases in October",
-        "Hold the app's October amounts: a median 3.75 times lower points to a currency change"
+        "Hold the app's October amounts: a September median about 3.75 times October's points to a currency change"
       ],
       "correct": [
         3
@@ -953,7 +953,7 @@
       "session": 3,
       "slide": "limits-from-normal-months",
       "level": "apply",
-      "prompt": "A monitor tracks the share of email complaints that arrive with an empty region code. Twelve normal months give a mean of 0.040 and a standard deviation of 0.006, and the limits are the mean plus or minus three standard deviations. The last four months read 0.047 in June, 0.055 in July, 0.061 in August and 0.053 in September. Which months raise an alert?",
+      "prompt": "A monitor tracks the share of email complaints that arrive with an empty region code. Twelve normal months give a mean of 0.040 and a standard deviation of 0.006, and the limits are the mean plus or minus three standard deviations. A month raises an alert only when it falls outside the limits. The last four months read 0.047 in June, 0.055 in July, 0.061 in August and 0.053 in September. Which months raise an alert?",
       "options": [
         "June, July, August and September, since all four months are above the mean of 0.040",
         "July, August and September, since each is more than two standard deviations above the mean",
@@ -1012,7 +1012,7 @@
       "day": "day3",
       "session": 4,
       "level": "apply",
-      "prompt": "A data contract lists ten columns of the prepared table. The producer adds an eleventh, nullable column. Under semantic versioning, what happens?",
+      "prompt": "A data contract at version 1.0.0 lists ten columns of the prepared table. Its checker tests the listed columns and ignores any others. The producer adds an eleventh, nullable column. Under semantic versioning, what happens?",
       "options": [
         "The contract fails, and the version goes to 2.0.0 because the table changed",
         "The contract passes; the version goes to 1.1.0 once the column is added to it",
@@ -1022,7 +1022,7 @@
       "correct": [
         1
       ],
-      "explanation": "A contract checks what consumers rely on; an added optional column breaks nobody and is a minor version.",
+      "explanation": "The checker still finds the ten columns consumers rely on, so the contract passes; adding an optional column breaks nobody and is a minor version, 1.1.0. A treats any change as breaking, C asks for sign-off on a compatible change, and D confuses a new version with a new contract.",
       "misconceptions": [
         "Treats any schema change as breaking",
         "",
@@ -1249,7 +1249,7 @@
       "session": 2,
       "slide": "late-choices",
       "level": "evaluate",
-      "prompt": "On 7 December the head of market monitoring will decide, from November's complaint rate per 100,000 residents, whether to open an inspection programme in region R06. An announced programme cannot be cancelled. On 5 December the email file for November is only 60% complete because of an outage at the email provider, and the rest is promised for 10 December. Email carries 10% of all complaints in a normal month, but 35% of R06's complaints. What should the analyst recommend?",
+      "prompt": "On 7 December the head of market monitoring will choose one region for an inspection programme: the region with the highest November complaint rate per 100,000 residents. An announced programme cannot be cancelled. On 5 December R02 reads 60 and R06 reads 55, but the email file for November is only 60% complete because of an outage at the email provider; the rest is promised for 10 December. Email carries 10% of the complaints in a normal month, R02's included, but 35% of R06's. What should the analyst recommend?",
       "options": [
         "Hold R06's figure and the decision until 10 December: about 14% of its complaints are missing",
         "Publish R06's figure as final, since email carries only 10% of complaints in a normal month",
@@ -1259,7 +1259,7 @@
       "correct": [
         0
       ],
-      "explanation": "R06 misses 40% of its email complaints, which are 35% of its total: 0.40 x 0.35 = 14% of its complaints. A decision that cannot be undone should wait for the data; a provisional figure suits uses that can be revised.",
+      "explanation": "R06 misses 0.40 x 0.35 = 14% of its complaints, so its complete rate could be about 55 / 0.86 = 64; R02 misses 0.40 x 0.10 = 4%, about 60 / 0.96 = 62.5. The missing rows can reverse the ranking, and the choice cannot be undone, so it should wait for the data; a provisional figure suits uses that can be revised. B uses the share in all regions instead of R06's, C feeds a provisional figure into a decision that cannot be undone, and D hides an estimate inside a figure labelled final.",
       "misconceptions": [
         "",
         "Uses the share in all regions instead of the share in the region being decided",
@@ -1425,17 +1425,17 @@
       "session": 3,
       "slide": "one-at-a-time",
       "level": "apply",
-      "prompt": "A stakeholder asks why region R02's August rate went from 40.0 in the September run to 34.6 in the October run. The analyst applies one change at a time, in the order they reached the pipeline.\nSeptember run: 40.0;\nWith 18 late arrivals added: 42.4;\nWith regions table 2026.2: 41.2;\nWith the new dedupe key: 34.6.\nThe new key removed 49 complaints, only 3 of them resubmissions. How much of the change does the new key explain, and what should the correction do?",
+      "prompt": "A stakeholder asks why region R02's August rate went from 40.0 in the September run to 34.5 in the October run. The analyst applies one change at a time, in the order they reached the pipeline.\nSeptember run, 300 complaints: 40.0;\nWith 18 late arrivals added: 42.4;\nWith regions table 2026.2: 40.8;\nWith the new dedupe key: 34.5.\nThe new key removed 49 complaints, only 3 of them resubmissions. How much of the change does the new key explain, and what should the correction do?",
       "options": [
-        "1.2 points, the change from the population table, so the new dedupe key can stay",
+        "1.6 points, the change from the population table, so the new dedupe key can stay",
         "1.8 points, a third of the fall, since each of the three changes moved the figure equally",
-        "5.4 points, the whole fall, so every change is undone and 40.0 is published again",
-        "6.6 points, more than the whole fall, so the key is fixed and the other two changes kept"
+        "5.5 points, the whole fall, so every change is undone and 40.0 is published again",
+        "6.3 points, more than the whole fall, so the key is fixed and the other two changes kept"
       ],
       "correct": [
         3
       ],
-      "explanation": "The new key moved the figure from 41.2 to 34.6, a fall of 6.6. Late arrivals raised it by 2.4 and the population lowered it by 1.2, so the net fall is 5.4. The late arrivals and population are right; the key, which removed 46 complaints that were not resubmissions, is the error.",
+      "explanation": "The new key moved the figure from 40.8 to 34.5, a fall of 6.3. Late arrivals raised it by 2.4 and the population lowered it by 1.6, so the net fall is 5.5. The late arrivals and the population are right; the key, which removed 46 complaints that were not resubmissions, is the error. A reads the population step and misses the largest one, B splits the fall evenly without measuring it, and C undoes two correct changes.",
       "misconceptions": [
         "Reads one step's effect and misses the largest one",
         "Splits the effect evenly without measuring it",
@@ -1459,7 +1459,7 @@
       "options": [
         "Nothing more: the overall figure of 0.789 is above 0.7, which is enough for users",
         "That mixed complaints were removed from the table, so that the agreement is higher",
-        "Agreement by variety, naming mixed text as weakest, with a limit for its users",
+        "Agreement by variety, naming mixed text as the weakest and the uses it cannot support",
         "Only the highest variety, to show users the best case the labels can reach"
       ],
       "correct": [
