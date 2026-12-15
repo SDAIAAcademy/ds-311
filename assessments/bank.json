@@ -309,7 +309,7 @@
       "options": [
         "Nothing more: the overall alpha of 0.79 is now acceptable for the whole corpus",
         "That mixed text is now as reliable as every other variety, at 0.74 against 0.79",
-        "That it improved most and is still the lowest, with its interval and its count of 15",
+        "That it rose by 0.40 but is still the lowest, reported with a bootstrap interval and its count of 15",
         "That mixed complaints should be translated into Modern Standard Arabic before labelling"
       ],
       "correct": [
@@ -1249,20 +1249,20 @@
       "session": 2,
       "slide": "late-choices",
       "level": "evaluate",
-      "prompt": "On 7 December the head of market monitoring will choose one region for an inspection programme: the region with the highest November complaint rate per 100,000 residents. An announced programme cannot be cancelled. On 5 December R02 reads 60 and R06 reads 55, but the email file for November is only 60% complete because of an outage at the email provider; the rest is promised for 10 December. Email carries 10% of the complaints in a normal month, R02's included, but 35% of R06's. What should the analyst recommend?",
+      "prompt": "On 7 December the head of market monitoring will choose one region for an inspection programme: the region with the highest November complaint rate per 100,000 residents. An announced programme cannot be cancelled, but the choice can wait a week at no cost. On 5 December R02 reads 60 and R06 reads 55, but the email file for November is only 60% complete because of an outage at the email provider; the rest is promised for 10 December. In a normal month email carries 10% of R02's complaints and 35% of R06's. What should the analyst recommend?",
       "options": [
-        "Hold R06's figure and the decision until 10 December: about 14% of its complaints are missing",
-        "Publish R06's figure as final, since email carries only 10% of complaints in a normal month",
+        "Hold the figures and the choice until 10 December: R06's missing 14% could put it first",
+        "Publish R06's figure as final, since only one channel's file is incomplete and most of it arrived",
         "Publish R06's figure as provisional on 5 December, and let the decision go ahead on 7 December",
         "Estimate the missing emails from October's count and publish R06's figure as final on 5 December"
       ],
       "correct": [
         0
       ],
-      "explanation": "R06 misses 0.40 x 0.35 = 14% of its complaints, so its complete rate could be about 55 / 0.86 = 64; R02 misses 0.40 x 0.10 = 4%, about 60 / 0.96 = 62.5. The missing rows can reverse the ranking, and the choice cannot be undone, so it should wait for the data; a provisional figure suits uses that can be revised. B uses the share in all regions instead of R06's, C feeds a provisional figure into a decision that cannot be undone, and D hides an estimate inside a figure labelled final.",
+      "explanation": "R06 misses 0.40 x 0.35 = 14% of its complaints, so its complete rate could be about 55 / 0.86 = 64; R02 misses 0.40 x 0.10 = 4%, about 60 / 0.96 = 62.5. The missing rows can reverse the ranking, and the choice cannot be undone, so it should wait for the data; a provisional figure suits uses that can be revised. B ignores that email carries 35% of R06's complaints, C feeds a provisional figure into a decision that cannot be undone, and D hides an estimate inside a figure labelled final.",
       "misconceptions": [
         "",
-        "Uses the share in all regions instead of the share in the region being decided",
+        "Ignores how much of R06's own complaints come through the incomplete channel",
         "Uses a provisional figure for a decision that cannot be undone",
         "Hides an estimate inside a figure labelled final"
       ],
@@ -1427,7 +1427,7 @@
       "level": "apply",
       "prompt": "A stakeholder asks why region R02's August rate went from 40.0 in the September run to 34.5 in the October run. The analyst applies one change at a time, in the order they reached the pipeline.\nSeptember run, 300 complaints: 40.0;\nWith 18 late arrivals added: 42.4;\nWith regions table 2026.2: 40.8;\nWith the new dedupe key: 34.5.\nThe new key removed 49 complaints, only 3 of them resubmissions. How much of the change does the new key explain, and what should the correction do?",
       "options": [
-        "1.6 points, the change from the population table, so the new dedupe key can stay",
+        "1.6 points, the change from the regions table, so the new dedupe key can stay",
         "1.8 points, a third of the fall, since each of the three changes moved the figure equally",
         "5.5 points, the whole fall, so every change is undone and 40.0 is published again",
         "6.3 points, more than the whole fall, so the key is fixed and the other two changes kept"
@@ -1435,7 +1435,7 @@
       "correct": [
         3
       ],
-      "explanation": "The new key moved the figure from 40.8 to 34.5, a fall of 6.3. Late arrivals raised it by 2.4 and the population lowered it by 1.6, so the net fall is 5.5. The late arrivals and the population are right; the key, which removed 46 complaints that were not resubmissions, is the error. A reads the population step and misses the largest one, B splits the fall evenly without measuring it, and C undoes two correct changes.",
+      "explanation": "The new key moved the figure from 40.8 to 34.5, a fall of 6.3. Late arrivals raised it by 2.4 and the population lowered it by 1.6, so the net fall is 5.5. The late arrivals and the population are right; the key, which removed 46 complaints that were not resubmissions, is the error. A reads the regions-table step and misses the largest one, B splits the fall evenly without measuring it, and C undoes two correct changes.",
       "misconceptions": [
         "Reads one step's effect and misses the largest one",
         "Splits the effect evenly without measuring it",
