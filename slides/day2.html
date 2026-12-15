@@ -33,7 +33,7 @@
     <div class="card c-coral"><h4>What it must cover</h4><p class="small mb0">Every category and every language variety, including the rare ones a rater might miss.</p></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> A golden set of easy, common complaints scores everyone highly and tests nothing.</div>
-  <aside class="notes"><p>Agreement (Day 1) says whether raters agree with each other; gold says whether they agree with the expected answer. Both matter: two raters can agree on the wrong label. Bayyin's gold answers come from the labelling lead and an expert panel.</p></aside>
+  <aside class="notes"><p>Agreement (Day 1) says whether raters agree with each other; gold says whether they agree with the expected answer. Both matter: two raters can agree on the wrong label. The gold answers of the consumer protection office come from the labelling lead and an expert panel.</p></aside>
 </section>
 
 <section class="slide" data-label="Random misses" id="random-sample-misses" data-lo="LO3">
@@ -76,7 +76,7 @@
     <div class="step c-coral"><b>4 · Draw</b>with a fixed seed</div>
   </div>
   <div class="callout tip mt"><b>The trade.</b> A floor costs precision in the large strata and buys enough rare cases to test raters on them.</div>
-  <aside class="notes"><p>Proportional allocation alone would give the mixed-WARRANTY stratum (111 of 30,000) under one item. The floor of six is Bayyin's choice; a larger golden set or a higher floor are both defensible. Ask the room what floor their rarest category would need.</p></aside>
+  <aside class="notes"><p>Proportional allocation alone would give the mixed-WARRANTY stratum (111 of 30,000) under one item. The floor of six is the office's choice; a larger golden set or a higher floor are both defensible. Ask the room what floor their rarest category would need.</p></aside>
 </section>
 
 <section class="slide" data-label="Coverage" id="stratified-coverage" data-lo="LO3">
@@ -112,14 +112,14 @@
     <li>Keep a hidden half for audits nobody has seen.</li>
     <li>Version the golden set with the guideline: a changed rule changes some gold answers.</li>
   </ul>
-  <aside class="notes"><p>The stretch of Lab 2.1 splits the set into two halves balanced by stratum (15 and 14 WARRANTY items in the solution run). Lab 2.2's stretch checks that Bayyin's gold questions look like the work: same variety mix, same median time (41 seconds for both).</p></aside>
+  <aside class="notes"><p>The stretch of Lab 2.1 splits the set into two halves balanced by stratum (15 and 14 WARRANTY items in the solution run). Lab 2.2's stretch checks that the office's gold questions look like the work: same variety mix, same median time (41 seconds for both).</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>How do you get enough rare cases into the golden set?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Bayyin must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?</p>
+    <p class="lead">The office must build a 240-complaint golden set that tests raters on WARRANTY, about 2.5% of complaints. No complaint is labelled yet. What do you stratify on?</p>
     <div class="opts">
       <div class="opt" data-why="Uses information that only exists after the labelling the gold set is meant to check">The true category of each complaint</div>
       <div class="opt" data-why="Assumes a larger random sample fixes rarity; it scales the rare count only slowly">Nothing: draw a random sample of 480 instead</div>
@@ -148,7 +148,7 @@
     <div class="stat"><div class="big">1 in 4</div><div class="lbl">items labelled twice</div></div>
   </div>
   <p class="small mt">Distressing complaints go only to the two raters approved for them, R2 and R4.</p>
-  <aside class="notes"><p>From data/ops/ops_round.csv as Lab 2.2 loads it. The design (gold rate, double-label rate) is Bayyin's choice; 10% gold is a common starting point in labelling operations, but nothing makes it a standard. The same structure runs in a labelling platform's queue settings.</p></aside>
+  <aside class="notes"><p>From data/ops/ops_round.csv as Lab 2.2 loads it. The design (gold rate, double-label rate) is the office's choice; 10% gold is a common starting point in labelling operations, but nothing makes it a standard. The same structure runs in a labelling platform's queue settings.</p></aside>
 </section>
 
 <section class="slide" data-label="Gold scores" id="gold-accuracy-interval" data-lo="LO3">
@@ -181,7 +181,7 @@ def status(row):
       <div class="card c-coral flat"><h4>Why the lower bound</h4><p class="small mb0">A rater passes when we are fairly sure they are good enough, not when they might be.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The thresholds (30 gold answers, 0.80) are Bayyin's choices and belong in the guideline's operations section. Ask: what does a rater on "watch" do tomorrow? At Bayyin, their single labels go to a re-label queue until they pass again.</p></aside>
+  <aside class="notes"><p>The thresholds (30 gold answers, 0.80) are the office's choices and belong in the guideline's operations section. Ask: what does a rater on "watch" do tomorrow? At the office, their single labels go to a re-label queue until they pass again.</p></aside>
 </section>
 
 <section class="slide" data-label="Routing" id="routing-rules" data-lo="LO3">
@@ -230,7 +230,7 @@ def status(row):
   <div class="kicker">Checkpoint</div>
   <h2>Does this rater pass?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A new rater has answered 12 gold questions and got all 12 right. Bayyin's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?</p>
+    <p class="lead">A new rater has answered 12 gold questions and got all 12 right. The office's rule needs 30 gold answers and a lower bound of at least 0.80. What is their status?</p>
     <div class="opts">
       <div class="opt" data-why="Reads a perfect score on a few items as a precise estimate">Pass: 100% accuracy</div>
       <div class="opt" data-ok>Too few: keep giving gold questions until 30</div>
@@ -366,7 +366,7 @@ def status(row):
     <div class="card c-coral"><h4>Divide by accepted</h4><p class="small mb0">Only labels that passed the design's own checks count.</p></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> A cheap first pass whose error is too high is not cheap: the analysts pay for it later in a wrong figure.</div>
-  <aside class="notes"><p>Bayyin's rates in the case: SAR 60 an hour for raters, SAR 120 an hour for the adjudicator. These are case assumptions, not market rates. A paid model would add its price per token; the free tier used in the lab adds nothing per call but has rate limits.</p></aside>
+  <aside class="notes"><p>The office's rates in the case: SAR 60 an hour for raters, SAR 120 an hour for the adjudicator. These are case assumptions, not market rates. A paid model would add its price per token; the free tier used in the lab adds nothing per call but has rate limits.</p></aside>
 </section>
 
 <section class="slide" data-label="Before any call" id="mask-and-classify" data-lo="LO3">
@@ -403,7 +403,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
 </section>
 
 <section class="slide" data-label="Pre-labels" id="prelabel-call" data-lo="LO3">
-  <div class="kicker">Fahis, the pre-labelling step</div>
+  <div class="kicker">The pre-labelling step</div>
   <h2>One chat-completions call per masked complaint</h2>
   <div class="cols cols-2">
     <div class="prompt s" data-tool="System message">You label consumer complaints for a consumer protection office. Reply with exactly one code: REFUND, DEFECT, DELIVERY, PRICE, AD or WARRANTY. Rules in order: warranty repair refused is WARRANTY; refund asked and refused is REFUND; …</div>
@@ -412,7 +412,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
       <div class="card c-coral flat"><h4>Without a key</h4><p class="small mb0">A scripted stand-in answers, and the notebook says so. Its labels are keyword rules, not a model's.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The default model id is in labs/bayyin.py and .env.example; free model ids change often, so check the list the week before a cohort. In the course's own run no working key was available, so the recorded pre-labels came from the stand-in: do not quote its accuracy as a model's. Measuring how good a model is as an annotator is DS-306's subject; here the question is the cost of a design where people check every pre-label.</p></aside>
+  <aside class="notes"><p>The default model id is in labs/office.py and .env.example; free model ids change often, so check the list the week before a cohort. In the course's own run no working key was available, so the recorded pre-labels came from the stand-in: do not quote its accuracy as a model's. Measuring how good a model is as an annotator is DS-306's subject; here the question is the cost of a design where people check every pre-label.</p></aside>
 </section>
 
 <section class="slide" data-label="Three designs" id="three-designs-cost" data-lo="LO3">
@@ -452,7 +452,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
     <li>One breach of the distressing-content limit (R4, day 7, 69 minutes); routing cap added.</li>
     <li>Audited single labelling at SAR 0.93 per accepted label and 5.0% error.</li>
   </ol>
-  <aside class="notes"><p>Participants assemble this from artifacts/d2_2, d2_3 and d2_4. It is the evidence the entry asks for: a quality-control report that flags the drifting rater and states cost per accepted label. The capstone README reports the same for Al-Ghadaf.</p></aside>
+  <aside class="notes"><p>Participants assemble this from artifacts/d2_2, d2_3 and d2_4. It is the evidence the entry asks for: a quality-control report that flags the drifting rater and states cost per accepted label. The capstone README reports the same for the capstone's municipality.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">

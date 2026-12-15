@@ -39,7 +39,7 @@ import json
 from collections import Counter
 
 import pandas as pd
-import bayyin as B
+import office as B
 
 dis = B.read("pilot/disagreements30.csv")
 own = B.ART / "d1_2" / "guideline_v1_0.json"

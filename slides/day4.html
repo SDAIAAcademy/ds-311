@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 gave Bayyin rules and a contract. Today they go inside a pipeline that gives the same bytes twice, stops before publishing bad data, and leaves enough of a trail to explain a changed figure months later. The day ends with the datasheet section and the capstone brief.</p></aside>
+  <aside class="notes"><p>Day 3 gave the consumer protection office rules and a contract. Today they go inside a pipeline that gives the same bytes twice, stops before publishing bad data, and leaves enough of a trail to explain a changed figure months later. The day ends with the datasheet section and the capstone brief.</p></aside>
 </section>
 
 <section class="slide" id="review-day3" data-lo="LO4">
@@ -195,7 +195,7 @@
     <tr><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 260 late complaints added"</td></tr>
   </table>
   <p class="small mt-s">Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.</p>
-  <aside class="notes"><p>Bayyin's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
+  <aside class="notes"><p>The office's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -271,7 +271,7 @@
    "facets": {"code_version": "c9d05b3",
      "params": {"key": ["customer_key",
        "merchant_name_raw", "received_date"]}}},
- "job": {"namespace": "bayyin-prep",
+ "job": {"namespace": "complaints-prep",
          "name": "dedupe"},
  "inputs":  [{"name": "complaints_clean",
               "facets": {"rows": 30500}}],
@@ -294,7 +294,7 @@
     <div class="card c-coral"><h4>Resubmissions</h4><p class="small mb0">A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.</p></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.</div>
-  <aside class="notes"><p>Matching names without a clean key is DS-202's; this course needs only what a key does to a published figure. Bayyin's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
+  <aside class="notes"><p>Matching names without a clean key is DS-202's; this course needs only what a key does to a published figure. The office's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
 </section>
 
 <section class="slide" data-label="Attribution" id="one-at-a-time" data-lo="LO6">
@@ -430,12 +430,12 @@
     <div class="card c-coral"><h4>Gates before publishing</h4><p class="small mb0">Quarantine with a reason, block before anything is written, and say which sources are late.</p></div>
     <div class="card c-purple"><h4>One change at a time</h4><p class="small mb0">Lineage events say what changed; recomputing says how much; the note says which figure is right.</p></div>
   </div>
-  <aside class="notes"><p>Tomorrow is the capstone: the whole chain on a new case, Al-Ghadaf Municipality's maintenance requests, with a seeded defect reviewed live.</p></aside>
+  <aside class="notes"><p>Tomorrow is the capstone: the whole chain on a new case, a municipality's maintenance requests, with a seeded defect reviewed live.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Capstone: Al-Ghadaf Municipality</h2>
+  <h2>Capstone: a municipality's maintenance requests</h2>
   <p class="lead">A guideline, agreement, rules, a contract and a gated pipeline for maintenance requests, presented with the seeded defect your pipeline must stop.</p>
   <aside class="notes"><p>Hand out the capstone brief now (labs/capstone/README.md) and let teams run the generator before they leave, so tomorrow starts with data on every laptop.</p></aside>
 </section>

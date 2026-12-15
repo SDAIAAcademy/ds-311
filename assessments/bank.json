@@ -11,7 +11,7 @@
       "day": "day1",
       "session": 1,
       "level": "understand",
-      "prompt": "Two analysts at Bayyin label the same 200 complaints and split mostly between DEFECT and REFUND. Before measuring anything else, what should the labelling lead settle?",
+      "prompt": "Two analysts at the office label the same 200 complaints and split mostly between DEFECT and REFUND. Before measuring anything else, what should the labelling lead settle?",
       "options": [
         "Which of the two analysts has more experience with consumer complaints",
         "Which question the label answers: the product's fault or the merchant's refusal",
@@ -41,7 +41,7 @@
       "session": 1,
       "slide": "labels-feed-decisions",
       "level": "understand",
-      "prompt": "Bayyin's monthly report shows REFUND rising from 22% to 31% of all complaints between March and April, while DEFECT falls from 27% to 19%. Total volume stays flat at about 2,500 complaints a month. In April, three new raters joined the labelling team and two experienced raters left. The head of market monitoring wants to open inspections of refund practices. What should the analyst check first?",
+      "prompt": "The office's monthly report shows REFUND rising from 22% to 31% of all complaints between March and April, while DEFECT falls from 27% to 19%. Total volume stays flat at about 2,500 complaints a month. In April, three new raters joined the labelling team and two experienced raters left. The head of market monitoring wants to open inspections of refund practices. What should the analyst check first?",
       "options": [
         "Whether old and new raters split DEFECT and REFUND differently, on a shared sample",
         "Whether the merchants with the most REFUND complaints in April are in the same regions as in March",
@@ -99,7 +99,7 @@
       "day": "day1",
       "session": 2,
       "level": "apply",
-      "prompt": "Under Bayyin's rule order (warranty, refund, defect, delivery, price, advert), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
+      "prompt": "Under the office's rule order (warranty, refund, defect, delivery, price, advert), which label does this complaint get? 'The order never arrived and the shop refused to return my money.'",
       "options": [
         "DELIVERY, because the missing order is the first fact",
         "DEFECT, because the consumer did not get what they paid for",
@@ -128,7 +128,7 @@
       "day": "day1",
       "session": 2,
       "level": "understand",
-      "prompt": "Why does Bayyin's guideline state who may label complaints describing threats by a merchant's staff, and for how many minutes a day?",
+      "prompt": "Why does the office's guideline state who may label complaints describing threats by a merchant's staff, and for how many minutes a day?",
       "options": [
         "So that the analysis can leave those complaints out of the published complaint rates by region",
         "So that the routing can enforce a limit, and the lead can check it in the workload log",
@@ -394,7 +394,7 @@
       "day": "day2",
       "session": 1,
       "level": "understand",
-      "prompt": "Why does Bayyin stratify its golden set on a keyword pre-label rather than on the category?",
+      "prompt": "Why does the office stratify its golden set on a keyword pre-label rather than on the category?",
       "options": [
         "The category is only known after the labelling the gold set is meant to check",
         "Keyword pre-labels are more accurate than experts",
@@ -453,7 +453,7 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
-      "prompt": "Rater R3 got 71 of 80 gold questions right. The 95% Wilson interval is 0.7998 to 0.9397; a report rounded to three decimals shows it as 0.800 to 0.940. Bayyin's rule is: at least 30 gold answers and a lower bound of at least 0.80. What is R3's status?",
+      "prompt": "Rater R3 got 71 of 80 gold questions right. The 95% Wilson interval is 0.7998 to 0.9397; a report rounded to three decimals shows it as 0.800 to 0.940. The office's rule is: at least 30 gold answers and a lower bound of at least 0.80. What is R3's status?",
       "options": [
         "Watch: the lower bound is just under 0.80",
         "Too few: 80 answers are not enough",
@@ -482,7 +482,7 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
-      "prompt": "A complaint describing threats by a merchant's staff was labelled twice, REFUND and PRICE. Under Bayyin's routing, where does it go?",
+      "prompt": "A complaint describing threats by a merchant's staff was labelled twice, REFUND and PRICE. Under the office's routing, where does it go?",
       "options": [
         "Adjudication, because the two labels disagree",
         "Accept the label of the rater with the higher gold accuracy",

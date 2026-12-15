@@ -7,7 +7,7 @@
 # the office before personal data is masked and the record is classified: the data protection
 # officer has ruled that raw complaint text is **Restricted** and that masked text
 # with no identifier left may be sent to the approved free hosted model for pre-labels. Then you send
-# masked complaints through a chat-completions endpoint (Fahis, the pre-labelling step), and compare
+# masked complaints through a chat-completions endpoint (the pre-labelling step), and compare
 # three labelling designs on a trial of 300 gold complaints: cost per accepted label and error.
 #
 # **Reference state.** `data/ops/to_prelabel.csv` (40 complaints, most with personal data) and
@@ -41,7 +41,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import re
 import pandas as pd
-import bayyin as B
+import office as B
 
 items = B.read("ops/to_prelabel.csv")
 print(len(items), "complaints to pre-label; model:", B.MODEL)

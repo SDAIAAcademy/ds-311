@@ -37,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import bayyin as B
+import office as B
 
 ops = B.read("ops/ops_round.csv", dtype={"day": int, "is_gold": int, "distressing": int, "seconds": int})
 gold_bank = B.read("ops/gold_bank.csv").set_index("complaint_id").gold_label

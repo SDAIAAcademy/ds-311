@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.join(os.getcwd(), "pipeline"))
 
 import yaml
 import pandas as pd
-import bayyin as B
+import office as B
 import steps
 
 con = steps.connect()
@@ -123,12 +123,12 @@ except NotImplementedError:
     QUALITY |= {p["name"]: p["quality"] for p in _ref["properties"] if "quality" in p and p["name"] not in QUALITY}
 
 contract = {
-    "apiVersion": "v3.2.0", "kind": "DataContract", "id": "bayyin-complaints-prepared", "name": "Complaints, prepared",
+    "apiVersion": "v3.2.0", "kind": "DataContract", "id": "complaints-prepared", "name": "Complaints, prepared",
     "version": "1.0.0", "status": "active", "domain": "consumer-protection",
-    "description": {"purpose": "Monthly complaint rate per 100,000 residents by region, for Bayyin's market monitoring",
+    "description": {"purpose": "Monthly complaint rate per 100,000 residents by region, for market monitoring at the consumer protection office",
                     "usage": "Join region_code to the regions table of the same version; count rows per month and region",
                     "limitations": "Synthetic training data. Labels follow guideline v1.1; WARRANTY agreement is the lowest of the six"},
-    "team": {"name": "Bayyin data preparation", "members": [{"username": "data-engineer", "role": "producer"}, {"username": "market-monitoring", "role": "consumer"}]},
+    "team": {"name": "Data preparation", "members": [{"username": "data-engineer", "role": "producer"}, {"username": "market-monitoring", "role": "consumer"}]},
     "schema": [{"name": "complaints_prepared", "physicalName": "complaints_prepared", "logicalType": "object", "physicalType": "table",
                 "description": "One row per complaint after the quality gate and de-duplication",
                 "properties": [dict(p, **({"quality": QUALITY[p["name"]]} if p["name"] in QUALITY else {})) for p in PROPERTIES],

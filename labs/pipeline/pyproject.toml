@@ -1,7 +1,7 @@
 [project]
-name = "bayyin-prep"
+name = "complaints-prep"
 version = "1.0.0"
-description = "Bayyin complaints preparation: raw extracts to an analysis-ready table, stopped by blocking rules"
+description = "Complaints preparation of a consumer protection office: raw extracts to an analysis-ready table, stopped by blocking rules"
 requires-python = ">=3.11,<3.15"
 dependencies = ["duckdb>=1.4", "pyyaml>=6"]
 

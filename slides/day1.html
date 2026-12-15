@@ -28,17 +28,17 @@
   <aside class="notes"><p>In the capstone anything goes, and model pre-labels are always checked by a person. Say the AI policy and why: Lab 1.1 needs your own disagreements as evidence, and Lab 3.1 needs you to read a profile without help, which is what the supervised check and the live review ask. The policy comes from the catalog entry, not from the trainer.</p></aside>
 </section>
 
-<section class="slide" data-label="Case study" id="bayyin-office">
+<section class="slide" data-label="Case study" id="case-office">
   <div class="kicker">One case study all week</div>
-  <h2>Bayyin Consumer Protection Office and its complaints</h2>
-  <p class="lead">A fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.</p>
+  <h2>A consumer protection office and its complaints</h2>
+  <p class="lead">The case organisation: a fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.</p>
   <div class="cols cols-4 gap-s mt-s">
     <div class="card c-teal flat"><h4>Head of market monitoring</h4><p class="small mb0">Owns the monthly rate.</p></div>
     <div class="card c-cyan flat"><h4>Labelling lead</h4><p class="small mb0">Also the adjudicator.</p></div>
     <div class="card c-coral flat"><h4>Data engineer</h4><p class="small mb0">Owns the preparation pipeline.</p></div>
     <div class="card c-purple flat"><h4>Data protection officer</h4><p class="small mb0">Rules on what personal data may leave the office.</p></div>
   </div>
-  <aside class="notes"><p>Everything is synthetic and generated with a fixed seed (labs/prepare_data.py, seed 311). You play the complaints data analyst. The six raters are R1 to R6; on Day 2 the masked pre-labelling step is called Fahis. Planted problems wait in the data all week; do not reveal them. The capstone moves to a second case, Al-Ghadaf Municipality's maintenance requests.</p></aside>
+  <aside class="notes"><p>Everything is synthetic and generated with a fixed seed (labs/prepare_data.py, seed 311). You play the complaints data analyst. The six raters are R1 to R6. Planted problems wait in the data all week; do not reveal them. The capstone moves to a second case, a municipality's maintenance requests.</p></aside>
 </section>
 
 <section class="slide" data-label="The data" id="what-the-data-holds">
@@ -91,7 +91,7 @@ uv run jupyter lab</code></pre>
 </section>
 
 <section class="slide" data-label="Who uses labels" id="labels-feed-decisions" data-lo="LO1">
-  <div class="kicker">Why it matters at Bayyin</div>
+  <div class="kicker">Why it matters at the office</div>
   <h2>Labels become figures, and figures become enforcement</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Complaint</b>free text, any dialect</div>
@@ -126,7 +126,7 @@ uv run jupyter lab</code></pre>
   <h2>A broken product and a refused refund: which is it?</h2>
   <div class="cols cols-2">
     <div class="chat">
-      <div class="msg user"><span class="who">Complaint C103462, Gulf dialect</span><span class="ar">شريت خزانة من الفارس للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.</span></div>
+      <div class="msg user"><span class="who">Complaint C103462, Gulf dialect</span><span class="ar">شريت خزانة من التاجر 04 للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.</span></div>
     </div>
     <div class="stack">
       <div class="card c-teal flat"><h4>Rater who says DEFECT</h4><p class="small mb0">Measured "what is wrong with the product".</p></div>
@@ -134,7 +134,7 @@ uv run jupyter lab</code></pre>
     </div>
   </div>
   <div class="callout note small mt"><b>Neither is careless.</b> The schema never said which question the label answers.</div>
-  <aside class="notes"><p>Read the complaint aloud and translate: "I bought a wardrobe from Al-Faris Furniture Ltd. It broke after 5 days. I asked for my money and they refused." This is pilot item C103462: in round 1, R1 and R2 said DEFECT and R3 said REFUND. Guideline v1.1 says REFUND, so the majority was wrong; Session 4 comes back to it.</p></aside>
+  <aside class="notes"><p>Read the complaint aloud and translate: "I bought a wardrobe from Merchant 04 Furniture Ltd. It broke after 5 days. I asked for my money and they refused." This is pilot item C103462: in round 1, R1 and R2 said DEFECT and R3 said REFUND. Guideline v1.1 says REFUND, so the majority was wrong; Session 4 comes back to it.</p></aside>
 </section>
 
 <section class="slide" data-label="Disagreement is data" id="disagreement-is-signal" data-lo="LO1">
@@ -273,7 +273,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Mixed</td><td class="ar">طلبت refund ورفضوا.</td></tr>
     <tr><td>English</td><td>I asked for a refund and they refused.</td></tr>
   </table>
-  <p class="small mt-s">About 28% of Bayyin's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.</p>
+  <p class="small mt-s">About 28% of the office's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.</p>
   <aside class="notes"><p>Shares from the generator's summary (labs/data/reference/summary.json). The language notes in the guideline list signal words per variety. Raters who do not read a dialect well should say so; the workflow on Day 2 can route by variety.</p></aside>
 </section>
 
@@ -289,7 +289,7 @@ uv run jupyter lab</code></pre>
     </ul>
     <div class="card c-purple"><h4>Why in the guideline</h4><p class="small mb0">An unwritten limit cannot be checked. Day 2 checks it from the workload log.</p></div>
   </div>
-  <aside class="notes"><p>The 60-minute limit is Bayyin's choice in this case, not a standard; say so. The catalog entry asks that the guideline record who may label distressing content and for how long. Lab 2.3 finds a rater who went past it on one day.</p></aside>
+  <aside class="notes"><p>The 60-minute limit is the office's choice in this case, not a standard; say so. The catalog entry asks that the guideline record who may label distressing content and for how long. Lab 2.3 finds a rater who went past it on one day.</p></aside>
 </section>
 
 <section class="slide" data-label="Versions" id="guideline-versions" data-lo="LO1">
@@ -442,7 +442,7 @@ uv run jupyter lab</code></pre>
     <li>Alpha by language variety.</li>
     <li>The guideline version, raters and sample.</li>
   </ul>
-  <aside class="notes"><p>There is no universal threshold. Krippendorff suggests relying on data with alpha of 0.8 or more and drawing tentative conclusions from 0.667 upwards; Bayyin's labelling lead sets her own threshold per use, which is the defensible practice. Avoid quoting a threshold without its source.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
+  <aside class="notes"><p>There is no universal threshold. Krippendorff suggests relying on data with alpha of 0.8 or more and drawing tentative conclusions from 0.667 upwards; the office's labelling lead sets her own threshold per use, which is the defensible practice. Avoid quoting a threshold without its source.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO2">
@@ -462,7 +462,7 @@ uv run jupyter lab</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>Common errors: computing D<sub>e</sub> from the matrix diagonal instead of the row totals; forgetting the 1/(m-1) weight. The reference functions in bayyin.py let participants check their own. Quick mode uses 200 bootstrap resamples instead of 1,000; intervals move in the second decimal.</p></aside>
+  <aside class="notes"><p>Common errors: computing D<sub>e</sub> from the matrix diagonal instead of the row totals; forgetting the 1/(m-1) weight. The reference functions in office.py let participants check their own. Quick mode uses 200 bootstrap resamples instead of 1,000; intervals move in the second decimal.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -492,7 +492,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Discussion to consensus</td><td>new edge cases</td><td>the loudest voice wins</td></tr>
     <tr><td>Keep the disagreement</td><td>genuinely ambiguous items</td><td>analysts must handle soft labels</td></tr>
   </table>
-  <aside class="notes"><p>Bayyin uses an expert adjudicator, the labelling lead, with reason codes, and keeps a list of genuinely ambiguous items as edge cases. Mention that statistical models of annotators (Dawid and Skene style) estimate rater accuracy without gold; they are out of scope here but worth knowing.</p></aside>
+  <aside class="notes"><p>The office uses an expert adjudicator, the labelling lead, with reason codes, and keeps a list of genuinely ambiguous items as edge cases. Mention that statistical models of annotators (Dawid and Skene style) estimate rater accuracy without gold; they are out of scope here but worth knowing.</p></aside>
 </section>
 
 <section class="slide" data-label="Reason codes" id="reason-codes" data-lo="LO1 LO2">

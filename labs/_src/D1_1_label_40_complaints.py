@@ -3,7 +3,8 @@
 #
 # Day 1 · Session 1 (What a label measures) · 25 min · **AI-off**: no assistant in this lab.
 #
-# Bayyin's analysts want complaints sorted into six categories. Before anyone writes a guideline, you
+# The analysts of a consumer protection office (the case organisation) want complaints sorted into six
+# categories. Before anyone writes a guideline, you
 # label 40 complaints with only the category names, then compare with two neighbours. The point is
 # not to be right: it is to see where three careful people measure different things.
 #
@@ -35,7 +36,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import bayyin as B
+import office as B
 
 pd.set_option("display.max_colwidth", 120)
 mine = B.read("pilot/my40.csv")

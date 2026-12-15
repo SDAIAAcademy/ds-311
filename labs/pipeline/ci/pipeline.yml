@@ -1,4 +1,4 @@
-# Continuous integration for Bayyin's preparation pipeline (GitHub Actions).
+# Continuous integration for the complaints preparation pipeline (GitHub Actions).
 # Kept here as course material; copy it to .github/workflows/ in a pipeline's own repository to run it.
 # On every push it runs the pipeline from a clean checkout twice: the clean extract must publish
 # (exit 0) and the seeded extract must be stopped by a blocking rule (exit 2).

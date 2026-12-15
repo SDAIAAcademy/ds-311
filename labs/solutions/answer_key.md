@@ -25,6 +25,6 @@ judgement (a guideline's wording, the list of anomalies), the key gives one defe
 
 ## Which labs call a model
 
-Only Lab 2.4 (pre-labels by Fahis) calls a hosted model, through `bayyin.chat()`. With a free
+Only Lab 2.4 (model pre-labels) calls a hosted model, through `office.chat()`. With a free
 OpenRouter key it uses the model named in `.env`; without one, or when the key is refused, it uses
 the scripted stand-in and says so. The numbers above for Lab 2.4 come from the stand-in.

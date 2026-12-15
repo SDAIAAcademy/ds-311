@@ -1,16 +1,16 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: bayyin-complaints-prepared
+id: complaints-prepared
 name: Complaints, prepared
 version: 1.0.0
 status: active
 domain: consumer-protection
 description:
-  purpose: Monthly complaint rate per 100,000 residents by region, for Bayyin's market monitoring
+  purpose: Monthly complaint rate per 100,000 residents by region, for market monitoring at the consumer protection office
   usage: Join region_code to the regions table of the same version; count rows per month and region
   limitations: Synthetic training data. Labels follow guideline v1.1; WARRANTY agreement is the lowest of the six
 team:
-  name: Bayyin data preparation
+  name: Data preparation
   members:
   - username: data-engineer
     role: producer

@@ -3,7 +3,8 @@
 #
 # Day 4 · Session 3 (Tracing a changed figure) · 25 min · AI-tutor.
 #
-# In September Bayyin published August's complaint rate for region R04: 48.06 per 100,000 residents.
+# In September a consumer protection office (the case organisation) published August's complaint rate
+# for region R04: 48.06 per 100,000 residents.
 # The October refresh republished August at 39.14. A deputy minister's office asks the head of market monitoring which figure
 # is right. You read the two runs' logs and lineage, recompute the figure one change at a time, list the
 # affected outputs and write the incident note with the answer.
@@ -38,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 import json
 from datetime import date
 import pandas as pd
-import bayyin as B
+import office as B
 
 pd.set_option("display.width", 160)
 RUNS = B.DATA / "runs"
@@ -157,7 +158,7 @@ except NotImplementedError:
 # %% [markdown]
 # The key "customer, merchant, day" treats two complaints about **different products** bought from one
 # merchant on one day as one. In R04 a cluster of such complaints arrived in August. The correction
-# Bayyin adopts: keep the late arrivals and the new population (both are right), and de-duplicate
+# the office adopts: keep the late arrivals and the new population (both are right), and de-duplicate
 # resubmissions as the pipeline of Lab 4.1 does: same customer, merchant **and product** within one day.
 
 # %%

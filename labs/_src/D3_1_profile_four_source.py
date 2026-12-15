@@ -3,7 +3,8 @@
 #
 # Day 3 · Session 1 (Profiling to rules) · 25 min · **AI-off**: no assistant in this lab.
 #
-# The labels of Days 1 and 2 join four tables Bayyin's analysts prepare every month: the portal's
+# The labels of Days 1 and 2 join four tables that the analysts of a consumer protection office (the case
+# organisation) prepare every month: the portal's
 # complaints extract, the merchant registry, the regions table with populations, and the case-action
 # log. Before any rule is written, you profile them in DuckDB, read the anomalies yourself, and
 # propose rules in the form the NDMO Data Quality domain asks for: an owner, a business description,
@@ -37,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import duckdb
 import pandas as pd
-import bayyin as B
+import office as B
 
 pd.set_option("display.width", 160)
 con = duckdb.connect()

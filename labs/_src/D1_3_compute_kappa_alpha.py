@@ -38,7 +38,7 @@ from collections import Counter
 from itertools import combinations
 
 import pandas as pd
-import bayyin as B
+import office as B
 
 r1 = B.read("pilot/pilot_round1.csv")
 RATERS = ["R1", "R2", "R3"]
@@ -86,7 +86,7 @@ B.check(0.45 < pa_all < 0.65, "all-three agreement is about half")
 # kappa = (p_o − p_e) / (1 − p_e): the share of the agreement **above chance** that the raters reached.
 #
 # ✏️ **Exercise** · Write `kappa(a, b)` from the two functions above. The check compares it with
-# scikit-learn-free reference code in `bayyin.cohen_kappa`.
+# scikit-learn-free reference code in `office.cohen_kappa`.
 
 # %%
 def kappa(a, b) -> float:

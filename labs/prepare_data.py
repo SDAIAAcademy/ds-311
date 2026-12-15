@@ -1,9 +1,9 @@
-"""Generate the synthetic data of the Bayyin Consumer Protection Office case (DS-311).
+"""Generate the synthetic data of the DS-311 case: a consumer protection office (the case organisation).
 
     uv run python prepare_data.py
 
 Standard library only, fixed seed (311): the same bytes on every run. Everything is invented:
-the office, the merchants, the regions, the complainants and their personal data.
+the office, the merchants (coded labels), the regions (codes), the complainants and their personal data.
 Writes labs/data/ and the reference results the labs' safety nets read.
 """
 
@@ -34,27 +34,43 @@ START = date(2025, 9, 1)
 END = date(2026, 8, 31)
 
 # ---------------------------------------------------------------- merchants
-ROOTS = [("النور", "Al-Noor", ["Al Nour", "Alnoor", "Al-Nur"]), ("الريان", "Al-Rayyan", ["Al Rayan", "Alrayyan"]),
-         ("الأفق", "Al-Ofuq", ["Al Ufuq", "Alofuq"]), ("السحاب", "Al-Sahab", ["Al Sahaab", "Alsahab"]),
-         ("الأمل", "Al-Amal", ["Al Amal", "Alamal"]), ("الفجر", "Al-Fajr", ["Al Fajer", "Alfajr"]),
-         ("المدار", "Al-Madar", ["Al Madaar", "Almadar"]), ("اللؤلؤة", "Al-Lulua", ["Al Lulu", "Al Luluah"]),
-         ("النخبة", "Al-Nukhba", ["Al Nokhba", "Alnukhba"]), ("الصفوة", "Al-Safwa", ["Al Safwah", "Alsafwa"]),
-         ("الريم", "Al-Reem", ["Al Rim", "Alreem"]), ("الجود", "Al-Jood", ["Al Joud", "Aljood"]),
-         ("التميز", "Al-Tamayuz", ["Al Tamayoz", "Altamayuz"]), ("الإتقان", "Al-Itqan", ["Al Etqan", "Alitqan"]),
-         ("المسار", "Al-Masar", ["Al Massar", "Almasar"]), ("الأصالة", "Al-Asala", ["Al Asalah", "Alasala"]),
-         ("الهدى", "Al-Huda", ["Al Hoda", "Alhuda"]), ("الرواد", "Al-Rowad", ["Al Ruwad", "Alrowad"]),
-         ("النجمة", "Al-Najma", ["Al Najmah", "Alnajma"]), ("الشروق", "Al-Shorouq", ["Al Shorooq", "Alshorouq"]),
-         ("الغدير", "Al-Ghadir", ["Al Ghadeer", "Alghadir"]), ("الفارس", "Al-Faris", ["Al Fares", "Alfaris"]),
-         ("الكرم", "Al-Karam", ["Al Karm", "Alkaram"]), ("الياسمين", "Al-Yasmin", ["Al Yasmeen", "Alyasmin"]),
-         ("الوفاق", "Al-Wifaq", ["Al Wefaq", "Alwifaq"])]
+# Merchants carry coded labels, not names: «التاجر 14» / "Merchant 14" with a sector word. The codes follow the
+# alphabetical order of the names the data were first drawn with, so every list sorted by name keeps its order.
+# Each root is (Arabic, Latin, Latin variants, then the lengths of the first Arabic and Latin spellings): the typo
+# draws read those lengths, so every random draw, and every other column, stays the same.
+ROOTS = [("التاجر 14", "Merchant 14", ["Merchant-14", "Merchant14", "Merchant #14"], 5, [7, 7, 6, 6]),
+         ("التاجر 17", "Merchant 17", ["Merchant-17", "Merchant17"], 6, [9, 8, 8]),
+         ("التاجر 16", "Merchant 16", ["Merchant-16", "Merchant16"], 5, [7, 7, 6]),
+         ("التاجر 21", "Merchant 21", ["Merchant-21", "Merchant21"], 6, [8, 9, 7]),
+         ("التاجر 01", "Merchant 01", ["Merchant-01", "Merchant01"], 5, [7, 7, 6]),
+         ("التاجر 03", "Merchant 03", ["Merchant-03", "Merchant03"], 5, [7, 8, 6]),
+         ("التاجر 11", "Merchant 11", ["Merchant-11", "Merchant11"], 6, [8, 9, 7]),
+         ("التاجر 10", "Merchant 10", ["Merchant-10", "Merchant10"], 7, [8, 7, 9]),
+         ("التاجر 15", "Merchant 15", ["Merchant-15", "Merchant15"], 6, [9, 9, 8]),
+         ("التاجر 20", "Merchant 20", ["Merchant-20", "Merchant20"], 6, [8, 9, 7]),
+         ("التاجر 18", "Merchant 18", ["Merchant-18", "Merchant18"], 5, [7, 6, 6]),
+         ("التاجر 08", "Merchant 08", ["Merchant-08", "Merchant08"], 5, [7, 7, 6]),
+         ("التاجر 23", "Merchant 23", ["Merchant-23", "Merchant23"], 6, [10, 10, 9]),
+         ("التاجر 07", "Merchant 07", ["Merchant-07", "Merchant07"], 7, [8, 8, 7]),
+         ("التاجر 12", "Merchant 12", ["Merchant-12", "Merchant12"], 6, [8, 9, 7]),
+         ("التاجر 02", "Merchant 02", ["Merchant-02", "Merchant02"], 7, [8, 9, 7]),
+         ("التاجر 06", "Merchant 06", ["Merchant-06", "Merchant06"], 5, [7, 7, 6]),
+         ("التاجر 19", "Merchant 19", ["Merchant-19", "Merchant19"], 6, [8, 8, 7]),
+         ("التاجر 13", "Merchant 13", ["Merchant-13", "Merchant13"], 6, [8, 9, 7]),
+         ("التاجر 22", "Merchant 22", ["Merchant-22", "Merchant22"], 6, [10, 10, 9]),
+         ("التاجر 05", "Merchant 05", ["Merchant-05", "Merchant05"], 6, [9, 10, 8]),
+         ("التاجر 04", "Merchant 04", ["Merchant-04", "Merchant04"], 6, [8, 8, 7]),
+         ("التاجر 09", "Merchant 09", ["Merchant-09", "Merchant09"], 5, [8, 7, 7]),
+         ("التاجر 25", "Merchant 25", ["Merchant-25", "Merchant25"], 8, [9, 10, 8]),
+         ("التاجر 24", "Merchant 24", ["Merchant-24", "Merchant24"], 6, [8, 8, 7])]
 SECTORS = [("للإلكترونيات", "Electronics", "Elec.", ["هاتف", "حاسب محمول", "شاشة"], ["a phone", "a laptop", "a TV screen"]),
            ("للأثاث", "Furniture", "Furn.", ["كنبة", "طاولة طعام", "خزانة"], ["a sofa", "a dining table", "a wardrobe"]),
            ("للأجهزة المنزلية", "Home Appliances", "Appl.", ["غسالة", "مكيف", "ثلاجة"], ["a washing machine", "an air conditioner", "a fridge"]),
            ("للأزياء", "Fashion", "Fash.", ["حذاء رياضي", "عباءة", "حقيبة"], ["running shoes", "an abaya", "a handbag"]),
            ("لقطع غيار السيارات", "Auto Parts", "Auto", ["بطارية سيارة", "إطارات", "مساحات"], ["a car battery", "tyres", "wiper blades"]),
            ("للمجوهرات", "Jewellery", "Jewel.", ["عقد ذهب", "خاتم", "ساعة"], ["a gold necklace", "a ring", "a watch"])]
-UNKNOWN = [("الوفاء للألعاب", "Al-Wafa Toys"), ("الضياء للعطور", "Al-Diyaa Perfumes"), ("السنبلة للتمور", "Al-Sunbula Dates"),
-           ("البشائر للسفر", "Al-Bashaer Travel"), ("القمة للرياضة", "Al-Qimma Sports"), ("الندى للزهور", "Al-Nada Flowers")]
+UNKNOWN = [("التاجر 26 للألعاب", "Merchant 26 Toys"), ("التاجر 27 للعطور", "Merchant 27 Perfumes"), ("التاجر 28 للتمور", "Merchant 28 Dates"),
+           ("التاجر 29 للسفر", "Merchant 29 Travel"), ("التاجر 30 للرياضة", "Merchant 30 Sports"), ("التاجر 31 للزهور", "Merchant 31 Flowers")]
 
 REGIONS = [(f"R{i:02d}", f"Region {i:02d}", f"المنطقة {i:02d}") for i in range(1, 14)]
 
@@ -247,7 +263,7 @@ def main() -> None:
     # ---------------- merchants registry
     merchants = []
     mid = 1001
-    for ri, (rar, ren, _) in enumerate(ROOTS):
+    for ri, (rar, ren, *_) in enumerate(ROOTS):
         for si, (sar, sen, _, _, _) in enumerate(SECTORS):
             merchants.append(dict(merchant_id=f"M{mid}", name_ar=f"{rar} {sar}", name_en=f"{ren} {sen}",
                                   cr_number=str(1010000000 + rng.randint(100000, 999999)), sector=sen,
@@ -261,29 +277,34 @@ def main() -> None:
     registry = merchants + dup_reg
 
     def raw_variant(m, rng, script=None):
-        rar, ren, ren_alts = ROOTS[m["root"]]
+        rar, ren, ren_alts, rar_len, ren_lens = ROOTS[m["root"]]
         sar, sen, sabbr, _, _ = SECTORS[m["sec"]]
         script = script or rng.choice(["ar", "ar", "en", "en", "mixed"])
         if script == "ar":
-            root = rar
+            root, width = rar, rar_len
             if rng.random() < 0.3: root = root.replace("أ", "ا").replace("إ", "ا")
             if rng.random() < 0.3: root = root.replace("ة", "ه")
-            if rng.random() < 0.2: root = root[2:]  # without the article
+            if rng.random() < 0.2: root, width = root[2:], width - 2  # without the article
             if rng.random() < 0.15: root = root.replace("ى", "ي")
             name = f"{root} {sar}"
             pre = rng.choice(["", "", "شركة ", "مؤسسة ", "متجر "])
             suf = rng.choice(["", "", "", " المحدودة"])
             name = pre + name + suf
-            if rng.random() < 0.1 and len(name) > 6:
-                i = rng.randrange(3, len(name) - 1); name = name[:i] + name[i + 1:]
+            width = len(pre) + width + 1 + len(sar) + len(suf)
+            if rng.random() < 0.1 and width > 6:
+                i = min(rng.randrange(3, width - 1), len(name) - 2); name = name[:i] + name[i + 1:]  # a dropped character
         elif script == "en":
-            root = rng.choice([ren] + ren_alts)
+            alts = [ren] + ren_alts
+            root = rng.choice(alts)
+            width = ren_lens[alts.index(root)]
             sec = sen if rng.random() < 0.7 else sabbr
             name = f"{root} {sec}"
-            name = name + rng.choice(["", "", " Co.", " Est.", " LLC"])
+            suf = rng.choice(["", "", " Co.", " Est.", " LLC"])
+            name = name + suf
+            width = width + 1 + len(sec) + len(suf)
             name = rng.choice([name, name.upper(), name.lower()])
-            if rng.random() < 0.1 and len(name) > 6:
-                i = rng.randrange(3, len(name) - 1); name = name[:i] + name[i + 1:]
+            if rng.random() < 0.1 and width > 6:
+                i = min(rng.randrange(3, width - 1), len(name) - 2); name = name[:i] + name[i + 1:]  # a dropped character
         else:
             name = f"{rar} {sen}" if rng.random() < 0.5 else f"{rng.choice([ren] + ren_alts)} {sar}"
         return " ".join(name.split())
@@ -693,14 +714,14 @@ def main() -> None:
 
     def lineage(log, regs):
         ev = []
-        prev = {"namespace": "bayyin-portal", "name": "complaints_extract", "facets": {"rows": log["inputs"][0]["rows"]}}
+        prev = {"namespace": "complaints-portal", "name": "complaints_extract", "facets": {"rows": log["inputs"][0]["rows"]}}
         for s in log["steps"]:
-            out = {"namespace": "bayyin-prep", "name": f"complaints_{s['step']}", "facets": {"rows": s["rows_out"]}}
+            out = {"namespace": "complaints-prep", "name": f"complaints_{s['step']}", "facets": {"rows": s["rows_out"]}}
             inputs = [prev]
             if s["step"] == "enrich":
-                inputs.append({"namespace": "bayyin-reference", "name": "regions", "facets": {"version": regs[0]["version"]}})
+                inputs.append({"namespace": "complaints-reference", "name": "regions", "facets": {"version": regs[0]["version"]}})
             ev.append({"eventType": "COMPLETE", "eventDate": log["refresh_date"], "run": {"runId": f"{log['run_id']}-{s['step']}", "facets": {"parent": log["run_id"], "code_version": log["code_version"], "params": s.get("params", {})}},
-                       "job": {"namespace": "bayyin-prep", "name": s["step"]}, "inputs": inputs, "outputs": [out]})
+                       "job": {"namespace": "complaints-prep", "name": s["step"]}, "inputs": inputs, "outputs": [out]})
             prev = out
         return ev
 

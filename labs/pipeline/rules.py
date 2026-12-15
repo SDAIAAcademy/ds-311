@@ -1,4 +1,4 @@
-"""Quality rules for Bayyin's complaints preparation, each with the fields the NDMO Data Quality domain
+"""Quality rules for the complaints preparation, each with the fields the NDMO Data Quality domain
 asks of a rule: an owner, a business description, a dimension, the attributes it checks and a metric.
 
 A rule is a SQL query that returns the keys of the failing rows. `max_rate` is the share of failing

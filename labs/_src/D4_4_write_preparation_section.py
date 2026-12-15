@@ -42,7 +42,7 @@ import re
 import shutil
 import pandas as pd
 import yaml
-import bayyin as B
+import office as B
 
 out = B.art("d4_4")
 src = out / "corrected_src"
@@ -236,4 +236,4 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>Regional rates slightly understate the total; the limit says so, and the quarantined rows can be counted.</details>
 #
 # **Carry forward.** `artifacts/d4_4/datasheet_preparation.md`: the capstone's README has the same section
-# for Al-Ghadaf.
+# for the capstone's municipality.

@@ -3,8 +3,8 @@
 #
 # Day 2 · Session 1 (Sampling a golden set) · 25 min · AI-tutor.
 #
-# Bayyin needs a golden set: complaints labelled by experts that are mixed into raters' work as
-# gold questions. It must cover the rare category (WARRANTY) and the rare variety (mixed Arabic and
+# A consumer protection office (the case organisation) needs a golden set: complaints labelled by
+# experts that are mixed into raters' work as gold questions. It must cover the rare category (WARRANTY) and the rare variety (mixed Arabic and
 # English). You draw 240 complaints stratified on what is known **before** labelling (the language
 # variety and a keyword pre-label), compare coverage with a simple random sample, and weight the
 # stratified sample back to the population.
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import bayyin as B
+import office as B
 
 idx = B.read("corpus/corpus_index.csv.gz")
 N, n = len(idx), 240

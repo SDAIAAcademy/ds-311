@@ -30,12 +30,12 @@ The notebooks are generated from the percent-format sources in `labs/_src/` by `
 
 - **Colab:** nothing to install; the first cell of each notebook clones the repository and installs `requirements-colab.txt`.
 - **Locally:** install [uv](https://docs.astral.sh/uv/), then from `labs/`: `uv sync`, `uv run python prepare_data.py` (only if you change the generator; the data is committed), and `uv run jupyter lab`. Run `00_setup_check.ipynb` first.
-- **Model key (Lab 2.4 only):** copy `.env.example` to `.env` and set a free OpenRouter key. Without one, `bayyin.chat()` uses a scripted stand-in and prints that it did. No model is downloaded; everything runs on a laptop CPU or Colab.
+- **Model key (Lab 2.4 only):** copy `.env.example` to `.env` and set a free OpenRouter key. Without one, `office.chat()` uses a scripted stand-in and prints that it did. No model is downloaded; everything runs on a laptop CPU or Colab.
 - **Quick mode:** `DS311_QUICK=1` shrinks bootstrap repetitions for a fast run through every notebook.
 
 ## The case and its data
 
-Bayyin Consumer Protection Office (مكتب بيّن لحماية المستهلك) is a fictional regulator. `prepare_data.py` (standard library, seed 311) writes every file in `data/`; the same seed writes the same bytes.
+The case organisation is a consumer protection office (مكتب لحماية المستهلك), a fictional regulator. `prepare_data.py` (standard library, seed 311) writes every file in `data/`; the same seed writes the same bytes.
 
 | Folder | What it holds | Used in |
 |---|---|---|
@@ -51,9 +51,9 @@ Every lab starts from these files, never from another lab's output: a participan
 
 ## Helpers and the pipeline
 
-- `bayyin.py`: reading data (`B.read`), checks (`B.check`), agreement (`cohen_kappa`, `krippendorff_alpha`, `bootstrap`, `wilson`), masking patterns, and `chat()` with its stand-in.
-- `pipeline/`: Bayyin's preparation pipeline (`steps.py`, `rules.py`, `contract.py`, `run.py`, `contract.odcs.yaml`, its own `uv.lock`, and `ci/pipeline.yml`). Run it from `labs/pipeline/` with `uv run run.py --raw ../data/sources_clean --regions ../data/sources_clean/regions.csv --out out`.
-- `capstone/`: the Al-Ghadaf Municipality generator and brief.
+- `office.py`: reading data (`B.read`), checks (`B.check`), agreement (`cohen_kappa`, `krippendorff_alpha`, `bootstrap`, `wilson`), masking patterns, and `chat()` with its stand-in.
+- `pipeline/`: the office's preparation pipeline (`steps.py`, `rules.py`, `contract.py`, `run.py`, `contract.odcs.yaml`, its own `uv.lock`, and `ci/pipeline.yml`). Run it from `labs/pipeline/` with `uv run run.py --raw ../data/sources_clean --regions ../data/sources_clean/regions.csv --out out`.
+- `capstone/`: the generator and brief of the capstone case, a fictional municipality's maintenance requests.
 - `follow_up.md`: the pre-work and the tracked follow-up task. `solutions/answer_key.md`: the numbers each solution prints.
 
 ## AI policy in the labs

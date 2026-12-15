@@ -33,7 +33,7 @@ for name in ["pandas", "duckdb", "pandera", "yaml", "rapidfuzz"]:
 print("python", sys.version.split()[0])
 
 # %%
-import bayyin as B
+import office as B
 
 corpus = B.read("corpus/complaints_text.csv.gz")
 B.check(len(corpus) == 30000, f"complaint texts: {len(corpus):,} rows")

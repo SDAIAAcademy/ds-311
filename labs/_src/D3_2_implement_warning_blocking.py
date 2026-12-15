@@ -6,7 +6,8 @@
 #
 # A rule is a query that returns the failing rows, a threshold its owner accepts, and a severity:
 # **warn** (log and go on), **quarantine** (set the failing rows aside; stop if there are too many) or
-# **block** (stop before anything is published). You implement four rules of Bayyin's set, run the
+# **block** (stop before anything is published). You implement four rules of the set of a consumer
+# protection office (the case organisation), run the
 # whole set on the seeded tables, show that every seeded defect is caught, and show that the same
 # rules raise no alarm on clean tables.
 #
@@ -41,7 +42,7 @@ sys.path.insert(0, os.path.join(os.getcwd(), "pipeline"))
 import copy
 import json
 import pandas as pd
-import bayyin as B
+import office as B
 import steps
 from rules import RULES as REFERENCE_RULES
 

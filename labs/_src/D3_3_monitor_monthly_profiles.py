@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.join(os.getcwd(), "pipeline"))
 import json
 import numpy as np
 import pandas as pd
-import bayyin as B
+import office as B
 import steps
 from rules import RULES
 

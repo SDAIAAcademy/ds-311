@@ -1,4 +1,4 @@
-"""Run Bayyin's complaints preparation from raw extracts to the analysis-ready table.
+"""Run the complaints preparation from raw extracts to the analysis-ready table.
 
     uv run run.py --raw ../data/sources_clean --regions ../data/sources_clean/regions.csv --out out --extract-date 2026-09-05
 
@@ -57,8 +57,8 @@ def main(argv=None) -> int:
         log["steps"].append({"step": name, **info})
         events.append({"eventType": "COMPLETE", "eventDate": a.extract_date,
                        "run": {"runId": f"{a.run_id}-{name}", "facets": {"parent": a.run_id, "code_version": log["code_version"], "params": info.get("params", {})}},
-                       "job": {"namespace": "bayyin-prep", "name": name},
-                       "outputs": [{"namespace": "bayyin-prep", "name": f"complaints_{name}", "facets": {"rows": info.get("rows_out")}}]})
+                       "job": {"namespace": "complaints-prep", "name": name},
+                       "outputs": [{"namespace": "complaints-prep", "name": f"complaints_{name}", "facets": {"rows": info.get("rows_out")}}]})
 
     code = 0
     try:
@@ -84,7 +84,7 @@ def main(argv=None) -> int:
         log["status"] = "blocked"
         log["blocked_by"] = info["blocked_by"]
         events.append({"eventType": "FAIL", "eventDate": a.extract_date, "run": {"runId": f"{a.run_id}-gate"},
-                       "job": {"namespace": "bayyin-prep", "name": "gate"}, "facets": {"blocked_by": info["blocked_by"]}})
+                       "job": {"namespace": "complaints-prep", "name": "gate"}, "facets": {"blocked_by": info["blocked_by"]}})
         code = 2
     (a.out / "run_log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     (a.out / "lineage.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in events), encoding="utf-8", newline="\n")

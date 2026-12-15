@@ -1,4 +1,4 @@
-"""Al-Ghadaf Municipality (بلدية الغضف): synthetic maintenance requests for the DS-311 capstone.
+"""A fictional municipality (the capstone organisation): synthetic maintenance requests for the DS-311 capstone.
 
     python make_case.py --out data                       # the case, seed 2027
     python make_case.py --out data --seed 41             # another team's variant
@@ -25,9 +25,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 CATS = ["ROAD", "LIGHT", "WATER", "WASTE", "PARK"]
-DISTRICTS = [("D01", "Al-Rawdah", 41000), ("D02", "Al-Nakheel", 28500), ("D03", "Al-Safa", 36200), ("D04", "Al-Wurud", 19800),
-             ("D05", "Al-Faisaliyah", 33100), ("D06", "Al-Aziziyah", 25400), ("D07", "Al-Shifa", 30700)]
-CONTRACTORS = ["Al-Bina", "Al-Itqan", "Al-Masar", "Al-Ruwad", "Al-Watan", "Al-Jazeera", "Al-Amal", "Al-Fajr"]
+DISTRICTS = [("D01", "District D01", 41000), ("D02", "District D02", 28500), ("D03", "District D03", 36200), ("D04", "District D04", 19800),
+             ("D05", "District D05", 33100), ("D06", "District D06", 25400), ("D07", "District D07", 30700)]
+CONTRACTORS = ["Contractor A", "Contractor B", "Contractor C", "Contractor D", "Contractor E", "Contractor F", "Contractor G", "Contractor H"]
 PHRASES = {
     "ROAD": {"msa": ["حفرة كبيرة في الشارع أمام المنزل", "تشقق في الإسفلت بعد الأمطار"], "gulf": ["فيه حفرة بالشارع خربت كفر السيارة", "الطريق مكسر من شهر"],
              "english": ["A large pothole on the street outside my house", "The asphalt cracked after the rain"]},
@@ -137,7 +137,7 @@ def make(out: Path, seed: int, defect: str | None) -> None:
     write_csv(src / "contractors.csv", contractors)
     write_csv(src / "districts.csv", [dict(district_code=c, name_en=n, population=p, version="2027.1") for c, n, p in DISTRICTS])
     write_csv(src / "work_orders.csv.gz", orders, gz=True)
-    print(f"Al-Ghadaf case, seed {seed}{', defect ' + defect if defect else ''}: {len(requests)} requests, 150 in the pilot, "
+    print(f"Municipality case, seed {seed}{', defect ' + defect if defect else ''}: {len(requests)} requests, 150 in the pilot, "
           f"{len(extract)} extract rows, {len(orders)} work orders -> {out}")
 
 

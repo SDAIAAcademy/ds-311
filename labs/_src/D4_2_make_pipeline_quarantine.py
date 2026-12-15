@@ -41,7 +41,7 @@ import shutil
 import tempfile
 import pandas as pd
 import yaml
-import bayyin as B
+import office as B
 import steps
 from rules import RULES
 

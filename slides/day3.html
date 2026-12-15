@@ -25,7 +25,7 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" data-label="Four tables" id="four-tables" data-lo="LO4">
-  <div class="kicker">What Bayyin prepares every month</div>
+  <div class="kicker">What the consumer protection office prepares every month</div>
   <h2>Four tables feed one published rate</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal"><h4>Complaints</h4><p class="small mb0">The portal extract of 5 September: 30,300 rows, one per complaint, with its category from the labels.</p></div>
@@ -41,7 +41,7 @@
   <div class="kicker">Recall from DS-202 and DS-203</div>
   <h2>You can profile a table and write a check per dimension; today each check gets an owner</h2>
   <table class="t small">
-    <tr><th>Dimension</th><th>The question</th><th>In Bayyin's extract</th></tr>
+    <tr><th>Dimension</th><th>The question</th><th>In the office's extract</th></tr>
     <tr><td>Completeness</td><td>Is the value there?</td><td>Region empty on 414 complaints</td></tr>
     <tr><td>Uniqueness</td><td>Is each thing recorded once?</td><td>60 complaint ids appear twice</td></tr>
     <tr><td>Validity</td><td>Is the value allowed?</td><td>Category "defect" and "C7"; region R99</td></tr>
@@ -119,7 +119,7 @@ FROM complaints</code></pre>
       <div class="card c-purple flat"><h4>Threshold</h4><p class="small mb0">The share of failing rows the owner accepts.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. Bayyin's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
+  <aside class="notes"><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. The office's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -231,7 +231,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <div class="card c-coral"><h4>Text, then TRY_CAST</h4><p class="small mb0">The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.</p></div>
     <div class="card c-teal"><h4>Typed at read, with rejects</h4><p class="small mb0">The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.</p></div>
   </div>
-  <div class="callout tip mt"><b>At Bayyin.</b> Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.</div>
+  <div class="callout tip mt"><b>At the office.</b> Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.</div>
   <aside class="notes"><p>Both ways are legitimate. Loading as text is right for profiling, where you want to see every value as it arrived (Lab 3.1). Typing at read is right for a production load, provided the rejects are counted and judged, never dropped. The common failure is the mix: text load, TRY_CAST, and no rule on the NULLs the cast creates.</p></aside>
 </section>
 
@@ -419,7 +419,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
   <div class="cols cols-2">
     <pre class="code s" data-file="contract.odcs.yaml"><code class="language-yaml">apiVersion: v3.2.0
 kind: DataContract
-id: bayyin-complaints-prepared
+id: complaints-prepared
 version: 1.0.0
 schema:
 - name: complaints_prepared

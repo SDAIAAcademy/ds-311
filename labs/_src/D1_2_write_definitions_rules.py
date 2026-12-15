@@ -4,9 +4,10 @@
 # Day 1 · Session 2 (Writing a guideline) · 25 min · AI-tutor: an assistant may explain an error,
 # not write the guideline.
 #
-# You write Bayyin's labelling guideline as data: a definition with includes and excludes for each
-# category, decision rules in order, edge cases, notes on dialect and code-switching, and the rule on
-# distressing content. The notebook renders it to Markdown, lints it, and tests your decision rules
+# You write the labelling guideline of a consumer protection office (the case organisation) as data:
+# a definition with includes and excludes for each category, decision rules in order, edge cases,
+# notes on dialect and code-switching, and the rule on distressing content. The notebook renders it
+# to Markdown, lints it, and tests your decision rules
 # on twelve edge cases that the labelling lead has already decided.
 #
 # **Reference state.** `data/pilot/edge_cases.csv`: twelve complaints, the facts the labelling lead read from
@@ -38,7 +39,7 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import bayyin as B
+import office as B
 
 edge = B.read("pilot/edge_cases.csv")
 print(edge[["case", "variety", "expected"]].to_string(index=False))
@@ -206,7 +207,7 @@ GUIDELINE = dict(version="1.0", categories=CATEGORIES, rules=RULES_TEXT, edge_ca
 
 
 def render(g: dict) -> str:
-    out = [f"# Bayyin complaint categories · guideline v{g['version']}", "", "## Categories", ""]
+    out = [f"# Complaint categories · guideline v{g['version']}", "", "## Categories", ""]
     for code, c in g["categories"].items():
         out += [f"### {code}", "", c["definition"], "", "Includes: " + "; ".join(c["includes"]),
                 "", "Excludes: " + "; ".join(c["excludes"]), ""]

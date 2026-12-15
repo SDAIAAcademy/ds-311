@@ -40,7 +40,7 @@ import json
 import time
 import tomllib
 import duckdb
-import bayyin as B
+import office as B
 import steps
 from prep_notebook import CELLS
 

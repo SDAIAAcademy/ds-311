@@ -19,7 +19,7 @@
    "received_date": 377,
    "channel": 4,
    "merchant_ref": 150,
-   "merchant_name_raw": 9566,
+   "merchant_name_raw": 8788,
    "product": 18,
    "category_code": 13,
    "amount_sar": 27120,
@@ -33,7 +33,7 @@
    "received_date": "2025-09-01",
    "channel": "app",
    "merchant_ref": "M1001",
-   "merchant_name_raw": "AL AJMAH ELEC.",
+   "merchant_name_raw": "MERCANT 02 JEWELLERY",
    "product": "a TV screen",
    "category_code": "AD",
    "amount_sar": "100.00",
@@ -47,7 +47,7 @@
    "received_date": "2027-06-25",
    "channel": "web",
    "merchant_ref": "M1150",
-   "merchant_name_raw": "ياسمينلقطع غيار السيارات",
+   "merchant_name_raw": "متجرتاجر 18 لقطع غيار السيارات المحدودة",
    "product": "wiper blades",
    "category_code": "warranty",
    "amount_sar": "99902.00",
@@ -57,18 +57,18 @@
    "customer_key": "fff770163531"
   },
   "most_common": {
-   "complaint_id": "C102966",
+   "complaint_id": "C106028",
    "received_date": "2025-11-29",
    "channel": "app",
    "merchant_ref": "M1134",
-   "merchant_name_raw": "الكرم للمجوهرات",
+   "merchant_name_raw": "التاجر 07 للأزياء",
    "product": "a wardrobe",
    "category_code": "REFUND",
    "amount_sar": "128.49",
    "region_code": "R09",
    "status": "closed",
    "closed_date": "2026-08-30",
-   "customer_key": "18f37bb6d359"
+   "customer_key": "36a9dd302bd3"
   },
   "min_num": {
    "complaint_id": null,
@@ -118,25 +118,25 @@
   },
   "min": {
    "merchant_id": "M1001",
-   "name_ar": "الأصالة لقطع غيار السيارات",
-   "name_en": "Al-Amal Auto Parts",
+   "name_ar": "التاجر 01 لقطع غيار السيارات",
+   "name_en": "Merchant 01 Auto Parts",
    "cr_number": "1010115100",
    "sector": "Auto Parts",
    "region_code": "R01"
   },
   "max": {
    "merchant_id": "M1153",
-   "name_ar": "الياسمين للمجوهرات",
-   "name_en": "Al-Yasmin Jewellery",
+   "name_ar": "التاجر 25 للمجوهرات",
+   "name_en": "Merchant 25 Jewellery",
    "cr_number": "1010993271",
    "sector": "Jewellery",
    "region_code": "R13"
   },
   "most_common": {
-   "merchant_id": "M1049",
-   "name_ar": "المسار للإلكترونيات",
-   "name_en": "Al-Najma Furniture",
-   "cr_number": "1010337902",
+   "merchant_id": "M1085",
+   "name_ar": "التاجر 16 للأثاث",
+   "name_en": "Merchant 12 Electronics",
+   "cr_number": "1010664068",
    "sector": "Furniture",
    "region_code": "R07"
   },
@@ -187,10 +187,10 @@
    "version": "2026.1"
   },
   "most_common": {
-   "region_code": "R10",
-   "name_en": "Region 01",
-   "name_ar": "المنطقة 03",
-   "population": "620000",
+   "region_code": "R03",
+   "name_en": "Region 02",
+   "name_ar": "المنطقة 04",
+   "population": "3393000",
    "version": "2026.1"
   },
   "min_num": {
@@ -242,12 +242,12 @@
    "refund_sar": "999.81"
   },
   "most_common": {
-   "action_id": "A500019",
-   "complaint_id": "C100025",
+   "action_id": "A500035",
+   "complaint_id": "C100014",
    "action_type": "warning",
    "action_date": "2026-07-03",
    "officer_id": "O15",
-   "refund_sar": "921.57"
+   "refund_sar": "112.34"
   },
   "min_num": {
    "action_id": null,
