@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.0"
+version: "2027.2.1"
 scope: "course"
 language: "en"
 view: "trainee"
