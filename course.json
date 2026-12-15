@@ -21,6 +21,7 @@
   "prerequisites": [
     "DS-202 Data Acquisition, Preparation and Quality",
     "DS-203 Exploratory Analysis and Visualisation",
+    "AE-201 Machine Learning Foundations and Model Evaluation",
     "FN-102 Command Line, Git and Reproducible Projects",
     "Writes Python functions and SQL queries",
     "Uses Git and a lock-file environment",
@@ -177,9 +178,9 @@
         },
         {
           "title": "Agreement statistics",
-          "summary": "Percent agreement, Cohen's kappa and Krippendorff's alpha, by category, rater and language, with intervals",
+          "summary": "Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals",
           "outcomes": [
-            "Compute kappa for each pair of raters and explain the chance correction",
+            "Apply the kappa of AE-201 to each pair of three raters on six categories",
             "Compute Krippendorff's alpha from a coincidence matrix",
             "Report agreement by category and language with bootstrap intervals"
           ],
@@ -198,7 +199,7 @@
                 "minutes": 4
               },
               {
-                "text": "Cohen's kappa for each pair of raters",
+                "text": "Kappa for each pair of raters, as in AE-201",
                 "minutes": 6
               },
               {
@@ -634,23 +635,27 @@
             "id": "4.2",
             "title": "Quarantine and block",
             "minutes": 25,
-            "summary": "Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, then run it from a clean checkout on a clean extract and on the August batch.",
+            "summary": "Add the rules to the pipeline so it quarantines bad rows and stops on a blocking rule, run it from a clean checkout on a clean extract and on the August batch, and decide whether a month with a late source is published as provisional.",
             "href": "D4_2_make_pipeline_quarantine.ipynb",
             "steps": [
               {
                 "text": "Quarantine rows with a reason",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "Stop on a blocking rule; publish only after every gate",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "From a clean checkout: pass on clean, fail on the defect",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "The CI workflow that runs it",
+                "minutes": 3
+              },
+              {
+                "text": "A late source: provisional or not",
                 "minutes": 4
               }
             ],

@@ -369,14 +369,14 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
 </section>
 
 <section class="slide" data-label="False alarms" id="alerts-cost" data-lo="LO7">
-  <div class="kicker">Stretch of Lab 3.3</div>
+  <div class="kicker">Stretch of Lab 3.3 · recap of DS-307, alerts by chance</div>
   <h2>With 44 numbers a month, the limit decides how often people are called for nothing</h2>
   <div class="cols cols-2">
     <div class="stat"><div class="big">39</div><div class="lbl">alerts in the 12 normal months at two standard deviations</div></div>
     <div class="stat"><div class="big">8</div><div class="lbl">alerts in the same months at three standard deviations</div></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.</div>
-  <aside class="notes"><p>Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Drift in a deployed model's inputs is a different question, taught in AE-205 and AE-305 (model monitoring); this monitor watches the data an analysis is built from.</p></aside>
+  <aside class="notes"><p>DS-307 (investigating an anomaly) showed how many alerts chance raises when many metrics are watched; here the same arithmetic sets the monitor's limit. Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Drift in a deployed model's inputs is a different question, taught in AE-205 and AE-305 (model monitoring); this monitor watches the data an analysis is built from.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO7">

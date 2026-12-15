@@ -329,47 +329,24 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Percent agreement" id="percent-agreement-flatters" data-lo="LO2">
-  <div class="kicker">The first number everyone computes</div>
-  <h2>Percent agreement counts luck as skill</h2>
-  <div class="cols cols-3">
-    <div class="stat"><div class="big">0.54</div><div class="lbl">all three raters agree, round 1</div></div>
-    <div class="stat"><div class="big">0.65 to 0.70</div><div class="lbl">agreement of each pair</div></div>
-    <div class="stat"><div class="big">0.20</div><div class="lbl">pair agreement expected by chance</div></div>
-  </div>
-  <p class="small mt">Chance agreement for two raters: the sum over categories of p<sub>a</sub>(c) x p<sub>b</sub>(c), each labelling at random with their own frequencies.</p>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.3 on the 300 pilot complaints, round 1. With six categories of similar size, chance is low (0.20). With one dominant category it can be 0.8 or more, and a high percent agreement means almost nothing. That is the next slide.</p></aside>
-</section>
-
-<section class="slide" data-label="Skewed labels" id="prevalence-paradox" data-lo="LO2">
-  <div class="kicker">Why chance correction matters</div>
-  <h2>With a dominant category, 90% agreement can be worth nothing</h2>
-  <table class="t small">
-    <tr><th></th><th class="num">Rater A says "yes" 90%</th><th class="num">Rater B says "yes" 90%</th></tr>
-    <tr><td>Agreement by chance</td><td class="num" colspan="2">0.9 x 0.9 + 0.1 x 0.1 = 0.82</td></tr>
-    <tr><td>Observed agreement</td><td class="num" colspan="2">0.90</td></tr>
-    <tr class="hl"><td>Kappa</td><td class="num" colspan="2">(0.90 - 0.82) / (1 - 0.82) = 0.44</td></tr>
-  </table>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A rare category such as WARRANTY looks reliable because both raters almost always say "no".</div>
-  <aside class="notes"><p>Worked arithmetic, not a lab number. The opposite effect also exists (the kappa paradoxes: high agreement with low kappa when prevalence is skewed); Artstein and Poesio's survey discusses both. The fix is to report the chance-corrected figure and the prevalence together.</p><p>Sources: Artstein and Poesio, Inter-Coder Agreement for Computational Linguistics (2008).</p></aside>
-</section>
-
 <section class="slide" data-label="Kappa" id="cohen-kappa" data-lo="LO2">
-  <div class="kicker">Two raters</div>
-  <h2>Kappa: the share of possible agreement above chance</h2>
+  <div class="kicker">Recap of AE-201, on six categories and three raters</div>
+  <h2>Kappa: the share of possible agreement above chance, once for each pair</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 1.3"><code class="language-python">def kappa(a, b):
-    po = mean(x == y for x, y in zip(a, b))
-    pe = chance_agreement(a, b)
-    return (po - pe) / (1 - pe)</code></pre>
+    <table class="t small">
+      <tr><th>Round 1, 300 complaints</th><th class="num">Value</th></tr>
+      <tr><td>All three raters agree</td><td class="num">0.54</td></tr>
+      <tr><td>Agreement of each pair</td><td class="num">0.65 to 0.70</td></tr>
+      <tr><td>Pair agreement expected by chance</td><td class="num">0.20</td></tr>
+    </table>
     <div class="bars">
       <div class="row"><span>R1 and R2</span><div class="bar c-teal" style="--w:60%"></div><span class="val">0.601</span></div>
       <div class="row"><span>R1 and R3</span><div class="bar c-teal" style="--w:62%"></div><span class="val">0.619</span></div>
       <div class="row"><span>R2 and R3</span><div class="bar c-teal" style="--w:56%"></div><span class="val">0.564</span></div>
     </div>
   </div>
-  <p class="small mt-s">Cohen's kappa compares exactly two raters, each labelling every item. Three raters give three kappas.</p>
-  <aside class="notes"><p>Values from the Lab 1.3 solution run, round 1. Kappa of 0.6 is often called "moderate" or "substantial" in published scales; avoid the adjectives and report the number with an interval and the decision it supports.</p></aside>
+  <p class="small mt-s">Cohen's kappa compares exactly two raters. Three raters give three kappas, and none of them uses every label.</p>
+  <aside class="notes"><p>AE-201 (labels you can trust) taught Cohen's kappa by hand for two coders and one label, and why a dominant class makes chance agreement high: recall it, do not teach it again. New here: six categories, three raters, and a kappa per pair computed in code. Values from the Lab 1.3 solution run, round 1. With six categories of similar size, chance agreement is low (0.20); with one dominant category it can be 0.8 or more, which is what the checkpoint asks about WARRANTY. Kappa of 0.6 is often called "moderate" or "substantial" in published scales; avoid the adjectives and report the number with an interval and the decision it supports.</p></aside>
 </section>
 
 <section class="slide" data-label="Alpha" id="krippendorff-alpha" data-lo="LO2">

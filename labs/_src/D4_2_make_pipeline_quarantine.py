@@ -6,16 +6,18 @@
 # Day 3's rules now run inside the pipeline, after extraction and before anything is published. You
 # write the quarantine step for one rule, run the pipeline on the seeded extract (stopped, nothing
 # published) and on a corrected August batch (published, bad rows set aside), repeat both from a clean
-# checkout of the repository, and read the CI workflow that does the same on every push.
+# checkout of the repository, read the CI workflow that does the same on every push, and decide what
+# the September figure says when one source is late.
 #
 # **Reference state.** `pipeline/` (steps, rules, contract, runner), `pipeline/ci/pipeline.yml`,
 # `data/sources/` (seeded) and `data/sources_clean/`.
 #
 # **Tasks**
-# - [ ] 1 · Quarantine rows with a reason (7')
-# - [ ] 2 · Stop on a blocking rule; publish only after every gate (7')
-# - [ ] 3 · From a clean checkout: pass on clean, fail on the defect (7')
-# - [ ] 4 · The CI workflow that runs it (4')
+# - [ ] 1 · Quarantine rows with a reason (6')
+# - [ ] 2 · Stop on a blocking rule; publish only after every gate (6')
+# - [ ] 3 · From a clean checkout: pass on clean, fail on the defect (6')
+# - [ ] 4 · The CI workflow that runs it (3')
+# - [ ] 5 · A late source: provisional or not (4')
 # - [ ] ✱ Stretch · A warning that becomes a block after three runs
 
 # %%
@@ -49,7 +51,7 @@ pd.set_option("display.width", 160)
 LABS = Path.cwd()
 
 # %% [markdown]
-# ## 1 · Quarantine rows with a reason (7')
+# ## 1 · Quarantine rows with a reason (6')
 #
 # A quarantined row leaves the table but not the record: it goes to a `quarantine` table with the rule
 # that caught it, so someone can fix it at the source and nothing is lost silently.
@@ -89,7 +91,7 @@ except NotImplementedError:
 # rule on the untouched tables first and deletes only at the end: the counts in task 2 match Lab 3.2.
 
 # %% [markdown]
-# ## 2 · Stop on a blocking rule; publish only after every gate (7')
+# ## 2 · Stop on a blocking rule; publish only after every gate (6')
 #
 # The runner calls the steps in order and writes `published/` only at the end. A blocking rule raises
 # `Blocked` before that, so a stopped run leaves a run log and nothing a report could pick up.
@@ -136,7 +138,7 @@ except NotImplementedError:
     print("not written yet")
 
 # %% [markdown]
-# ## 3 · From a clean checkout: pass on clean, fail on the defect (7')
+# ## 3 · From a clean checkout: pass on clean, fail on the defect (6')
 #
 # "It works on my laptop" is not evidence: a file you forgot to commit, or a package only you have,
 # will break the pipeline for everyone else. Clone the repository into an empty folder and run there.
@@ -170,7 +172,7 @@ else:
     print("this folder is not a git checkout: clone the course repository to do this task")
 
 # %% [markdown]
-# ## 4 · The CI workflow that runs it (4')
+# ## 4 · The CI workflow that runs it (3')
 #
 # `pipeline/ci/pipeline.yml` is a GitHub Actions workflow that does task 3 on every push.
 #
@@ -189,6 +191,54 @@ except NotImplementedError:
     CI = {}
 text = (LABS / "pipeline" / "ci" / "pipeline.yml").read_text(encoding="utf-8")
 B.check(CI.get("install", "-") in text and "2" in CI.get("seeded", ""), "the workflow installs from the lock file and expects the seeded run to stop")
+
+# %% [markdown]
+# ## 5 · A late source: provisional or not (4')
+#
+# Every gate can pass while a source is still arriving. Day 3's September delivery is the case: the
+# call-centre file stops on the 19th. The office's rule: a figure is **provisional** when any source is
+# incomplete, measured two ways: the last day received against the last day of the month, and the rows
+# received against the mean of the twelve normal months (under 98% counts as incomplete).
+#
+# ✏️ **Exercise** · Write `completeness(delivery, normal)`: one row per channel with the rows received,
+# the rows expected (the mean of the normal months, rounded), their ratio, the last day received, and
+# `complete`: True only when the last day is the month's last day and the ratio is at least 0.98.
+
+# %%
+normal = B.read("sources_clean/complaints_extract.csv.gz")
+sept = B.read("monitoring/delivery_2026_09.csv.gz")
+
+
+def completeness(delivery: pd.DataFrame, normal: pd.DataFrame, month_end: str = "2026-09-30") -> pd.DataFrame:
+    # BEGIN SOLUTION
+    months = normal.assign(month=normal.received_date.str[:7]).groupby(["channel", "month"]).size()
+    expected = months.groupby("channel").mean().round().rename("expected")
+    got = delivery.groupby("channel").agg(rows=("complaint_id", "size"), last_day=("received_date", "max"))
+    out = got.join(expected).reset_index()
+    out["ratio"] = (out.rows / out.expected).round(3)
+    out["complete"] = (out.last_day == month_end) & (out.ratio >= 0.98)
+    return out[["channel", "rows", "expected", "ratio", "last_day", "complete"]]
+    # END SOLUTION
+
+
+# %%
+try:
+    comp = completeness(sept, normal)
+except NotImplementedError:
+    comp = None
+    print("not written yet")
+late = comp[~comp.complete] if comp is not None else pd.DataFrame()
+if comp is not None:
+    print(comp.to_string(index=False))
+    print("September figure:", "provisional" if len(late) else "final", "|",
+          "; ".join(f"{r.channel}: {r.ratio:.0%} of the expected rows, last day {r.last_day}" for r in late.itertuples()))
+B.check(comp is not None and late.channel.tolist() == ["call_centre"] and 0.6 < float(late.ratio.iloc[0]) < 0.7,
+        "September is provisional: only the call-centre file is incomplete, at about two thirds of a normal month")
+
+# %% [markdown]
+# A ratio alone is a weak sign: normal months vary, and the app's February was 90% of its mean with nothing
+# late. The last day received says whether a file stopped; the ratio says how much is missing. Both go into
+# the run log beside each input, so the published file can state its completeness.
 
 # %% [markdown]
 # ## ✱ Stretch · A warning that becomes a block after three runs
@@ -217,5 +267,7 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>Last month's published table, unchanged: nothing was written to published/. The run log says why.</details>
 # 3. What does the clean checkout prove that your own folder cannot?
 #    <details><summary>Answer</summary>That everything the pipeline needs is committed and pinned: no forgotten file, no package only you have.</details>
+# 4. Every gate passed in September. Why is the figure still marked provisional?
+#    <details><summary>Answer</summary>Gates test the rows that arrived; they cannot see rows that have not arrived yet. The call-centre file ends on the 19th, so the figure says it is incomplete and is revised when the rest arrives.</details>
 #
 # **Carry forward.** The run logs in `artifacts/d4_2/`; Lab 4.4 writes the datasheet from a run log.
