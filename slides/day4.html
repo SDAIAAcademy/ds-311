@@ -245,7 +245,7 @@
     <div class="stat"><div class="big">39.14</div><div class="lbl">the same month, republished in October (run B)</div></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> Answering "the newer one" because it has more data and newer code.</div>
-  <aside class="notes"><p>DS-307 (why reports disagree, metric definitions) diagnosed two reports that use different definitions; here one pipeline gives two figures for the same definition, and the cause is in what changed between two runs. The deputy minister's office saw an 18.6% fall in one region's figure for a month already closed. Before answering, the analyst needs to know what changed between the runs, and how much each change moved the figure.</p></aside>
+  <aside class="notes"><p>The deputy minister's office saw an 18.6% fall in one region's figure for a month already closed. Before answering, the analyst needs to know what changed between the runs, and how much each change moved the figure.</p></aside>
 </section>
 
 <section class="slide" data-label="What changed" id="what-changed" data-lo="LO6">
@@ -287,14 +287,14 @@
 </section>
 
 <section class="slide" data-label="Dedupe key" id="dedupe-key" data-lo="LO6">
-  <div class="kicker">What the changed parameter means</div>
+  <div class="kicker">Recap of DS-307: what a metric counts</div>
   <h2>A dedupe key is a claim about what counts as the same complaint</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Exact duplicates</h4><p class="small mb0">The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.</p></div>
     <div class="card c-coral"><h4>Resubmissions</h4><p class="small mb0">A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.</p></div>
   </div>
   <div class="callout warn small mt"><b>What goes wrong.</b> Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.</div>
-  <aside class="notes"><p>Matching names without a clean key is DS-202's, and writing a metric's definition is DS-307's; this course needs only what a changed key does to a published figure. The office's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
+  <aside class="notes"><p>DS-307 (why reports disagree, anatomy of a metric definition) showed that what a metric counts is part of its definition, and that two definitions give two numbers. Here the definition changed without anyone deciding it: a pipeline parameter. Matching names without a clean key is DS-202's; this course needs only what a changed key does to a published figure. The office's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
 </section>
 
 <section class="slide" data-label="Attribution" id="one-at-a-time" data-lo="LO6">
