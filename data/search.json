@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T15:00:51Z",
     "version": "2027.2.1",
@@ -78,7 +78,7 @@
       "n": 8,
       "session": 1,
       "title": "What a label measures",
-      "text": "Session 1 What a label measures Explain a label as a measurement with a construct, a scale and an error Label complaints without a guideline and measure raw agreement with two neighbours Name the category pairs where people disagree and why 01",
+      "text": "Session 1 What a label measures Explain a label as a measurement with a construct, a scale and an error Label complaints without a guideline and measure raw agreement with two neighbours Name the category pairs where people disagree and why 01 Day 1 Labels are measurements You are here Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -168,7 +168,7 @@
       "n": 18,
       "session": 2,
       "title": "Writing a guideline",
-      "text": "Session 2 Writing a guideline Write a definition with includes and excludes for each category Order decision rules so that every overlap resolves to one label Record edge cases, dialect notes and the limits on distressing content 02",
+      "text": "Session 2 Writing a guideline Write a definition with includes and excludes for each category Order decision rules so that every overlap resolves to one label Record edge cases, dialect notes and the limits on distressing content 02 Day 1 Labels are measurements You are here Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -258,7 +258,7 @@
       "n": 28,
       "session": 3,
       "title": "Agreement statistics",
-      "text": "Session 3 Agreement statistics Apply the kappa of AE-201 to each pair of three raters on six categories Compute Krippendorff's alpha from a coincidence matrix Report agreement by category and language with bootstrap intervals 03",
+      "text": "Session 3 Agreement statistics Apply the kappa of AE-201 to each pair of three raters on six categories Compute Krippendorff's alpha from a coincidence matrix Report agreement by category and language with bootstrap intervals 03 Day 1 Labels are measurements You are here Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -339,7 +339,7 @@
       "n": 37,
       "session": 4,
       "title": "Adjudication and revision",
-      "text": "Session 4 Adjudication and revision Adjudicate disagreements with a decision and a reason code Tie every guideline revision to a measured disagreement in a change log Measure whether the revision raised agreement in the next round 04",
+      "text": "Session 4 Adjudication and revision Adjudicate disagreements with a decision and a reason code Tie every guideline revision to a measured disagreement in a change log Measure whether the revision raised agreement in the next round 04 Day 1 Labels are measurements You are here Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -465,7 +465,7 @@
       "n": 4,
       "session": 1,
       "title": "Sampling a golden set",
-      "text": "Session 1 Sampling a golden set Explain why a simple random sample misses rare categories and dialects Stratify on fields known before labelling, with a floor per stratum Weight a stratified sample back to the population 01",
+      "text": "Session 1 Sampling a golden set Explain why a simple random sample misses rare categories and dialects Stratify on fields known before labelling, with a floor per stratum Weight a stratified sample back to the population 01 Day 1 Labels are measurements Day 2 Golden sets and labelling operations You are here Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -555,7 +555,7 @@
       "n": 14,
       "session": 2,
       "title": "Gold questions and review queues",
-      "text": "Session 2 Gold questions and review queues Estimate each rater's gold accuracy with an interval Set a pass rule that needs a minimum number of gold answers Route items to acceptance, adjudication or a restricted queue 02",
+      "text": "Session 2 Gold questions and review queues Estimate each rater's gold accuracy with an interval Set a pass rule that needs a minimum number of gold answers Route items to acceptance, adjudication or a restricted queue 02 Day 1 Labels are measurements Day 2 Golden sets and labelling operations You are here Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -636,7 +636,7 @@
       "n": 23,
       "session": 3,
       "title": "Rater drift and workload",
-      "text": "Session 3 Rater drift and workload Track gold accuracy per rater over time Flag drift against a rater's own baseline, not the team average Check workload and distressing-content time against the guideline 03",
+      "text": "Session 3 Rater drift and workload Track gold accuracy per rater over time Flag drift against a rater's own baseline, not the team average Check workload and distressing-content time against the guideline 03 Day 1 Labels are measurements Day 2 Golden sets and labelling operations You are here Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -717,7 +717,7 @@
       "n": 32,
       "session": 4,
       "title": "Cost and model pre-labels",
-      "text": "Session 4 Cost and model pre-labels Compute cost per accepted label for a labelling design Mask personal data and classify what may leave the organisation before a model call Compare double, audited single and model-assisted labelling on cost and error 04",
+      "text": "Session 4 Cost and model pre-labels Compute cost per accepted label for a labelling design Mask personal data and classify what may leave the organisation before a model call Compare double, audited single and model-assisted labelling on cost and error 04 Day 1 Labels are measurements Day 2 Golden sets and labelling operations You are here Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 4,
       "session": 1,
       "title": "From a profile to owned rules",
-      "text": "Session 1 From a profile to owned rules Read anomalies across four related tables from a profile without help Tell a row defect from a batch defect, and write the rule at the right level Write a rule with an owner, a dimension, a threshold and a business reason 01",
+      "text": "Session 1 From a profile to owned rules Read anomalies across four related tables from a profile without help Tell a row defect from a batch defect, and write the rule at the right level Write a rule with an owner, a dimension, a threshold and a business reason 01 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts You are here Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -933,7 +933,7 @@
       "n": 13,
       "session": 2,
       "title": "Rules with severity, and a schema at read",
-      "text": "Session 2 Rules with severity, and a schema at read Write a rule as a query that returns the failing rows Give each rule a severity: warn, quarantine or block Show that the rules catch each seeded defect and stay quiet on clean data Declare a schema at read and keep the rows that do not fit in a reject table 02",
+      "text": "Session 2 Rules with severity, and a schema at read Write a rule as a query that returns the failing rows Give each rule a severity: warn, quarantine or block Show that the rules catch each seeded defect and stay quiet on clean data Declare a schema at read and keep the rows that do not fit in a reject table 02 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts You are here Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 22,
       "session": 3,
       "title": "Profile monitoring for unknown defects",
-      "text": "Session 3 Profile monitoring for unknown defects Profile every month as numbers per channel and set limits from normal months Read a stability index for a category mix, with its limit set from the baseline Trace each alert to its first day and its cause, and decide what happens to the figures 03",
+      "text": "Session 3 Profile monitoring for unknown defects Profile every month as numbers per channel and set limits from normal months Read a stability index for a category mix, with its limit set from the baseline Trace each alert to its first day and its cause, and decide what happens to the figures 03 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts You are here Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1122,7 +1122,7 @@
       "n": 34,
       "session": 4,
       "title": "A data contract",
-      "text": "Session 4 A data contract Write a contract for a table in the Open Data Contract Standard Compile its quality clauses to SQL checks Tell a breaking schema change from a compatible one 04",
+      "text": "Session 4 A data contract Write a contract for a table in the Open Data Contract Standard Compile its quality clauses to SQL checks Tell a breaking schema change from a compatible one 04 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts You are here Day 4 Pipelines for analysis Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 4,
       "session": 1,
       "title": "From notebook to pipeline",
-      "text": "Session 1 From notebook to pipeline Find the hidden state that makes a notebook give different results Write preparation steps as functions with explicit inputs and outputs Show with a run log and a hash that two runs give the same table 01",
+      "text": "Session 1 From notebook to pipeline Find the hidden state that makes a notebook give different results Write preparation steps as functions with explicit inputs and outputs Show with a run log and a hash that two runs give the same table 01 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1302,7 +1302,7 @@
       "n": 11,
       "session": 2,
       "title": "Gates and late sources",
-      "text": "Session 2 Gates and late sources Quarantine failing rows with the rule that caught them Stop the pipeline on a blocking rule before anything is published Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise Show from a clean checkout that a run passes on clean data and fails on a seeded defect 02",
+      "text": "Session 2 Gates and late sources Quarantine failing rows with the rule that caught them Stop the pipeline on a blocking rule before anything is published Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise Show from a clean checkout that a run passes on clean data and fails on a seeded defect 02 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 21,
       "session": 3,
       "title": "Lineage and a changed figure",
-      "text": "Session 3 Lineage and a changed figure Read run logs and lineage events to list what changed between two runs Attribute a changed figure to each change by recomputing one change at a time Write an incident note with root cause, affected outputs and correction 03",
+      "text": "Session 3 Lineage and a changed figure Read run logs and lineage events to list what changed between two runs Attribute a changed figure to each change by recomputing one change at a time Write an incident note with root cause, affected outputs and correction 03 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1473,7 +1473,7 @@
       "n": 30,
       "session": 4,
       "title": "Handing over prepared data",
-      "text": "Session 4 Handing over prepared data Write the preparation section of a datasheet for a prepared table Report agreement by language variety and the known limits Check every number in the section against the run that produced it 04",
+      "text": "Session 4 Handing over prepared data Write the preparation section of a datasheet for a prepared table Report agreement by language variety and the known limits Check every number in the section against the run that produced it 04 Day 1 Labels are measurements Day 2 Golden sets and labelling… Day 3 Rules, monitors and contracts Day 4 Pipelines for analysis You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

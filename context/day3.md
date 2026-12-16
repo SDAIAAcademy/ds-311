@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Tell a row defect from a batch defect, and write the rule at the right level
 - Write a rule with an owner, a dimension, a threshold and a business reason
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#four-tables] Four tables feed one published rate
 
 *What the consumer protection office prepares every month*
@@ -179,6 +181,8 @@ Profile four source tables in DuckDB without AI help, find the anomalies, and pr
 - Show that the rules catch each seeded defect and stay quiet on clean data
 - Declare a schema at read and keep the rows that do not fit in a reject table
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#rule-as-query] A rule is a query that returns the failing rows
 
 *One shape for every rule*
@@ -293,6 +297,8 @@ Implement the rule set as SQL with thresholds and severities, catch every seeded
 - Profile every month as numbers per channel and set limits from normal months
 - Read a stability index for a category mix, with its limit set from the baseline
 - Trace each alert to its first day and its cause, and decide what happens to the figures
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#rules-pass-september] Every rule passes, and the delivery is still wrong
 
@@ -427,6 +433,8 @@ Profile twelve normal months and the September 2026 delivery per channel, set th
 - Write a contract for a table in the Open Data Contract Standard
 - Compile its quality clauses to SQL checks
 - Tell a breaking schema change from a compatible one
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#producer-consumer] A contract writes down what the consumer relies on
 

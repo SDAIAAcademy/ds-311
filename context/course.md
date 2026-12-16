@@ -121,6 +121,8 @@ uv run jupyter lab
 - Label complaints without a guideline and measure raw agreement with two neighbours
 - Name the category pairs where people disagree and why
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#label-is-a-measurement] A label is a measurement, with a construct and an error
 
 *What a label is*
@@ -233,6 +235,8 @@ Label 40 complaints with only the six category names (AI-off), compare with two 
 - Write a definition with includes and excludes for each category
 - Order decision rules so that every overlap resolves to one label
 - Record edge cases, dialect notes and the limits on distressing content
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#guideline-parts] A guideline is the instrument, written down
 
@@ -357,6 +361,8 @@ Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, 
 - Compute Krippendorff's alpha from a coincidence matrix
 - Report agreement by category and language with bootstrap intervals
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#cohen-kappa] Kappa: the share of possible agreement above chance, once for each pair
 
 *Recap of AE-201, on six categories and three raters*
@@ -471,6 +477,8 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 - Adjudicate disagreements with a decision and a reason code
 - Tie every guideline revision to a measured disagreement in a change log
 - Measure whether the revision raised agreement in the next round
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#majority-is-not-adjudication] A majority of three can be wrong in the same way
 
@@ -619,6 +627,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Stratify on fields known before labelling, with a floor per stratum
 - Weight a stratified sample back to the population
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#what-gold-is-for] Gold questions measure each rater against a known answer
 
 *A golden set*
@@ -728,6 +738,8 @@ Draw a 240-complaint golden set stratified by language variety and pre-label wit
 - Set a pass rule that needs a minimum number of gold answers
 - Route items to acceptance, adjudication or a restricted queue
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#operations-round] Ten days, six raters, eight gold questions each a day
 
 *The operations round*
@@ -835,6 +847,8 @@ Score six raters on the gold questions of a 2,000-item round with Wilson interva
 - Track gold accuracy per rater over time
 - Flag drift against a rater's own baseline, not the team average
 - Check workload and distressing-content time against the guideline
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#drift-versus-steady] The same average can come from two different problems
 
@@ -944,6 +958,8 @@ Track gold accuracy per rater over ten days, flag the rater who drifts against t
 - Compute cost per accepted label for a labelling design
 - Mask personal data and classify what may leave the organisation before a model call
 - Compare double, audited single and model-assisted labelling on cost and error
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#cost-per-accepted-label] Cost per accepted label counts every check, not only the first pass
 
@@ -1109,6 +1125,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Tell a row defect from a batch defect, and write the rule at the right level
 - Write a rule with an owner, a dimension, a threshold and a business reason
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#four-tables] Four tables feed one published rate
 
 *What the consumer protection office prepares every month*
@@ -1235,6 +1253,8 @@ Profile four source tables in DuckDB without AI help, find the anomalies, and pr
 - Show that the rules catch each seeded defect and stay quiet on clean data
 - Declare a schema at read and keep the rows that do not fit in a reject table
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#rule-as-query] A rule is a query that returns the failing rows
 
 *One shape for every rule*
@@ -1349,6 +1369,8 @@ Implement the rule set as SQL with thresholds and severities, catch every seeded
 - Profile every month as numbers per channel and set limits from normal months
 - Read a stability index for a category mix, with its limit set from the baseline
 - Trace each alert to its first day and its cause, and decide what happens to the figures
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#rules-pass-september] Every rule passes, and the delivery is still wrong
 
@@ -1483,6 +1505,8 @@ Profile twelve normal months and the September 2026 delivery per channel, set th
 - Write a contract for a table in the Open Data Contract Standard
 - Compile its quality clauses to SQL checks
 - Tell a breaking schema change from a compatible one
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#producer-consumer] A contract writes down what the consumer relies on
 
@@ -1653,6 +1677,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Write preparation steps as functions with explicit inputs and outputs
 - Show with a run log and a hash that two runs give the same table
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#notebook-twice] The same notebook on the same extract wrote two different tables
 
 *Lab 4.1, the old notebook run twice*
@@ -1745,6 +1771,8 @@ Find four sources of nondeterminism in a preparation notebook, rewrite it as ste
 - Stop the pipeline on a blocking rule before anything is published
 - Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise
 - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#gates-in-pipeline] Two gates stand between the extract and the published table
 
@@ -1863,6 +1891,8 @@ Add the rules to the pipeline so it quarantines bad rows and stops on a blocking
 - Attribute a changed figure to each change by recomputing one change at a time
 - Write an incident note with root cause, affected outputs and correction
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#which-is-right] "Which figure for R04 in August is right: 48.06 or 39.14?"
 
 *A stakeholder asks*
@@ -1974,6 +2004,8 @@ Use the run logs and lineage of two runs to find why August's complaint rate for
 - Write the preparation section of a datasheet for a prepared table
 - Report agreement by language variety and the known limits
 - Check every number in the section against the run that produced it
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#datasheet-why] A datasheet tells the next analyst what was done to the data
 

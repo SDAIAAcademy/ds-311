@@ -211,4 +211,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.2.1 · engine 1.0.6 · built 2026-12-15 · commit c6889fd
+Course version 2027.2.1 · engine 1.1.1 · built 2026-12-15 · commit c6889fd

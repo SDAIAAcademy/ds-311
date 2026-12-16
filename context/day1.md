@@ -104,6 +104,8 @@ uv run jupyter lab
 - Label complaints without a guideline and measure raw agreement with two neighbours
 - Name the category pairs where people disagree and why
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#label-is-a-measurement] A label is a measurement, with a construct and an error
 
 *What a label is*
@@ -216,6 +218,8 @@ Label 40 complaints with only the six category names (AI-off), compare with two 
 - Write a definition with includes and excludes for each category
 - Order decision rules so that every overlap resolves to one label
 - Record edge cases, dialect notes and the limits on distressing content
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#guideline-parts] A guideline is the instrument, written down
 
@@ -340,6 +344,8 @@ Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, 
 - Compute Krippendorff's alpha from a coincidence matrix
 - Report agreement by category and language with bootstrap intervals
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#cohen-kappa] Kappa: the share of possible agreement above chance, once for each pair
 
 *Recap of AE-201, on six categories and three raters*
@@ -454,6 +460,8 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 - Adjudicate disagreements with a decision and a reason code
 - Tie every guideline revision to a measured disagreement in a change log
 - Measure whether the revision raised agreement in the next round
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#majority-is-not-adjudication] A majority of three can be wrong in the same way
 

@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Write preparation steps as functions with explicit inputs and outputs
 - Show with a run log and a hash that two runs give the same table
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#notebook-twice] The same notebook on the same extract wrote two different tables
 
 *Lab 4.1, the old notebook run twice*
@@ -145,6 +147,8 @@ Find four sources of nondeterminism in a preparation notebook, rewrite it as ste
 - Stop the pipeline on a blocking rule before anything is published
 - Decide what a scheduled build does when a source is late: wait, publish with its completeness stated, or revise
 - Show from a clean checkout that a run passes on clean data and fails on a seeded defect
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#gates-in-pipeline] Two gates stand between the extract and the published table
 
@@ -263,6 +267,8 @@ Add the rules to the pipeline so it quarantines bad rows and stops on a blocking
 - Attribute a changed figure to each change by recomputing one change at a time
 - Write an incident note with root cause, affected outputs and correction
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#which-is-right] "Which figure for R04 in August is right: 48.06 or 39.14?"
 
 *A stakeholder asks*
@@ -374,6 +380,8 @@ Use the run logs and lineage of two runs to find why August's complaint rate for
 - Write the preparation section of a datasheet for a prepared table
 - Report agreement by language variety and the known limits
 - Check every number in the section against the run that produced it
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#datasheet-why] A datasheet tells the next analyst what was done to the data
 

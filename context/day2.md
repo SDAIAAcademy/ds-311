@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Stratify on fields known before labelling, with a floor per stratum
 - Weight a stratified sample back to the population
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#what-gold-is-for] Gold questions measure each rater against a known answer
 
 *A golden set*
@@ -162,6 +164,8 @@ Draw a 240-complaint golden set stratified by language variety and pre-label wit
 - Set a pass rule that needs a minimum number of gold answers
 - Route items to acceptance, adjudication or a restricted queue
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#operations-round] Ten days, six raters, eight gold questions each a day
 
 *The operations round*
@@ -269,6 +273,8 @@ Score six raters on the gold questions of a 2,000-item round with Wilson interva
 - Track gold accuracy per rater over time
 - Flag drift against a rater's own baseline, not the team average
 - Check workload and distressing-content time against the guideline
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#drift-versus-steady] The same average can come from two different problems
 
@@ -378,6 +384,8 @@ Track gold accuracy per rater over ten days, flag the rater who drifts against t
 - Compute cost per accepted label for a labelling design
 - Mask personal data and classify what may leave the organisation before a model call
 - Compare double, audited single and model-assisted labelling on cost and error
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#cost-per-accepted-label] Cost per accepted label counts every check, not only the first pass
 
