@@ -24,55 +24,57 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" data-label="Two tables" id="notebook-twice" data-lo="LO5">
-  <div class="kicker">Lab 4.1, the old notebook run twice</div>
-  <h2>The same notebook on the same extract wrote two different tables</h2>
-  <table class="t small">
-    <tr><th>File</th><th>Monday</th><th>Tuesday</th><th></th></tr>
-    <tr class="hl"><td>complaints_prepared.csv</td><td><code>1fdbe892…</code></td><td><code>6796c999…</code></td><td>different</td></tr>
-    <tr class="hl"><td>monthly_rate.csv</td><td><code>001a5f51…</code></td><td><code>56adaf2e…</code></td><td>different</td></tr>
-    <tr><td>category_by_region.csv</td><td><code>1cdc3da2…</code></td><td><code>1cdc3da2…</code></td><td>same, today</td></tr>
+<section class="slide" data-label="Monday, Tuesday" id="notebook-twice" data-lo="LO5">
+  <div class="kicker">The old notebook, run on Monday and on Tuesday</div>
+  <h2>Same notebook, same extract: do we get the same tables?</h2>
+  <p class="small">A <dfn data-term="hash|hashes">hash</dfn> is a short fingerprint of a file: same bytes, same hash.</p>
+  <table class="t small mt-s">
+    <tr><th>File</th><th>Monday</th><th class="frag" data-frag="a">Tuesday</th><th class="frag" data-frag="a"></th></tr>
+    <tr><td>complaints_prepared.csv</td><td><code>1fdbe892…</code></td><td class="frag" data-frag="a"><code>6796c999…</code></td><td class="frag" data-frag="a">different</td></tr>
+    <tr><td>monthly_rate.csv</td><td><code>001a5f51…</code></td><td class="frag" data-frag="a"><code>56adaf2e…</code></td><td class="frag" data-frag="a">different</td></tr>
+    <tr><td>category_by_region.csv</td><td><code>1cdc3da2…</code></td><td class="frag" data-frag="a"><code>1cdc3da2…</code></td><td class="frag" data-frag="a">same, today</td></tr>
   </table>
-  <p class="small mt-s">On Tuesday one cell was re-run after a comment was edited. Nothing else changed.</p>
-  <aside class="notes"><p>Hashes from the Lab 4.1 solution run; yours will differ on the first two files, which is the point. The third is the same only because both runs happened in one Python process: on another machine its column order changes. Ask: which figure would market monitoring have published on Tuesday?</p></aside>
+  <p class="frag small mt-s" data-frag="b">On Tuesday one cell was re-run after a comment was edited. Nothing else changed.</p>
+  <aside class="notes"><p>Monday's hashes show from the start. Ask: the same notebook reads the same extract on Tuesday; how many of the three files match? Press 1: one of three. Press 2: what was different on Tuesday.</p><p>Hashes from the Lab 4.1 solution run; yours will differ on the first two files, which is the point. The third is the same only because both runs happened in one Python process: on another machine its column order changes. Nobody can say from the files which of the two rates market monitoring should publish.</p></aside>
 </section>
 
 <section class="slide" data-label="Four causes" id="four-causes" data-lo="LO5">
-  <div class="kicker">Hidden state</div>
+  <div class="kicker">Why Tuesday differed</div>
   <h2>Four ways a notebook stops being repeatable</h2>
-  <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>The clock</h4><p class="small mb0">A <code>prepared_at</code> column from <code>now()</code>: every run is new bytes.</p></div>
-    <div class="card c-cyan"><h4>State changed in place</h4><p class="small mb0">Population multiplied by 1.01 inside a cell: run it twice, grow twice.</p></div>
-    <div class="card c-purple"><h4>Unseeded randomness</h4><p class="small mb0">A shuffle before keeping the first copy: a different copy each run.</p></div>
-    <div class="card c-coral"><h4>Unordered iteration</h4><p class="small mb0">Columns from a set of strings: the order follows Python's hash seed.</p></div>
+  <p class="small"><dfn>Hidden state</dfn>: anything that changes the result but is not written down as an input.</p>
+  <div class="cols cols-4 gap-s mt-s">
+    <div class="frag card c-teal" data-frag="a"><h4>The clock</h4><p class="small mb0">A <code>prepared_at</code> column from <code>now()</code>: every run is new bytes.</p></div>
+    <div class="frag card c-cyan" data-frag="b"><h4>State changed in place</h4><p class="small mb0">Population multiplied by 1.01 inside a cell: run it twice, grow twice.</p></div>
+    <div class="frag card c-purple" data-frag="c"><h4>Unseeded randomness</h4><p class="small mb0">A shuffle before keeping the first copy: a different copy each run.</p></div>
+    <div class="frag card c-coral" data-frag="d"><h4>Unordered iteration</h4><p class="small mb0">Columns from a set of strings: the order follows Python's hash seed.</p></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> None of the four raises an error; the figure is simply different, and nobody can say which one is right.</div>
-  <aside class="notes"><p>Others to mention: multi-threaded engines returning rows in a different order, reading "the latest file" from a folder, and an unpinned package upgrade. The pipeline's steps avoid all of them: the extract date is a parameter, nothing samples, every output is sorted, and DuckDB runs on one thread.</p></aside>
+  <div class="frag callout warn small mt" data-frag="e"><b>What goes wrong.</b> None of the four raises an error; the figure is simply different, and nobody can say which one is right.</div>
+  <aside class="notes"><p>Read the definition. Ask: what else in a notebook can change between two runs? Take a few answers. Presses 1 to 4: the four causes in this notebook. Press 5: why nobody notices.</p><p>Others to mention: multi-threaded engines returning rows in a different order, reading "the latest file" from a folder, and an unpinned package upgrade. The pipeline's steps avoid all of them: the extract date is a parameter, nothing samples, every output is sorted, and DuckDB runs on one thread.</p></aside>
 </section>
 
 <section class="slide" data-label="Steps" id="steps-explicit" data-lo="LO5">
-  <div class="kicker">pipeline/steps.py</div>
+  <div class="kicker">From cells to steps</div>
   <h2>Each step names its inputs and outputs and returns its counts</h2>
   <div class="flow">
-    <div class="step c-navy"><b>extract</b>four files → tables with a row id</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>gate</b>rules → quarantine or stop</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>clean</b>types, trimmed text</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>dedupe</b>resubmissions within a day</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>enrich</b>merchant, region, days to close</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>publish</b>written last, renamed into place</div>
+    <div class="frag step c-navy" data-frag="a"><b>extract</b>four files → tables with a row id</div>
+    <div class="frag arrow" data-frag="b">→</div>
+    <div class="frag step c-amber" data-frag="b"><b><dfn data-term="gate|gates">gate</dfn></b>a check that can stop the run</div>
+    <div class="frag arrow" data-frag="c">→</div>
+    <div class="frag step c-teal" data-frag="c"><b>clean</b>types, trimmed text</div>
+    <div class="frag arrow" data-frag="c">→</div>
+    <div class="frag step c-cyan" data-frag="c"><b><dfn data-term="dedupe|deduplicate">dedupe</dfn></b>repeats of one complaint removed</div>
+    <div class="frag arrow" data-frag="d">→</div>
+    <div class="frag step c-purple" data-frag="d"><b>enrich</b>merchant, region, days to close</div>
+    <div class="frag arrow" data-frag="e">→</div>
+    <div class="frag step c-coral" data-frag="e"><b>publish</b>written last, renamed into place</div>
   </div>
-  <p class="small mt">Every step returns <code>rows_in</code>, <code>rows_out</code> and its parameters: the run log is made of these.</p>
-  <aside class="notes"><p>Publish writes to a temporary name and renames: a reader never sees a half-written file. The gate sits before anything is typed or joined, so a bad value fails a rule instead of a cast.</p></aside>
+  <p class="frag small mt" data-frag="e">Every step returns <code>rows_in</code>, <code>rows_out</code> and its parameters: the record of the run.</p>
+  <aside class="notes"><p>Press 1: extract. Press 2: the gate. Press 3: clean and dedupe. Press 4: enrich. Press 5: publish, and what every step returns.</p><p>Publish writes to a temporary name and renames: a reader never sees a half-written file. The gate sits before anything is typed or joined, so a bad value fails a rule instead of a cast.</p></aside>
 </section>
 
 <section class="slide" data-label="Run log" id="run-log" data-lo="LO5">
-  <div class="kicker">Lab 4.1, the runner</div>
-  <h2>A run log answers "what made this table?" months later</h2>
+  <div class="kicker">The runner's record</div>
+  <h2>A <dfn data-term="run log|run logs">run log</dfn> answers "what made this table?" months later</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="run_log.json"><code class="language-json">{"run_id": "lab41", "extract_date": "2026-09-05",
  "code_version": "4f8d7d5",
@@ -84,11 +86,11 @@
  "outputs": {"complaints_prepared.csv":
              "26132fbc707b22b3"}}</code></pre>
     <div class="stack">
-      <div class="stat"><div class="big">same bytes</div><div class="lbl">two runs a second apart wrote identical tables</div></div>
-      <div class="card c-teal flat"><h4>Pinned versions</h4><p class="small mb0"><code>uv.lock</code> pins DuckDB 2.0.0; the run log records which one ran.</p></div>
+      <div class="frag stat" data-frag="a"><div class="big">same bytes</div><div class="lbl">two runs a second apart wrote identical tables</div></div>
+      <div class="frag card c-teal flat" data-frag="b"><h4>Pinned versions</h4><p class="small mb0">A <dfn data-term="lock file|lock files">lock file</dfn> fixes the exact version of every package, here DuckDB 2.0.0; the log records which one ran.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The hash 26132fbc707b22b3 is the clean extract's prepared table in the solution run, by both the participants' runner and pipeline/run.py. FN-102 covered lock files and environments; this is the same idea applied to a data product. On Colab, which installs without pins, the version check can fail: let it, and discuss.</p></aside>
+  <aside class="notes"><p>Read the log from the top: when, which code, which packages, what went in, what each step did, what came out. Press 1: two runs, identical tables. Press 2: the lock file.</p><p>The hash 26132fbc707b22b3 is the clean extract's prepared table in the solution run, by both the participants' runner and pipeline/run.py. The line on the slide is all the room needs on lock files; depth is in FN-102. On Colab, which installs without pins, the version check can fail: let it, and discuss.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
@@ -115,87 +117,88 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Gates" id="gates-in-pipeline" data-lo="LO5">
-  <div class="kicker">Gates in the pipeline</div>
+  <div class="kicker">Between the extract and the reader</div>
   <h2>Two gates stand between the extract and the published table</h2>
   <div class="flow">
     <div class="step c-navy"><b>extract</b></div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Gate 1 · rules</b>quarantine rows; stop on a block</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>clean · dedupe · enrich</b></div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Gate 2 · contract</b>stop if the table breaks it</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>publish</b></div>
+    <div class="frag arrow" data-frag="a">→</div>
+    <div class="frag step c-amber" data-frag="a"><b>Gate 1 · rules</b>quarantine rows; stop on a block</div>
+    <div class="frag arrow" data-frag="b">→</div>
+    <div class="frag step c-teal" data-frag="b"><b>clean · dedupe · enrich</b></div>
+    <div class="frag arrow" data-frag="c">→</div>
+    <div class="frag step c-purple" data-frag="c"><b>Gate 2 · contract</b>stop if the table breaks it</div>
+    <div class="frag arrow" data-frag="d">→</div>
+    <div class="frag step c-coral" data-frag="d"><b>publish</b></div>
   </div>
-  <div class="callout tip mt"><b>Exit codes.</b> 0 published; 2 stopped, nothing written to <code>published/</code>, the run log says why.</div>
-  <aside class="notes"><p>Gate 1 is Lab 3.2's rule set; gate 2 is Lab 3.4's contract, now in pipeline/contract.py. A stopped run leaves last month's published table untouched: the report keeps working on the old data instead of showing wrong new data.</p></aside>
+  <div class="frag callout tip mt" data-frag="e"><b>Exit codes.</b> 0 published; 2 stopped, nothing written to <code>published/</code>, the run log says why.</div>
+  <aside class="notes"><p>Press 1: the rules, before anything is joined. Press 2: the work. Press 3: the contract, on the finished table. Press 4: publish. Press 5: how the run reports what happened.</p><p>Gate 1 is Lab 3.2's rule set; gate 2 is Lab 3.4's contract, now in pipeline/contract.py. A stopped run leaves last month's published table untouched: the report keeps working on the old data instead of showing wrong new data.</p></aside>
 </section>
 
-<section class="slide" data-label="Order" id="quarantine-order" data-lo="LO5">
-  <div class="kicker">Lab 4.2, quarantine one rule at a time</div>
-  <h2>Judge every rule before deleting anything</h2>
+<section class="slide" data-label="Two counts" id="quarantine-order" data-lo="LO5">
+  <div class="kicker">One rule, one extract</div>
+  <h2>Why does one rule count 970 orphans, or 150?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">970</div><div class="lbl">orphan actions when each rule deletes before the next runs</div></div>
-    <div class="stat"><div class="big">150</div><div class="lbl">orphan actions when all rules judge the untouched tables</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">970</div><div class="lbl">orphan actions when each rule deletes before the next runs</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">150</div><div class="lbl">orphan actions when all rules judge the untouched tables</div></div>
   </div>
-  <p class="small mt">Deleting a quarantined complaint orphans its actions: a rule run after a delete judges a different table.</p>
-  <aside class="notes"><p>Participants write the quarantine statements for one rule and apply them rule by rule; I01 then counts 970. steps.gate collects every rule's failures first and deletes at the end, so its counts match Lab 3.2. Every quarantined row carries its rule id.</p></aside>
+  <p class="frag small mt" data-frag="b">Deleting a quarantined complaint orphans its actions, so the next rule judges a different table. Judge every rule before deleting anything.</p>
+  <aside class="notes"><p>Press 1: the two counts and the order behind each. Ask: why would deleting first make 820 more orphans? Press 2: the actions of a deleted complaint lose it.</p><p>Participants write the quarantine statements for one rule and apply them rule by rule; I01 then counts 970. steps.gate collects every rule's failures first and deletes at the end, so its counts match Lab 3.2. Every quarantined row carries its rule id.</p></aside>
 </section>
 
-<section class="slide" data-label="Two runs" id="seeded-vs-corrected" data-lo="LO5">
-  <div class="kicker">Lab 4.2, the August batch</div>
-  <h2>Stopped on the halala batch; published once it was corrected</h2>
+<section class="slide" data-label="Three extracts" id="seeded-vs-corrected" data-lo="LO5">
+  <div class="kicker">Three extracts of the same month, one pipeline</div>
+  <h2>What does the pipeline publish from each extract?</h2>
   <table class="t small">
     <tr><th>Extract</th><th>Exit</th><th>Published</th><th>Quarantined</th></tr>
-    <tr class="hl"><td>Seeded, amounts in halalas</td><td class="num">2</td><td>nothing; blocked by A01 and A02</td><td>counted in the run log only</td></tr>
-    <tr><td>Corrected by the vendor (÷ 100)</td><td class="num">0</td><td>29,154 complaints</td><td>915 complaints, 150 actions</td></tr>
-    <tr><td>Clean</td><td class="num">0</td><td>30,000 complaints</td><td>none</td></tr>
+    <tr><td>Seeded, amounts in halalas</td><td class="frag num" data-frag="a">2</td><td class="frag" data-frag="a">nothing; blocked by A01 and A02</td><td class="frag" data-frag="a">counted in the run log only</td></tr>
+    <tr><td>Corrected by the vendor (÷ 100)</td><td class="frag num" data-frag="b">0</td><td class="frag" data-frag="b">29,154 complaints</td><td class="frag" data-frag="b">915 complaints, 150 actions</td></tr>
+    <tr><td>Clean</td><td class="frag num" data-frag="c">0</td><td class="frag" data-frag="c">30,000 complaints</td><td class="frag" data-frag="c">none</td></tr>
   </table>
-  <aside class="notes"><p>The corrected run still quarantines rows (414 without region, 186 unknown region, 170 codes, 85 dates, 60 duplicates, 12 future dates; some rows fail two rules, so 915 rather than 927): each rule stayed under its owner's threshold, so the rest is published. 29,154 counts the 231 resubmissions removed by dedupe.</p></aside>
+  <aside class="notes"><p>The three extracts show from the start. Press 1: nothing from the halala batch, as the gates slide promised. Ask: the vendor corrects the amounts; is the whole extract published now? Press 2: no, 915 complaints still go to quarantine. Press 3: everything from the clean extract.</p><p>The corrected run still quarantines rows (414 without region, 186 unknown region, 170 codes, 85 dates, 60 duplicates, 12 future dates; some rows fail two rules, so 915 rather than 927): each rule stayed under its owner's threshold, so the rest is published. 29,154 counts the 231 resubmissions removed by dedupe.</p></aside>
 </section>
 
-<section class="slide" data-label="Clean checkout" id="clean-checkout" data-lo="LO5">
-  <div class="kicker">Lab 4.2, evidence that it works</div>
-  <h2>Run it from a clean checkout, not from your own folder</h2>
+<section class="slide" data-label="Evidence" id="clean-checkout" data-lo="LO5">
+  <div class="kicker">Evidence that it works</div>
+  <h2>Run it from a <dfn>clean checkout</dfn>, not from your own folder</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><code>git clone</code> into an empty folder, then run there.</li>
-      <li>A forgotten file or a package only you have breaks the clone, not your folder.</li>
-      <li>In the lab, the clone published the <b>same bytes</b> as the working folder, and stopped on the seeded extract.</li>
+      <li class="frag" data-frag="a"><code>git clone</code> into an empty folder, then run there.</li>
+      <li class="frag" data-frag="b">A forgotten file or a package only you have breaks the clone, not your folder.</li>
+      <li class="frag" data-frag="c">In the lab, the clone published the <b>same bytes</b> as the working folder, and stopped on the seeded extract.</li>
+      <li class="frag" data-frag="d"><dfn data-term="continuous integration|CI">Continuous integration</dfn> (CI) does the same on every push.</li>
     </ul>
-    <pre class="code s" data-file="pipeline/ci/pipeline.yml"><code class="language-yaml">- run: uv sync --locked
+    <pre class="frag code s" data-frag="d" data-file="pipeline/ci/pipeline.yml"><code class="language-yaml">- run: uv sync --locked
 - run: uv run run.py --raw ../data/sources_clean ...
 - run: |
     uv run run.py --raw ../data/sources ...
     test $? -eq 2</code></pre>
   </div>
-  <aside class="notes"><p>The CI workflow does on every push what task 3 does by hand: installs the pinned versions, publishes on clean data, expects exit 2 on the seeded extract and checks nothing was published. It lives in pipeline/ci/ as course material; in a pipeline's own repository it goes in .github/workflows/.</p></aside>
+  <aside class="notes"><p>Press 1: what a clean checkout is. Press 2: what it finds. Press 3: the result in the lab. Press 4: the same check, automated.</p><p>The CI workflow does on every push what task 3 does by hand: installs the pinned versions, publishes on clean data, expects exit 2 on the seeded extract and checks nothing was published. It lives in pipeline/ci/ as course material; in a pipeline's own repository it goes in .github/workflows/.</p></aside>
 </section>
 
-<section class="slide" data-label="Late source" id="late-source" data-lo="LO5">
-  <div class="kicker">A source that is late</div>
-  <h2>The 5 September build published August with 260 complaints still to come</h2>
+<section class="slide" data-label="August" id="late-source" data-lo="LO5">
+  <div class="kicker">The build of 5 September</div>
+  <h2>How much of August did the 5 September build hold?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">2,721</div><div class="lbl">August complaints in the extract of 5 September</div></div>
-    <div class="stat"><div class="big">2,981</div><div class="lbl">August complaints by 5 October: 260 more, received 20 to 31 August</div></div>
-    <div class="stat"><div class="big">91%</div><div class="lbl">of August was in the published figure</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">2,981</div><div class="lbl">August complaints by 5 October: 260 more, received 20 to 31 August</div></div>
+    <div class="frag stat" data-frag="b"><div class="big">91%</div><div class="lbl">of August was in the published figure</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes.</div>
-  <aside class="notes"><p>Numbers from data/runs: run A's extract against run B's. Thirty of the late complaints were in R04, which moves its August figure from 48.06 to 52.90 at the same population and code (Lab 4.3). Day 3's monitor saw the same thing from the other side: the call-centre file for September stopped on the 19th. Late data is normal; a figure that does not say it is incomplete is the defect.</p></aside>
+  <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes. This is a <dfn data-term="late source|late sources">late source</dfn>.</div>
+  <aside class="notes"><p>The count of 5 September shows from the start. Ask: how many more August complaints do you expect a month later? Press 1: 260. Press 2: so 91% of August was in the published figure. Press 3: why no gate caught it.</p><p>Numbers from data/runs: run A's extract against run B's. Thirty of the late complaints were in R04, which moves its August figure from 48.06 to 52.90 at the same population and code (Lab 4.3). Day 3's monitor saw the same thing from the other side: the call-centre file for September stopped on the 19th. Late data is normal; a figure that does not say it is incomplete is the defect.</p></aside>
 </section>
 
-<section class="slide" data-label="Wait or state" id="late-choices" data-lo="LO5">
+<section class="slide" data-label="Three choices" id="late-choices" data-lo="LO5">
   <div class="kicker">Decide before the build runs</div>
   <h2>Wait, publish with the completeness stated, or revise later</h2>
   <table class="t small">
     <tr><th>Choice</th><th>When it fits</th><th>What the published figure says</th></tr>
-    <tr><td>Wait</td><td>the figure triggers an action that is hard to undo</td><td>"August: published once the call-centre file is complete"</td></tr>
-    <tr class="hl"><td>Publish, with completeness</td><td>readers can use a provisional figure</td><td>"R04, August: 48.06, provisional: about 91% of the expected complaints"</td></tr>
-    <tr><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 260 late complaints added"</td></tr>
+    <tr class="frag" data-frag="a"><td>Wait</td><td>the figure triggers an action that is hard to undo</td><td>"August: published once the call-centre file is complete"</td></tr>
+    <tr class="frag" data-frag="b"><td>Publish, with completeness</td><td>readers can use a <dfn>provisional</dfn> figure, one marked as likely to change</td><td>"R04, August: 48.06, provisional: about 91% of the expected complaints"</td></tr>
+    <tr class="frag" data-frag="c"><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 260 late complaints added"</td></tr>
   </table>
-  <p class="small mt-s">Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.</p>
-  <aside class="notes"><p>The office's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
+  <p class="frag small mt-s" data-frag="d">Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.</p>
+  <aside class="notes"><p>One choice a press, each with the sentence the reader sees. Press 4: two ways to measure completeness.</p><p>The office's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -227,7 +230,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> Late data is not a defect a rule can see; the published figure must say it is incomplete, and the revision must say what was added.</div>
   </div>
-  <aside class="notes"><p>Answer: B. 19 of 30 days is 63%; 298 rows against a normal 449 is 66%; either way of stating it is fine if the note says which. Waiting is also defensible when the owner's rule says so: ask the room what would make them wait.</p></aside>
+  <aside class="notes"><p>Answer: B. 19 of 30 days is 63%; 298 rows against a normal 449 is 66%; either way of stating it is fine if the note says which. Waiting is also defensible when the owner's rule says so.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
@@ -244,26 +247,26 @@
     <div class="stat"><div class="big">48.06</div><div class="lbl">complaints per 100,000, published in September (run A)</div></div>
     <div class="stat"><div class="big">39.14</div><div class="lbl">the same month, republished in October (run B)</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Answering "the newer one" because it has more data and newer code.</div>
-  <aside class="notes"><p>The deputy minister's office saw an 18.6% fall in one region's figure for a month already closed. Before answering, the analyst needs to know what changed between the runs, and how much each change moved the figure.</p></aside>
+  <div class="frag callout warn small mt" data-frag="a"><b>What goes wrong.</b> Answering "the newer one" because it has more data and newer code.</div>
+  <aside class="notes"><p>Take a vote: 48.06, 39.14, or not enough to say? Write the count on the board; Session 3 returns to it. Press 1: the tempting answer.</p><p>The deputy minister's office saw an 18.6% fall in one region's figure for a month already closed. Before answering, the analyst needs to know what changed between the runs, and how much each change moved the figure.</p></aside>
 </section>
 
 <section class="slide" data-label="What changed" id="what-changed" data-lo="LO6">
-  <div class="kicker">Lab 4.3, run logs and lineage</div>
+  <div class="kicker">Two run logs, side by side</div>
   <h2>Three things changed between the runs</h2>
   <table class="t small">
     <tr><th>What</th><th>Run A, September</th><th>Run B, October</th></tr>
-    <tr><td>Extract rows</td><td class="num">30,240</td><td class="num">30,500</td></tr>
-    <tr><td>Regions table</td><td>2026.1</td><td>2026.2 (R04 population +5.5%)</td></tr>
-    <tr class="hl"><td>Dedupe key</td><td>complaint id</td><td>customer, merchant, day</td></tr>
-    <tr><td>Code</td><td>a41c2e7</td><td>c9d05b3 "dedupe on customer, merchant and day"</td></tr>
+    <tr class="frag" data-frag="a"><td>Extract rows</td><td class="num">30,240</td><td class="num">30,500</td></tr>
+    <tr class="frag" data-frag="b"><td>Regions table</td><td>2026.1</td><td>2026.2 (R04 population +5.5%)</td></tr>
+    <tr class="frag" data-frag="c"><td><dfn data-term="dedupe key|dedupe keys">Dedupe key</dfn>: the fields that make two rows one complaint</td><td>complaint id</td><td>customer, merchant, day</td></tr>
+    <tr class="frag" data-frag="c"><td>Code</td><td>a41c2e7</td><td>c9d05b3 "dedupe on customer, merchant and day"</td></tr>
   </table>
-  <aside class="notes"><p>Everything here is in run_log.json and lineage.jsonl, which follow OpenLineage's shape: one event per job with its inputs, outputs and parameters. The git log names the commit that changed the key. Without these records this would be a week of guessing.</p></aside>
+  <aside class="notes"><p>Press 1: the extract grew by 260 rows. Press 2: the population of R04 changed. Press 3: the dedupe key changed, and the commit that did it.</p><p>Everything here is in run_log.json and lineage.jsonl, which follow OpenLineage's shape: one event per job with its inputs, outputs and parameters. The git log names the commit that changed the key. Without these records this would be a week of guessing.</p></aside>
 </section>
 
 <section class="slide" data-label="Lineage" id="lineage-event" data-lo="LO6">
-  <div class="kicker">Lineage, one event per step and run</div>
-  <h2>A lineage event records which job ran, on what, with which parameters</h2>
+  <div class="kicker">One event per step and run</div>
+  <h2>A <dfn data-term="lineage event|lineage events|lineage">lineage event</dfn> records which job ran, on what, with which parameters</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="run_b/lineage.jsonl, the dedupe step"><code class="language-json">{"eventType": "COMPLETE",
  "eventDate": "2026-10-05",
@@ -278,51 +281,51 @@
  "outputs": [{"name": "complaints_dedupe",
               "facets": {"rows": 28371}}]}</code></pre>
     <ul class="bullets">
-      <li><b>Job</b>: the step. <b>Run</b>: this execution, with its code version and parameters.</li>
-      <li><b>Datasets</b>: what it read and wrote, with row counts.</li>
-      <li>Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.</li>
+      <li class="frag" data-frag="a"><b>Job</b>: the step. <b>Run</b>: this execution, with its code version and parameters.</li>
+      <li class="frag" data-frag="b"><b>Datasets</b>: what it read and wrote, with row counts.</li>
+      <li class="frag" data-frag="c">Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The events follow the OpenLineage object model (job, run, dataset, facets); the facets here are simplified, not the standard facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
+  <aside class="notes"><p>Read the event: the dedupe step of run B. Press 1: job and run. Press 2: the datasets. Press 3: how two runs are compared.</p><p>The events follow the OpenLineage object model (job, run, dataset, facets); the facets here are simplified, not the standard facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
+</section>
+
+<section class="slide" data-label="One at a time" id="one-at-a-time" data-lo="LO6">
+  <div class="kicker">R04 in August, recomputed after each change</div>
+  <h2>Which change caused the fall?</h2>
+  <div class="bars">
+    <div class="row"><span>September run</span><div class="bar c-navy" style="--w:91%"></div><span class="val">48.06</span></div>
+    <div class="row"><span>+ late arrivals</span><div class="frag bar c-teal" data-frag="a" style="--w:100%"></div><span class="frag val" data-frag="a">52.90</span></div>
+    <div class="row"><span>+ new population</span><div class="frag bar c-teal" data-frag="b" style="--w:95%"></div><span class="frag val" data-frag="b">50.15</span></div>
+    <div class="row"><span>+ new dedupe key</span><div class="frag bar c-coral" data-frag="c" style="--w:74%"></div><span class="frag val" data-frag="c">39.14</span></div>
+  </div>
+  <p class="frag small mt" data-frag="d">Giving each change its share is <dfn data-term="attribution">attribution</dfn>. The new key dropped 72 complaints; only 4 were the same complaint sent again.</p>
+  <aside class="notes"><p>The September figure and the three changes show from the start. Ask: which change took the rate down to 39.14? Vote, then add one change a press. Press 1: the late arrivals raise it. Press 2: the new population lowers it a little. Press 3: the new key, a fall of 11.01. Press 4: what the key removed, and the name of the method.</p><p>Figures are per 100,000 residents. The order follows when each change reached the pipeline. The key merges complaints about different products bought from one merchant on one day: a cluster of such complaints arrived in R04 in August. Late arrivals (+30) and the new population are both right.</p></aside>
 </section>
 
 <section class="slide" data-label="Dedupe key" id="dedupe-key" data-lo="LO6">
-  <div class="kicker">Recap of DS-307: what a metric counts</div>
+  <div class="kicker">What counts as one complaint</div>
   <h2>A dedupe key is a claim about what counts as the same complaint</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Exact duplicates</h4><p class="small mb0">The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.</p></div>
-    <div class="card c-coral"><h4>Resubmissions</h4><p class="small mb0">A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>Exact duplicates</h4><p class="small mb0">The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4><dfn data-term="resubmission|resubmissions">Resubmissions</dfn></h4><p class="small mb0">A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.</p></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.</div>
-  <aside class="notes"><p>DS-307 (why reports disagree, anatomy of a metric definition) showed that what a metric counts is part of its definition, and that two definitions give two numbers. Here the definition changed without anyone deciding it: a pipeline parameter. Matching names without a clean key is DS-202's; this course needs only what a changed key does to a published figure. The office's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
+  <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.</div>
+  <aside class="notes"><p>Press 1: the same row written twice. Press 2: the same problem sent twice, under two ids. Press 3: what run B's key did.</p><p>What a metric counts is part of its definition (depth in DS-307). Here the definition changed without anyone deciding it: a pipeline parameter. Matching names without a clean key is DS-202's subject; this course needs only what a changed key does to a published figure. The office's customer key is a hash, never the national ID. Run A deduplicated on complaint id only, so it kept resubmissions; run B's key had no product.</p></aside>
 </section>
 
-<section class="slide" data-label="Attribution" id="one-at-a-time" data-lo="LO6">
-  <div class="kicker">Lab 4.3, one change at a time</div>
-  <h2>The new dedupe key caused the fall</h2>
-  <div class="bars">
-    <div class="row"><span>September run</span><div class="bar c-navy" style="--w:91%"></div><span class="val">48.06</span></div>
-    <div class="row"><span>+ late arrivals</span><div class="bar c-teal" style="--w:100%"></div><span class="val">52.90</span></div>
-    <div class="row"><span>+ new population</span><div class="bar c-teal" style="--w:95%"></div><span class="val">50.15</span></div>
-    <div class="row"><span>+ new dedupe key</span><div class="bar c-coral" style="--w:74%"></div><span class="val">39.14</span></div>
-  </div>
-  <p class="small mt">R04, August, per 100,000 residents. The new key dropped 72 complaints; only 4 were resubmissions.</p>
-  <aside class="notes"><p>The order follows when each change reached the pipeline. The key merges complaints about different products bought from one merchant on one day: a cluster of such complaints arrived in R04 in August. Late arrivals (+30) and the new population are both right.</p></aside>
-</section>
-
-<section class="slide" data-label="Answer" id="corrected-answer" data-lo="LO6">
-  <div class="kicker">Lab 4.3, the decision</div>
-  <h2>Neither: the corrected figure is 49.53</h2>
+<section class="slide" data-label="The answer" id="corrected-answer" data-lo="LO6">
+  <div class="kicker">The decision</div>
+  <h2>What do you tell the stakeholder?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Keep the late arrivals and the 2026.2 population.</li>
-      <li>De-duplicate resubmissions only: same customer, merchant <b>and product</b> within one day.</li>
-      <li>R04: 324 complaints, <b>49.53</b> per 100,000.</li>
-      <li>All 13 regions' October figures were off by more than 1%; R04 by 21%.</li>
+      <li class="frag" data-frag="a">Keep the late arrivals and the 2026.2 population.</li>
+      <li class="frag" data-frag="b">De-duplicate resubmissions only: same customer, merchant <b>and product</b> within one day.</li>
+      <li class="frag" data-frag="c">R04: 324 complaints, <b>49.53</b> per 100,000. Neither figure was right.</li>
+      <li class="frag" data-frag="d">All 13 regions' October figures were off by more than 1%; R04 by 21%.</li>
     </ul>
-    <div class="card c-teal"><h4>The incident note</h4><p class="small mb0">What happened, root cause, other changes, affected outputs, correction, the answer to the stakeholder, prevention.</p></div>
+    <div class="frag card c-teal" data-frag="e"><h4>The <dfn data-term="incident note|incident notes">incident note</dfn></h4><p class="small mb0">What happened, root cause, other changes, affected outputs, correction, the answer to the stakeholder, prevention.</p></div>
   </div>
-  <aside class="notes"><p>The answer to the office: "September's figure missed late arrivals; October's dropped real complaints; the corrected figure is 49.53, republished with a note." The prevention item: a lineage check that warns when a step's parameters change between runs (the stretch of Lab 4.3).</p></aside>
+  <aside class="notes"><p>Go back to the vote on the board. Ask: with the evidence in, do you answer 48.06, 39.14 or neither? Press 1: two are right and stay. Press 2: the key is redone with the product. Press 3: the corrected figure. Press 4: every region was affected. Press 5: the note that records it.</p><p>The answer to the office: "September's figure missed late arrivals; October's dropped real complaints; the corrected figure is 49.53, republished with a note." The prevention item: a lineage check that warns when a step's parameters change between runs (the stretch of Lab 4.3).</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO6">
@@ -349,56 +352,56 @@
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Datasheet" id="datasheet-why" data-lo="LO5">
-  <div class="kicker">Handing over prepared data</div>
-  <h2>A datasheet tells the next analyst what was done to the data</h2>
+  <div class="kicker">For analysts who were not in the room</div>
+  <h2>A <dfn data-term="datasheet|datasheets">datasheet</dfn> tells the next analyst what was done to the data</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Preprocessing</h4><p class="small mb0">Which extract and code; what was removed, by which rule; how duplicates were treated.</p></div>
-    <div class="card c-cyan"><h4>Labelling</h4><p class="small mb0">The guideline version; agreement overall and by language variety; the weakest category.</p></div>
-    <div class="card c-coral"><h4>Known limits</h4><p class="small mb0">What the table cannot support, in plain words.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>Preprocessing</h4><p class="small mb0">Which extract and code; what was removed, by which rule; how duplicates were treated.</p></div>
+    <div class="frag card c-cyan" data-frag="b"><h4>Labelling</h4><p class="small mb0">The guideline version; agreement overall and by language variety; the weakest category.</p></div>
+    <div class="frag card c-coral" data-frag="c"><h4>Known limits</h4><p class="small mb0">What the table cannot support, in plain words.</p></div>
   </div>
-  <aside class="notes"><p>Datasheets for Datasets (Gebru et al.) asks questions in sections; the preparation section covers collection, preprocessing and labelling. The head of market monitoring hands this table to analysts who were not in the room; the datasheet is what they read.</p></aside>
+  <aside class="notes"><p>Press 1: what was done to the rows. Press 2: how the labels were made. Press 3: what not to use the table for.</p><p>Datasheets for Datasets (Gebru et al.) asks questions in sections; the preparation section covers collection, preprocessing and labelling. The head of market monitoring hands this table to analysts who were not in the room; the datasheet is what they read.</p></aside>
 </section>
 
-<section class="slide" data-label="From the log" id="section-from-log" data-lo="LO5">
-  <div class="kicker">Lab 4.4, the preprocessing part</div>
+<section class="slide" data-label="Five numbers" id="section-from-log" data-lo="LO5">
+  <div class="kicker">The preprocessing part</div>
   <h2>Every number comes from the run log</h2>
   <table class="t small">
-    <tr><th>Statement</th><th class="num">Number</th><th>Taken from</th></tr>
-    <tr><td>Complaints in the extract</td><td class="num">30,300</td><td>extract rows_in</td></tr>
-    <tr><td>Set aside in quarantine</td><td class="num">915</td><td>gate rows_in − rows_out</td></tr>
-    <tr><td>Resubmissions removed</td><td class="num">231</td><td>dedupe rows_in − rows_out</td></tr>
-    <tr><td>Published</td><td class="num">29,154</td><td>publish rows_out</td></tr>
-    <tr><td>Contract checks passed</td><td class="num">23</td><td>contract.checks</td></tr>
+    <tr><th>Statement</th><th class="num">Number</th><th class="frag" data-frag="a">Taken from</th></tr>
+    <tr><td>Complaints in the extract</td><td class="num">30,300</td><td class="frag" data-frag="a">extract rows_in</td></tr>
+    <tr><td>Set aside in quarantine</td><td class="num">915</td><td class="frag" data-frag="a">gate rows_in − rows_out</td></tr>
+    <tr><td>Resubmissions removed</td><td class="num">231</td><td class="frag" data-frag="b">dedupe rows_in − rows_out</td></tr>
+    <tr><td>Published</td><td class="num">29,154</td><td class="frag" data-frag="b">publish rows_out</td></tr>
+    <tr><td>Contract checks passed</td><td class="num">23</td><td class="frag" data-frag="b">contract.checks</td></tr>
   </table>
-  <aside class="notes"><p>From the run on the corrected September extract inside Lab 4.4. A typed number goes stale on the next run; a number taken from the log can be regenerated. Task 4 checks every number in the text against the sources mechanically.</p></aside>
+  <aside class="notes"><p>The statements and numbers show from the start. Ask: which step of the run log gives each number? Press 1: the first two. Press 2: the rest.</p><p>From the run on the corrected September extract inside Lab 4.4. A typed number goes stale on the next run; a number taken from the log can be regenerated. Task 4 checks every number in the text against the sources mechanically.</p></aside>
 </section>
 
 <section class="slide" data-label="Labels" id="agreement-in-datasheet" data-lo="LO1">
-  <div class="kicker">Lab 4.4, the labelling part</div>
+  <div class="kicker">The labelling part</div>
   <h2>Report agreement where it is weakest</h2>
   <div class="bars">
     <div class="row"><span>All, round 2</span><div class="bar c-navy" style="--w:79%"></div><span class="val">0.789</span></div>
-    <div class="row"><span>MSA</span><div class="bar c-teal" style="--w:79.5%"></div><span class="val">0.795</span></div>
-    <div class="row"><span>Gulf dialect</span><div class="bar c-teal" style="--w:78.2%"></div><span class="val">0.782</span></div>
-    <div class="row"><span>English</span><div class="bar c-teal" style="--w:79.1%"></div><span class="val">0.791</span></div>
-    <div class="row"><span>Mixed</span><div class="bar c-coral" style="--w:74.3%"></div><span class="val">0.743</span></div>
-    <div class="row"><span>WARRANTY</span><div class="bar c-coral" style="--w:68%"></div><span class="val">0.680</span></div>
+    <div class="frag row" data-frag="a"><span>MSA</span><div class="bar c-teal" style="--w:79.5%"></div><span class="val">0.795</span></div>
+    <div class="frag row" data-frag="a"><span>Gulf dialect</span><div class="bar c-teal" style="--w:78.2%"></div><span class="val">0.782</span></div>
+    <div class="frag row" data-frag="a"><span>English</span><div class="bar c-teal" style="--w:79.1%"></div><span class="val">0.791</span></div>
+    <div class="frag row" data-frag="b"><span>Mixed</span><div class="bar c-coral" style="--w:74.3%"></div><span class="val">0.743</span></div>
+    <div class="frag row" data-frag="b"><span>WARRANTY</span><div class="bar c-coral" style="--w:68%"></div><span class="val">0.680</span></div>
   </div>
-  <p class="small mt">Krippendorff's alpha, pilot round 2 under guideline v1.1. Known limits follow from the lowest bars.</p>
-  <aside class="notes"><p>From data/reference/agreement_r1_r2.csv, the Lab 1.4 result. The limits the section states: mixed text is the weakest variety; WARRANTY is confused with DEFECT; complaints without a region are quarantined, not imputed; merchant ids exist only where the portal had one.</p></aside>
+  <p class="frag small mt" data-frag="c">Krippendorff's alpha, pilot round 2 under guideline v1.1. Known limits follow from the lowest bars.</p>
+  <aside class="notes"><p>The overall figure shows from the start. Press 1: three varieties close to it. Press 2: the two weak spots. Press 3: what to do with them.</p><p>From data/reference/agreement_r1_r2.csv, the Lab 1.4 result. The limits the section states: mixed text is the weakest variety; WARRANTY is confused with DEFECT; complaints without a region are quarantined, not imputed; merchant ids exist only where the portal had one.</p></aside>
 </section>
 
-<section class="slide" data-label="Known limits" id="known-limits" data-lo="LO5">
-  <div class="kicker">Lab 4.4, the known limits</div>
+<section class="slide" data-label="Four limits" id="known-limits" data-lo="LO5">
+  <div class="kicker">What the table is not for</div>
   <h2>A known limit names a use the table cannot support</h2>
   <table class="t small">
     <tr><th>Limit</th><th>So do not</th></tr>
-    <tr><td>Mixed Arabic-English text has the lowest agreement, 0.743</td><td>compare categories across language varieties without intervals</td></tr>
-    <tr><td>WARRANTY is still confused with DEFECT, alpha 0.680</td><td>publish a WARRANTY trend on its own</td></tr>
-    <tr><td>Complaints without a region are quarantined, not imputed</td><td>read a regional rate as a count of all complaints</td></tr>
-    <tr><td>A month's last days may be incomplete on the 5th</td><td>treat a provisional figure as final</td></tr>
+    <tr><td>Mixed Arabic-English text has the lowest agreement, 0.743</td><td class="frag" data-frag="a">compare categories across language varieties without intervals</td></tr>
+    <tr><td>WARRANTY is still confused with DEFECT, alpha 0.680</td><td class="frag" data-frag="b">publish a WARRANTY trend on its own</td></tr>
+    <tr><td>Complaints without a region are quarantined, not imputed</td><td class="frag" data-frag="c">read a regional rate as a count of all complaints</td></tr>
+    <tr><td>A month's last days may be incomplete on the 5th</td><td class="frag" data-frag="d">treat a provisional figure as final</td></tr>
   </table>
-  <aside class="notes"><p>Task 3 of Lab 4.4 asks for at least three known limits. A limit written as "the data may contain errors" helps nobody; a limit written as a use to avoid can be checked by the next analyst. Add the merchant limit from Day 3 if the table covers September: app complaints from 8 September have almost no merchant id.</p></aside>
+  <aside class="notes"><p>The four limits show from the start. Ask, row by row: what should a reader not do with this table? Presses 1 to 4: the use to avoid.</p><p>Task 3 of Lab 4.4 asks for at least three known limits. A limit written as "the data may contain errors" helps nobody; a limit written as a use to avoid can be checked by the next analyst. Add the merchant limit from Day 3 if the table covers September: app complaints from 8 September have almost no merchant id.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO5">
@@ -426,11 +429,11 @@
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Same bytes twice</h4><p class="small mb0">No clock, no unseeded randomness, sorted outputs, pinned versions, a run log.</p></div>
-    <div class="card c-coral"><h4>Gates before publishing</h4><p class="small mb0">Quarantine with a reason, block before anything is written, and say which sources are late.</p></div>
-    <div class="card c-purple"><h4>One change at a time</h4><p class="small mb0">Lineage events say what changed; recomputing says how much; the note says which figure is right.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>Same bytes twice</h4><p class="small mb0">No clock, no unseeded randomness, sorted outputs, pinned versions, a run log.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>Gates before publishing</h4><p class="small mb0">Quarantine with a reason, block before anything is written, and say which sources are late.</p></div>
+    <div class="frag card c-purple" data-frag="c"><h4>One change at a time</h4><p class="small mb0">Lineage events say what changed; recomputing says how much; the note says which figure is right.</p></div>
   </div>
-  <aside class="notes"><p>Tomorrow is the capstone: the whole chain on a new case, a municipality's maintenance requests, with a seeded defect reviewed live.</p></aside>
+  <aside class="notes"><p>One card a press.</p><p>Tomorrow is the capstone: the whole chain on a new case, a municipality's maintenance requests, with a seeded defect reviewed live.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
