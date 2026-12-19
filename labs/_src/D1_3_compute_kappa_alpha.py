@@ -5,14 +5,14 @@
 #
 # Three raters, R1 to R3, labelled the same 300 complaints in the first pilot round with only the
 # category names. You measure how far they agree beyond chance: percent agreement, Cohen's kappa for
-# each pair (AE-201 taught it for two coders and one label; here it is six categories), Krippendorff's alpha from the coincidence matrix, then by category and language variety
-# with bootstrap intervals. This is the agreement report the guideline's revision will cite.
+# each pair (the agreement above chance, as a share of what chance leaves), Krippendorff's alpha from
+# the coincidence matrix, then by category and language variety with bootstrap intervals. This is the agreement report the guideline's revision will cite.
 #
 # **Reference state.** `data/pilot/pilot_round1.csv` (300 complaints, three labels each).
 #
 # **Tasks**
 # - [ ] 1 · Percent agreement, and why it flatters (4')
-# - [ ] 2 · Kappa for each pair of raters, as in AE-201 (6')
+# - [ ] 2 · Kappa for each pair of raters (6')
 # - [ ] 3 · Krippendorff's alpha from the coincidence matrix (7')
 # - [ ] 4 · By category and by variety, with intervals (8')
 # - [ ] ✱ Stretch · Alpha when one rater skipped twenty complaints
@@ -81,9 +81,9 @@ print("by chance:", {k: round(v, 3) for k, v in pair_pe.items()})
 B.check(0.45 < pa_all < 0.65, "all-three agreement is about half")
 
 # %% [markdown]
-# ## 2 · Kappa for each pair of raters, as in AE-201 (6')
+# ## 2 · Kappa for each pair of raters (6')
 #
-# The formula of AE-201, kappa = (p_o − p_e) / (1 − p_e), now over six categories: the chance term sums
+# Cohen's kappa is (p_o − p_e) / (1 − p_e). Over six categories the chance term p_e sums
 # p_a(c) × p_b(c) over every category.
 #
 # ✏️ **Exercise** · Write `kappa(a, b)` from the two functions above. The check compares it with

@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+- Teaching pace: the decks now introduce each term before they use it and reveal ideas one press at a time, with notes that follow the presses. Questions the room is asked are no longer answered by the heading, the breadcrumb or a highlighted row.
+- Added: a course map and a refresher, `course-assumes`, on Day 1; one-line recaps for kappa, the bootstrap, quality dimensions and the standard deviation; the `terms` list in `course.json`.
+- Moved: on Day 4, `dedupe-key` now follows `one-at-a-time`, so that the room finds which change moved the figure before the slide explains why. The sentence on the 40 WARRANTY labels moved from `coincidence-matrix` to `alpha-by-category`.
+- Reworded: Lab 1.3 and the pre-work in `labs/follow_up.md` no longer presume another course. No code, data, figure, answer key or outcome changed.
+
 ## 2027.2.1 (2026-12-15)
 
 - Day 2, session 2: the notes of `gold-accuracy-interval`, the first use of the Wilson interval, now say that DS-309 teaches it and why it suits a proportion (it stays inside 0 to 1 and keeps its coverage with small counts). The interval is used here as a tool; DS-309 is not a prerequisite.

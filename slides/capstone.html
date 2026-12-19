@@ -17,25 +17,25 @@
   <div class="kicker">The capstone case</div>
   <h2>A municipality wants a figure it can defend</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>The requests</h4><p class="small mb0">2,000 maintenance requests in Arabic, Gulf dialect, English and a mix; five categories with three boundaries to decide.</p></div>
-    <div class="card c-cyan"><h4>The tables</h4><p class="small mb0">The request extract, seven districts with populations, contractors and work orders with costs.</p></div>
-    <div class="card c-coral"><h4>The figure</h4><p class="small mb0">Requests per 10,000 residents by district and category, and repair cost per contractor.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>The requests</h4><p class="small mb0">2,000 maintenance requests in Arabic, Gulf dialect, English and a mix; five categories with three boundaries to decide.</p></div>
+    <div class="frag card c-cyan" data-frag="b"><h4>The tables</h4><p class="small mb0">The request extract, seven districts with populations, contractors and work orders with costs.</p></div>
+    <div class="frag card c-coral" data-frag="c"><h4>The figure</h4><p class="small mb0">Requests per 10,000 residents by district and category, and repair cost per contractor.</p></div>
   </div>
-  <p class="small mt">The same chain as the consumer protection office's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.</p>
-  <aside class="notes"><p>The municipality (بلدية) is fictional; the generator is labs/capstone/make_case.py, seed 2027 by default. The boundaries: a water leak that opened a hole in the road (the reference decision is WATER, the cause), lights inside a park, rubbish inside a park. Teams that decided them by place rather than cause can still score full marks if their rule is explicit and their agreement shows it works.</p></aside>
+  <p class="frag small mt" data-frag="d">The same chain as the consumer protection office's: guideline and agreement, rules and a contract, a gated pipeline, an incident note.</p>
+  <aside class="notes"><p>Press 1: the requests to label. Press 2: the tables. Press 3: the figures at stake. Press 4: the same chain as this week.</p><p>The municipality (بلدية) is fictional; the generator is labs/capstone/make_case.py, seed 2027 by default. The boundaries: a water leak that opened a hole in the road (the reference decision is WATER, the cause), lights inside a park, rubbish inside a park. Teams that decided them by place rather than cause can still score full marks if their rule is explicit and their agreement shows it works.</p></aside>
 </section>
 
 <section class="slide" id="hand-in" data-label="What is handed in" data-lo="LO5">
   <div class="kicker">The repository</div>
   <h2>What each repository holds</h2>
   <ul class="bullets">
-    <li>A <b>guideline</b> with a change log tied to measured disagreements, and agreement for two pilot rounds.</li>
-    <li><b>Rules</b> with owners, dimensions, thresholds and severities, and an <b>ODCS contract</b>.</li>
-    <li>A <b>pipeline</b> with a lock file and a CI workflow, run from a clean checkout.</li>
-    <li><b>Two run logs</b>: one passing on clean data, one stopped by a defect the team seeded, with its <b>incident note</b>.</li>
-    <li>A <b>README</b> reporting agreement and rule results from the two runs, and a datasheet section.</li>
+    <li class="frag" data-frag="a">A <b>guideline</b> with a change log tied to measured disagreements, and agreement for two pilot rounds.</li>
+    <li class="frag" data-frag="b"><b>Rules</b> with owners, dimensions, thresholds and severities, and an <b>ODCS contract</b>.</li>
+    <li class="frag" data-frag="c">A <b>pipeline</b> with a lock file and a CI workflow, run from a clean checkout.</li>
+    <li class="frag" data-frag="d"><b>Two run logs</b>: one passing on clean data, one stopped by a defect the team seeded, with its <b>incident note</b>.</li>
+    <li class="frag" data-frag="e">A <b>README</b> reporting agreement and rule results from the two runs, and a datasheet section.</li>
   </ul>
-  <aside class="notes"><p>The brief and a README template are in labs/capstone/README.md. Check before the talks that each README has numbers from runs, not plans: the rubric scores results.</p></aside>
+  <aside class="notes"><p>One item a press, in the order of the four days.</p><p>The brief and a README template are in labs/capstone/README.md. Check before the talks that each README has numbers from runs, not plans: the rubric scores results.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
@@ -56,28 +56,28 @@
   <div class="kicker">Format</div>
   <h2>10 minutes for each team, most of it live</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · Your table · 2'</h4><p class="small mb0">The figure, your agreement by variety, your rules. One slide or the README.</p></div>
-    <div class="card c-coral"><h4>2 · The seeded defect · 6'</h4><p class="small mb0">Clone, run on the assessor's extract, show it stop or quarantine, trace it to its rule and rows.</p></div>
-    <div class="card c-purple"><h4>3 · Questions · 2'</h4><p class="small mb0">Two questions on the guideline and the agreement figures.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>1 · Your table · 2'</h4><p class="small mb0">The figure, your agreement by variety, your rules. One slide or the README.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>2 · The seeded defect · 6'</h4><p class="small mb0">Clone, run on the assessor's extract, show it stop or quarantine, trace it to its rule and rows.</p></div>
+    <div class="frag card c-purple" data-frag="c"><h4>3 · Questions · 2'</h4><p class="small mb0">Two questions on the guideline and the agreement figures.</p></div>
   </div>
-  <div class="callout note mt"><b>Peer feedback.</b> After each talk, everyone writes one strength, one question and one suggestion.</div>
-  <aside class="notes"><p>The seeded defect is one of five: duplicates, district codes, cost units, closed before opened, future dates. Hand the team the extract only when their two minutes end. If their pipeline does not catch it, ask them to find it with a query: tracing still earns part of the incident marks.</p></aside>
+  <div class="frag callout note mt" data-frag="d"><b>Peer feedback.</b> After each talk, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>Presses 1 to 3: the three parts. Press 4: what the audience does.</p><p>The seeded defect is one of five: duplicates, district codes, cost units, closed before opened, future dates. Hand the team the extract only when their two minutes end. If their pipeline does not catch it, ask them to find it with a query: tracing still earns part of the incident marks.</p></aside>
 </section>
 
 <section class="slide" id="seeded-review" data-label="The live review" data-lo="LO6">
   <div class="kicker">The live review</div>
   <h2>What the assessor looks for in six minutes</h2>
   <div class="flow">
-    <div class="step c-navy"><b>1 · Clean clone</b>no local files</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>2 · Run</b>on the seeded extract</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Stop or set aside</b>by which rule, how many rows</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>4 · Trace</b>rows, cause, affected outputs</div>
+    <div class="frag step c-navy" data-frag="a"><b>1 · Clean clone</b>no local files</div>
+    <div class="frag arrow" data-frag="b">→</div>
+    <div class="frag step c-amber" data-frag="b"><b>2 · Run</b>on the seeded extract</div>
+    <div class="frag arrow" data-frag="c">→</div>
+    <div class="frag step c-coral" data-frag="c"><b>3 · Stop or set aside</b>by which rule, how many rows</div>
+    <div class="frag arrow" data-frag="d">→</div>
+    <div class="frag step c-teal" data-frag="d"><b>4 · Trace</b>rows, cause, affected outputs</div>
   </div>
-  <div class="callout tip mt"><b>The question to answer.</b> "Which figure would have been wrong, and by how much?"</div>
-  <aside class="notes"><p>The cost-units defect is the hardest: only February's orders of one contractor are in halalas, and a row rule on a maximum cost may miss the small ones, as A01 did in the course case. Teams with a batch-level rule catch it in full. Record which rule caught the defect, or that none did, on the scoring sheet.</p></aside>
+  <div class="frag callout tip mt" data-frag="e"><b>The question to answer.</b> "Which figure would have been wrong, and by how much?"</div>
+  <aside class="notes"><p>Presses 1 to 4: what the assessor watches. Press 5: the question each team must answer.</p><p>The cost-units defect is the hardest: only February's orders of one contractor are in halalas, and a row rule on a maximum cost may miss the small ones, as A01 did in the course case. Teams with a batch-level rule catch it in full. Record which rule caught the defect, or that none did, on the scoring sheet.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -129,12 +129,12 @@
   <div class="kicker">After the course</div>
   <h2>Keep going</h2>
   <ul class="bullets">
-    <li><b>The follow-up task:</b> apply one rule set and a contract to a table from your own work within four weeks, and send the run logs (labs/follow_up.md).</li>
-    <li><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today.</li>
-    <li><b>DS-306:</b> measuring the labels a model makes against a gold set, the step after this week's.</li>
-    <li><b>AE-306:</b> contracts, orchestration and quality tests at platform scale.</li>
+    <li class="frag" data-frag="a"><b>The follow-up task:</b> apply one rule set and a contract to a table from your own work within four weeks, and send the run logs (labs/follow_up.md).</li>
+    <li class="frag" data-frag="b"><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today.</li>
+    <li class="frag" data-frag="c"><b>DS-306:</b> measuring the labels a model makes against a gold set, the step after this week's.</li>
+    <li class="frag" data-frag="d"><b>AE-306:</b> contracts, orchestration and quality tests at platform scale.</li>
   </ul>
-  <aside class="notes"><p>The follow-up is tracked: collect the run logs four weeks after the course. DS-306 picks up model-made labels, which this course left out on purpose; AE-306 is for those who will run pipelines for many teams rather than one table.</p></aside>
+  <aside class="notes"><p>Press 1: the tracked task. Press 2: the project. Presses 3 and 4: two courses that continue from here.</p><p>The follow-up is tracked: collect the run logs four weeks after the course. DS-306 picks up model-made labels, which this course left out on purpose; AE-306 is for those who will run pipelines for many teams rather than one table.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">
