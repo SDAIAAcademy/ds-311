@@ -28,35 +28,37 @@
   <div class="kicker">What the consumer protection office prepares every month</div>
   <h2>Four tables feed one published rate</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Complaints</h4><p class="small mb0">The portal extract of 5 September: 30,300 rows, one per complaint, with its category from the labels.</p></div>
-    <div class="card c-cyan"><h4>Merchants</h4><p class="small mb0">The registry: 153 rows, Arabic and English names, a commercial registration number.</p></div>
-    <div class="card c-purple"><h4>Regions</h4><p class="small mb0">Thirteen regions with their populations: the denominator of the rate.</p></div>
-    <div class="card c-coral"><h4>Case actions</h4><p class="small mb0">30,148 actions taken by officers: warnings, referrals, refunds.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>Complaints</h4><p class="small mb0">The portal extract of 5 September: 30,300 rows, one per complaint, with its label.</p></div>
+    <div class="frag card c-cyan" data-frag="b"><h4>Merchants</h4><p class="small mb0">The registry: 153 rows, with a commercial registration (CR) number.</p></div>
+    <div class="frag card c-purple" data-frag="c"><h4>Regions</h4><p class="small mb0">Thirteen regions with their populations: the denominator of the rate.</p></div>
+    <div class="frag card c-coral" data-frag="d"><h4>Case actions</h4><p class="small mb0">30,148 actions taken by officers: warnings, referrals, refunds.</p></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Each table can be correct on its own and the join still wrong: a missing region drops a complaint from the rate silently.</div>
-  <aside class="notes"><p>The extract is synthetic and seeded with nine kinds of defect. Participants do not see the list of defects until Lab 3.2: in Lab 3.1 they find them from the profile. The figure at stake: complaints per 100,000 residents, by region and month.</p></aside>
+  <div class="frag callout warn small mt" data-frag="e"><b>What goes wrong.</b> Each table can be correct on its own and the join still wrong: a missing region drops a complaint from the rate silently.</div>
+  <aside class="notes"><p>One table a press, then Press 5: what no single table can show.</p><p>The extract is synthetic and seeded with nine kinds of defect. A seeded defect is one planted on purpose. Participants do not see the list until Lab 3.2: in Lab 3.1 they find them from the profile. The figure at stake: complaints per 100,000 residents, by region and month.</p></aside>
 </section>
 
-<section class="slide" data-label="Recall" id="six-dimensions" data-lo="LO4">
-  <div class="kicker">Recall from DS-202 and DS-203</div>
-  <h2>You can profile a table and write a check per dimension; today each check gets an owner</h2>
-  <table class="t small">
-    <tr><th>Dimension</th><th>The question</th><th>In the office's extract</th></tr>
-    <tr><td>Completeness</td><td>Is the value there?</td><td>Region empty on 414 complaints</td></tr>
-    <tr><td>Uniqueness</td><td>Is each thing recorded once?</td><td>60 complaint ids appear twice</td></tr>
-    <tr><td>Validity</td><td>Is the value allowed?</td><td>Category "defect" and "C7"; region R99</td></tr>
-    <tr><td>Consistency</td><td>Do related values agree?</td><td>85 closed before they were received</td></tr>
-    <tr><td>Accuracy</td><td>Is the value true?</td><td>Amounts of SAR 694,783</td></tr>
-    <tr><td>Timeliness</td><td>Is it recent enough?</td><td>Newest complaint against the extract date</td></tr>
+<section class="slide" data-label="Six questions" id="six-dimensions" data-lo="LO4">
+  <div class="kicker">Before writing any rule</div>
+  <h2>Six questions to ask of any column</h2>
+  <div class="callout recap small"><b>Recap.</b> A <dfn data-term="quality dimension|quality dimensions|dimension|dimensions">quality dimension</dfn> names one way data can be wrong.</div>
+  <table class="t small mt-s">
+    <tr><th>Dimension</th><th>The question</th><th class="frag" data-frag="a">In the office's extract</th></tr>
+    <tr><td>Completeness</td><td>Is the value there?</td><td class="frag" data-frag="a">Region empty on 414 complaints</td></tr>
+    <tr><td>Uniqueness</td><td>Is each thing recorded once?</td><td class="frag" data-frag="a">60 complaint ids appear twice</td></tr>
+    <tr><td>Validity</td><td>Is the value allowed?</td><td class="frag" data-frag="a">Category "defect" and "C7"; region R99</td></tr>
+    <tr><td>Consistency</td><td>Do related values agree?</td><td class="frag" data-frag="b">85 closed before they were received</td></tr>
+    <tr><td>Accuracy</td><td>Is the value true?</td><td class="frag" data-frag="b">Amounts of SAR 694,783</td></tr>
+    <tr><td>Timeliness</td><td>Is it recent enough?</td><td class="frag" data-frag="b">Newest complaint against the extract date</td></tr>
   </table>
-  <p class="small mt-s"><b>New today:</b> owners, thresholds and severities; defects in a batch, not a row; rules that run every month.</p>
-  <aside class="notes"><p>This is the only recap slide. The six are the dimensions named in the NDMO Data Management and Personal Data Protection Standards' Data Quality domain. DS-203 profiled one table to understand it; DS-202 wrote checks from a data dictionary, checked fields and sources against each other, matched names without a clean key and built golden records. Do not reteach any of it: if someone has not met cross-field checks or matching, point them to DS-202. Accuracy is the hardest dimension: it needs a reference outside the table.</p></aside>
+  <p class="frag small mt-s" data-frag="c"><b>New today:</b> an owner for each rule, defects in a batch and not a row, and rules that run every month.</p>
+  <aside class="notes"><p>Read the recap line and the six questions. Press 1: three examples in the office's extract. Press 2: three more. Press 3: what today adds.</p><p>The six are the dimensions named in the NDMO Data Management and Personal Data Protection Standards' Data Quality domain. The table is all the room needs; depth on checks from a data dictionary, cross-field checks and matching names is in DS-202, and on exploring one table in DS-203. Accuracy is the hardest dimension: it needs a reference outside the table.</p></aside>
 </section>
 
 <section class="slide" data-label="Load as text" id="profile-as-text" data-lo="LO4">
-  <div class="kicker">Lab 3.1, before any rule</div>
-  <h2>Profile all four tables as they arrived, loaded as text</h2>
-  <div class="cols cols-2">
+  <div class="kicker">A first look</div>
+  <h2>Summarise every column, loaded as text</h2>
+  <p class="small">A <dfn data-term="profile|profiles|profiled">profile</dfn> is one row of facts per column: empty, distinct, smallest, largest, most common.</p>
+  <div class="cols cols-2 mt-s">
     <pre class="code s" data-file="profile(table)"><code class="language-sql">SELECT count(*) FILTER (WHERE c IS NULL
                          OR trim(c) = '') AS empty,
        count(DISTINCT c)  AS distinct_values,
@@ -65,44 +67,45 @@
        max(TRY_CAST(c AS DOUBLE))
 FROM complaints</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Why text</h4><p class="small mb0">A typed load turns "warranty" or "2027-06-25" into an error or a NULL before anyone sees it.</p></div>
-      <div class="card c-coral flat"><h4>Across tables</h4><p class="small mb0">An orphan action or a region missing from the regions table shows only when two profiles are read together.</p></div>
+      <div class="frag card c-teal flat" data-frag="a"><h4>Why text</h4><p class="small mb0">A typed load turns "warranty" or "2027-06-25" into an error or an empty value before anyone sees it.</p></div>
+      <div class="frag card c-coral flat" data-frag="b"><h4>Across tables</h4><p class="small mb0">An <dfn data-term="orphan|orphans">orphan</dfn> action, one whose complaint is missing, shows only when two profiles are read together.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Lab 3.1 is AI-off: reading a profile is the skill. DuckDB reads the gzip CSVs directly; all_varchar keeps every value as written. The profile is one row per column: empty, distinct, min, max, most common, and numeric min and max where the cast works. Session 2 shows the other way, a schema declared at read with a reject table. Ask: which column would you look at first, and why?</p></aside>
+  <aside class="notes"><p>Read the definition, then the query. Press 1: why nothing is typed yet. Press 2: why all four tables.</p><p>Lab 3.1 is AI-off: reading a profile is the skill. DuckDB reads the gzip CSVs directly; all_varchar keeps every value as written. The profile is one row per column: empty, distinct, min, max, most common, and numeric min and max where the cast works. Session 2 shows the other way, a schema declared at read with a reject table.</p></aside>
 </section>
 
 <section class="slide" data-label="What it shows" id="profile-findings" data-lo="LO4">
-  <div class="kicker">Lab 3.1, read from the profile</div>
+  <div class="kicker">Read from the profile</div>
   <h2>The profile points at the anomalies; one query confirms each</h2>
   <table class="t small">
     <tr><th>What the profile shows</th><th>Confirmed by</th><th class="num">Rows</th></tr>
-    <tr><td>30,300 rows, 30,240 distinct ids</td><td>count minus count distinct</td><td class="num">60</td></tr>
-    <tr><td>13 category codes for six categories</td><td>codes outside the six</td><td class="num">170</td></tr>
-    <tr><td>Maximum amount SAR 694,783</td><td>amounts above SAR 50,000</td><td class="num">619</td></tr>
-    <tr><td>Latest received date 2027-06-25</td><td>after the extract date</td><td class="num">12</td></tr>
-    <tr><td>14 region codes for 13 regions; 414 empty</td><td>not in the regions table</td><td class="num">600</td></tr>
-    <tr><td>Actions for 22,676 complaint ids</td><td>action without a complaint</td><td class="num">150</td></tr>
+    <tr><td>30,300 rows, 30,240 distinct ids</td><td class="frag" data-frag="a">count minus count distinct</td><td class="frag num" data-frag="a">60</td></tr>
+    <tr><td>13 category codes for six categories</td><td class="frag" data-frag="a">codes outside the six</td><td class="frag num" data-frag="a">170</td></tr>
+    <tr><td>Maximum amount SAR 694,783</td><td class="frag" data-frag="b">amounts above SAR 50,000</td><td class="frag num" data-frag="b">619</td></tr>
+    <tr><td>Latest received date 2027-06-25</td><td class="frag" data-frag="b">after the extract date</td><td class="frag num" data-frag="b">12</td></tr>
+    <tr><td>14 region codes for 13 regions; 414 empty</td><td class="frag" data-frag="c">not in the regions table</td><td class="frag num" data-frag="c">600</td></tr>
+    <tr><td>Actions for 22,676 complaint ids</td><td class="frag" data-frag="c">action without a complaint</td><td class="frag num" data-frag="c">150</td></tr>
   </table>
-  <aside class="notes"><p>All counts from the Lab 3.1 solution run. The category codes include lower-case variants ("defect", "price", "ad", "warranty") and a legacy code from the old portal. The registry has 153 rows for 150 registration numbers: three merchants registered twice.</p></aside>
+  <aside class="notes"><p>The left column is what the profile prints. Ask, two rows at a time: what query would confirm it? Presses 1 to 3: the query and the number of rows.</p><p>All counts from the Lab 3.1 solution run. The category codes include lower-case variants ("defect", "price", "ad", "warranty") and a legacy code from the old portal. The registry has 153 rows for 150 registration numbers: three merchants registered twice.</p></aside>
 </section>
 
-<section class="slide" data-label="Batch error" id="halala-batch" data-lo="LO4">
-  <div class="kicker">The anomaly the maximum hides</div>
-  <h2>August's app batch arrived in halalas</h2>
+<section class="slide" data-label="August" id="halala-batch" data-lo="LO4">
+  <div class="kicker">Median amount, by month and channel</div>
+  <h2>What happened to the app's amounts in August?</h2>
   <div class="bars">
+    <div class="row"><span>Web, August</span><div class="bar c-teal" style="--w:1%"></div><span class="val">SAR 530</span></div>
     <div class="row"><span>App, June</span><div class="bar c-teal" style="--w:1%"></div><span class="val">SAR 545</span></div>
     <div class="row"><span>App, July</span><div class="bar c-teal" style="--w:1.3%"></div><span class="val">SAR 694</span></div>
-    <div class="row"><span>App, August</span><div class="bar c-coral" style="--w:100%"></div><span class="val">SAR 54,706</span></div>
-    <div class="row"><span>Web, August</span><div class="bar c-teal" style="--w:1%"></div><span class="val">SAR 530</span></div>
+    <div class="row"><span>App, August</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">SAR 54,706</span></div>
   </div>
-  <p class="small mt">Median amount by month and channel. Multiplied by 100, only 619 of the 1,195 amounts pass SAR 50,000.</p>
-  <aside class="notes"><p>The app vendor changed its export in August and sent amounts in halalas. A row-level rule on the maximum sees only the larger amounts; the batch moved as a whole. This is why Lab 3.2 has a second accuracy rule on the monthly median by channel. Ask: what would the August refund figures have shown?</p></aside>
+  <p class="small mt frag" data-frag="b">The new app export sent halalas, 100 to a riyal. A <dfn data-term="batch defect|batch defects">batch defect</dfn> moves every row; a limit on one row sees only some.</p>
+  <p class="small mt-s frag" data-frag="c">Only 619 of the 1,195 amounts pass SAR 50,000.</p>
+  <aside class="notes"><p>Three medians show from the start. Press 1: the app in August. Ask: what could multiply a median by about a hundred? Press 2: the unit. Press 3: how many rows a limit of SAR 50,000 would catch.</p><p>The app vendor changed its export in August. A row-level rule on the maximum sees only the larger amounts; the batch moved as a whole. This is why Lab 3.2 has a second accuracy rule on the monthly median by channel. August's refund figures would have been wrong for every app complaint.</p></aside>
 </section>
 
-<section class="slide" data-label="A rule" id="rule-anatomy" data-lo="LO4">
+<section class="slide" data-label="One rule" id="rule-anatomy" data-lo="LO4">
   <div class="kicker">What a rule must state</div>
-  <h2>A rule names its owner, dimension, attributes and threshold</h2>
+  <h2>A rule says who owns it, what it checks and how much failure is accepted</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="pipeline/rules.py"><code class="language-python">dict(id="C01", dimension="completeness",
      owner="Head of market monitoring",
@@ -114,12 +117,12 @@ FROM complaints</code></pre>
      sql="SELECT rid FROM complaints WHERE "
          "region_code IS NULL OR trim(region_code) = ''")</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Owner</h4><p class="small mb0">Who accepts the threshold and answers when the rule fires.</p></div>
-      <div class="card c-cyan flat"><h4>Business description</h4><p class="small mb0">Why the figure needs it, in the user's words.</p></div>
-      <div class="card c-purple flat"><h4>Threshold</h4><p class="small mb0">The share of failing rows the owner accepts.</p></div>
+      <div class="frag card c-teal flat" data-frag="a"><h4>Owner</h4><p class="small mb0">Who accepts the limit and answers when the rule fires.</p></div>
+      <div class="frag card c-cyan flat" data-frag="b"><h4>Business description</h4><p class="small mb0">Why the figure needs it, in the user's words.</p></div>
+      <div class="frag card c-purple flat" data-frag="c"><h4><dfn data-term="threshold|thresholds">Threshold</dfn></h4><p class="small mb0">The share of failing rows the owner accepts.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. The office's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
+  <aside class="notes"><p>Read the rule as a sentence. Press 1: the owner. Press 2: the reason. Press 3: the threshold, here 3%.</p><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. The office's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -154,59 +157,60 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
   AND TRY_CAST(closed_date AS DATE)
     &lt; TRY_CAST(received_date AS DATE)</code></pre>
     <ul class="bullets">
-      <li>The same query <b>counts</b> failures, <b>lists</b> them and <b>moves</b> them to quarantine.</li>
-      <li>Every table gets a row id, <code>rid</code>, so a failing row can be named.</li>
-      <li>Rules run on text: a bad value fails the rule, not the load.</li>
+      <li class="frag" data-frag="a">The same query <b>counts</b> failures, <b>lists</b> them and <b>sets</b> them aside.</li>
+      <li class="frag" data-frag="b">Every table gets a row id, <code>rid</code>, so a failing row can be named.</li>
+      <li class="frag" data-frag="c">Rules run on text: a bad value fails the rule, not the load.</li>
     </ul>
   </div>
-  <aside class="notes"><p>K01 is the participants' first exercise in Lab 3.2. TRY_CAST returns NULL instead of an error, so a malformed date does not stop the rule run; V03 catches malformed or future received dates separately.</p></aside>
+  <aside class="notes"><p>Read the query: complaints closed before they were received. Presses 1 to 3: what the one shape gives you.</p><p>K01 is the participants' first exercise in Lab 3.2. TRY_CAST returns NULL instead of an error, so a malformed date does not stop the rule run; V03 catches malformed or future received dates separately.</p></aside>
 </section>
 
-<section class="slide" data-label="Severity" id="severity-ladder" data-lo="LO4">
-  <div class="kicker">What happens when a rule fails</div>
-  <h2>Warn, quarantine or block</h2>
+<section class="slide" data-label="Three answers" id="severity-ladder" data-lo="LO4">
+  <div class="kicker">One failing rule</div>
+  <h2>What should happen when a rule fails?</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Warn</b>log it; the run goes on</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Quarantine</b>set the failing rows aside with the rule id; stop above the threshold</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Block</b>stop before anything is published</div>
+    <div class="frag step c-teal" data-frag="a"><b>Warn</b>log it; the run goes on</div>
+    <div class="frag arrow" data-frag="b">→</div>
+    <div class="frag step c-amber" data-frag="b"><b><dfn data-term="quarantine|quarantined|quarantines">Quarantine</dfn></b>set the failing rows aside with the rule id; stop above the threshold</div>
+    <div class="frag arrow" data-frag="c">→</div>
+    <div class="frag step c-coral" data-frag="c"><b>Block</b>stop before anything is published</div>
   </div>
-  <div class="callout tip mt"><b>Choosing.</b> Quarantine when the remaining rows are still right; block when the error could be in rows that look fine.</div>
-  <aside class="notes"><p>A missing region affects only that row: quarantine it and publish the rest. A unit error in a batch may affect rows the rule cannot see: block. The threshold on a quarantine rule protects against quarantining so many rows that the published figure becomes unrepresentative.</p></aside>
+  <div class="frag callout tip mt" data-frag="d"><b>The rule's <dfn data-term="severity|severities">severity</dfn>.</b> Quarantine when the remaining rows are still right; block when the error could be in rows that look fine.</div>
+  <aside class="notes"><p>Presses 1 to 3: the three answers, from mild to strict. Ask: which one fits August's halala batch? Press 4: how to choose. A unit error in a batch may affect rows the rule cannot see, so it blocks.</p><p>A missing value affects only its own row: set it aside and publish the rest. The threshold on a quarantine rule protects against setting aside so many rows that the published figure becomes unrepresentative.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="rule-results" data-lo="LO4">
-  <div class="kicker">Lab 3.2, the seeded extract</div>
-  <h2>Two accuracy rules stop the run; the rest quarantine or log</h2>
+  <div class="kicker">Seven of the eleven rules, on the September extract</div>
+  <h2>Which rules stop the run?</h2>
   <table class="t small">
-    <tr><th>Rule</th><th>Dimension</th><th>Owner</th><th class="num">Failing</th><th class="num">Threshold</th><th>Action</th></tr>
-    <tr><td>U01 one row per id</td><td>uniqueness</td><td>Data engineer</td><td class="num">60</td><td class="num">0.5%</td><td>quarantined</td></tr>
-    <tr><td>C01 region present</td><td>completeness</td><td>Market monitoring</td><td class="num">414</td><td class="num">3%</td><td>quarantined</td></tr>
-    <tr><td>V02 category valid</td><td>validity</td><td>Labelling lead</td><td class="num">170</td><td class="num">1%</td><td>quarantined</td></tr>
-    <tr><td>K01 closed after received</td><td>consistency</td><td>Data engineer</td><td class="num">85</td><td class="num">0.5%</td><td>quarantined</td></tr>
-    <tr class="hl"><td>A01 amount ≤ SAR 50,000</td><td>accuracy</td><td>Market monitoring</td><td class="num">619</td><td class="num">0.1%</td><td>stop</td></tr>
-    <tr class="hl"><td>A02 monthly median by channel</td><td>accuracy</td><td>Market monitoring</td><td class="num">1,195</td><td class="num">0.1%</td><td>stop</td></tr>
-    <tr><td>U02 one entry per CR number</td><td>uniqueness</td><td>Data engineer</td><td class="num">3</td><td class="num">0</td><td>logged</td></tr>
+    <tr><th>Rule</th><th>Dimension</th><th>Owner</th><th class="num">Failing</th><th class="num">Threshold</th><th class="frag" data-frag="a">Action</th></tr>
+    <tr><td>U01 one row per id</td><td>uniqueness</td><td>Data engineer</td><td class="num">60</td><td class="num">0.5%</td><td class="frag" data-frag="a">quarantined</td></tr>
+    <tr><td>C01 region present</td><td>completeness</td><td>Market monitoring</td><td class="num">414</td><td class="num">3%</td><td class="frag" data-frag="a">quarantined</td></tr>
+    <tr><td>V02 category valid</td><td>validity</td><td>Labelling lead</td><td class="num">170</td><td class="num">1%</td><td class="frag" data-frag="a">quarantined</td></tr>
+    <tr><td>K01 closed after received</td><td>consistency</td><td>Data engineer</td><td class="num">85</td><td class="num">0.5%</td><td class="frag" data-frag="a">quarantined</td></tr>
+    <tr><td>A01 amount up to SAR 50,000</td><td>accuracy</td><td>Market monitoring</td><td class="num">619</td><td class="num">0.1%</td><td class="frag" data-frag="a">stop</td></tr>
+    <tr><td>A02 monthly median by channel</td><td>accuracy</td><td>Market monitoring</td><td class="num">1,195</td><td class="num">0.1%</td><td class="frag" data-frag="a">stop</td></tr>
+    <tr><td>U02 one entry per CR number</td><td>uniqueness</td><td>Data engineer</td><td class="num">3</td><td class="num">0</td><td class="frag" data-frag="a">logged</td></tr>
   </table>
-  <aside class="notes"><p>Seven of the eleven rules shown; V01 (186, region not in the table), V03 (12, future dates), I01 (150, orphan actions) and T01 (0, timeliness) are in the lab's table. U02 is a warning: duplicated registry entries do not change the complaint rate, so the data engineer logs them and the registry team fixes them.</p></aside>
+  <aside class="notes"><p>Failing rows and thresholds show from the start; the extract has 30,300 complaints. Ask: which of these rules stop the run? Give the room a minute with the thresholds. Press 1: the two accuracy rules; the rest set rows aside or log them.</p><p>V01 (186, region not in the table), V03 (12, future dates), I01 (150, orphan actions) and T01 (0, timeliness) are in the lab's table. U02 is a warning: duplicated registry entries do not change the complaint rate, so the data engineer logs them and the registry team fixes them.</p></aside>
 </section>
 
 <section class="slide" data-label="Both ways" id="judge-both-ways" data-lo="LO4">
   <div class="kicker">How a rule set is judged</div>
-  <h2>Catch every seeded defect, and stay quiet on clean data</h2>
+  <h2>Catch every planted defect, and stay quiet on clean data</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>On the seeded extract</h4><p class="small mb0">Eight listed defects, each caught in full by the rule meant for it: 60 duplicates, 600 regions, 170 codes, 85 dates out of order, 1,195 halala amounts, 12 future dates, 150 orphan actions, 3 registry duplicates.</p></div>
-    <div class="card c-coral"><h4>On the clean extract</h4><p class="small mb0">The same eleven rules on the same month without defects: no rule fails a single row.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>On the extract with defects</h4><p class="small mb0">Eight <dfn data-term="seeded defect|seeded defects">seeded defects</dfn>, planted on purpose: each one caught in full by the rule meant for it.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>On the clean extract</h4><p class="small mb0">The same eleven rules on the same month without defects: no row fails.</p></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A rule that fires on good data trains people to ignore it, and then to switch it off.</div>
-  <aside class="notes"><p>The trainer's list of seeded defects is in data/reference/seeded_defects.json. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. The pipeline's dedupe step removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.</p></aside>
+  <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> A rule that fires on good data trains people to ignore it, and then to switch it off.</div>
+  <aside class="notes"><p>Press 1: the defects we know are there. Press 2: the test people forget. Press 3: what a noisy rule does to its readers.</p><p>The eight: 60 duplicates, 600 regions, 170 codes, 85 dates out of order, 1,195 halala amounts, 12 future dates, 150 orphan actions, 3 registry duplicates. The trainer's list of seeded defects is in data/reference/seeded_defects.json. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. The pipeline's dedupe step removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.</p></aside>
 </section>
 
-<section class="slide" data-label="Schema at read" id="schema-at-read" data-lo="LO4">
-  <div class="kicker">Stretch of Lab 3.2: the other way to load</div>
-  <h2>Declare the types at read, and keep the rows that do not fit in a reject table</h2>
-  <div class="cols cols-2">
+<section class="slide" data-label="Types first" id="schema-at-read" data-lo="LO4">
+  <div class="kicker">The other way to load</div>
+  <h2>Declare the types while reading the file</h2>
+  <p class="small">A <dfn>schema at read</dfn> states the type of each column. Rows that do not fit go to a <dfn data-term="reject table|reject tables">reject table</dfn>.</p>
+  <div class="cols cols-2 mt-s">
     <pre class="code s" data-file="schema at read, DuckDB"><code class="language-sql">SELECT * FROM read_csv('extract_v2.csv',
   columns = {..., 'received_date': 'DATE',
              'amount_sar': 'DECIMAL(12,2)', ...},
@@ -215,24 +219,24 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <table class="t small">
       <tr><th>The app vendor's new export</th><th class="num">Rows</th></tr>
       <tr><td>rows in the file</td><td class="num">30,000</td></tr>
-      <tr><td>loaded with their types</td><td class="num">29,726</td></tr>
-      <tr class="hl"><td>rejected: amount written "SAR 1,613.14"</td><td class="num">269</td></tr>
-      <tr class="hl"><td>rejected: date "2026-02-30"</td><td class="num">5</td></tr>
+      <tr class="frag" data-frag="a"><td>loaded with their types</td><td class="num">29,726</td></tr>
+      <tr class="frag" data-frag="b"><td>rejected: amount written "SAR 1,613.14"</td><td class="num">269</td></tr>
+      <tr class="frag" data-frag="b"><td>rejected: date "2026-02-30"</td><td class="num">5</td></tr>
     </table>
   </div>
-  <p class="small mt-s">Each reject keeps its line, its column, the error and the raw line, so the producer can be shown exactly what broke.</p>
-  <aside class="notes"><p>Numbers from the stretch of Lab 3.2: one week of app amounts written as text with a currency prefix, and five impossible dates. The reject table is DuckDB's (store_rejects); Spark, Polars and most warehouses have an equivalent, sometimes called a bad-records path or an error table. Frameworks such as Pandera, Great Expectations or Soda declare the same expectations as a schema; none of them decides the owner or the threshold.</p></aside>
+  <p class="frag small mt-s" data-frag="c">Each reject keeps its line, its column, the error and the raw line: proof for whoever sent the file.</p>
+  <aside class="notes"><p>Read the definition and the query. Press 1: 29,726 of 30,000 rows load. Ask: what might the other 274 rows hold? Press 2: the two kinds. Press 3: what the reject table keeps.</p><p>Numbers from the stretch of Lab 3.2: one week of app amounts written as text with a currency prefix, and five impossible dates. The reject table is DuckDB's (store_rejects); Spark, Polars and most warehouses have an equivalent, sometimes called a bad-records path or an error table. Frameworks such as Pandera, Great Expectations or Soda declare the same expectations as a schema; none of them decides the owner or the threshold.</p></aside>
 </section>
 
-<section class="slide" data-label="Rejects as a rule" id="rejects-as-rule" data-lo="LO4">
+<section class="slide" data-label="The same file" id="rejects-as-rule" data-lo="LO4">
   <div class="kicker">Text and rules, or types and rejects?</div>
-  <h2>A silent cast turns a format change into missing values</h2>
+  <h2>What if the same file is loaded as text and converted later?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Text, then TRY_CAST</h4><p class="small mb0">The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.</p></div>
-    <div class="card c-teal"><h4>Typed at read, with rejects</h4><p class="small mb0">The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.</p></div>
+    <div class="frag card c-coral" data-frag="a"><h4>Text, then TRY_CAST</h4><p class="small mb0">The 269 amounts become NULL: a silent cast. A01 catches none; that week's refund totals drop without a warning.</p></div>
+    <div class="frag card c-teal" data-frag="b"><h4>Typed at read, with rejects</h4><p class="small mb0">The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.</p></div>
   </div>
-  <div class="callout tip mt"><b>At the office.</b> Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.</div>
-  <aside class="notes"><p>Both ways are legitimate. Loading as text is right for profiling, where you want to see every value as it arrived (Lab 3.1). Typing at read is right for a production load, provided the rejects are counted and judged, never dropped. The common failure is the mix: text load, TRY_CAST, and no rule on the NULLs the cast creates.</p></aside>
+  <div class="frag callout tip mt" data-frag="c"><b>At the office.</b> Any reject in a column readers use blocks the run: rejected rows are not random. Owner: the data engineer.</div>
+  <aside class="notes"><p>The file is the one with amounts written "SAR 1,613.14". Ask: load it as text, then convert with TRY_CAST; what happens to those 269 amounts? Press 1: they become NULL, and nothing warns. Press 2: the same rows with types declared at read. Press 3: the office's rule.</p><p>Both ways are legitimate. Loading as text is right for profiling, where you want to see every value as it arrived (Lab 3.1). Typing at read is right for a production load, provided the rejects are counted and judged, never dropped. The common failure is the mix: text load, TRY_CAST, and no rule on the NULLs the cast creates.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -263,120 +267,118 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
   <h2>Every rule passes, and the delivery is still wrong</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">2,405</div><div class="lbl">complaints in the delivery of 5 October</div></div>
-    <div class="stat"><div class="big">9 of 9</div><div class="lbl">complaint rules of Lab 3.2 pass</div></div>
-    <div class="stat"><div class="big">0</div><div class="lbl">rows fail any rule</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">9 of 9</div><div class="lbl">complaint rules of Lab 3.2 pass</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">0</div><div class="lbl">rows fail any rule</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both suddenly become common.</div>
-  <aside class="notes"><p>Numbers from the Lab 3.3 run. The delivery has three real problems, which participants find in the lab: an app release on 8 September, a call-centre file that stops on 19 September, and one alert with no cause at all. Do not reveal them yet. Ask: what would you compare this month with?</p></aside>
+  <div class="frag callout warn small mt" data-frag="b"><b>What goes wrong.</b> A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both are too common.</div>
+  <aside class="notes"><p>Press 1: every rule passes. Press 2: what rules cannot see.</p><p>Numbers from the Lab 3.3 run. The delivery has three real problems, which participants find in the lab: an app release on 8 September, a call-centre file that stops on 19 September, and one alert with no cause at all. Do not reveal them yet.</p></aside>
 </section>
 
 <section class="slide" data-label="Profile" id="month-as-numbers" data-lo="LO7">
-  <div class="kicker">A profile you can compare</div>
+  <div class="kicker">Comparing months</div>
   <h2>Turn each month of each channel into the same eleven numbers</h2>
   <table class="t small">
     <tr><th>Kind</th><th>Numbers</th><th>What a change can mean</th></tr>
-    <tr><td>Volume</td><td>rows</td><td>a file is late, cut short or sent twice</td></tr>
-    <tr><td>Missingness</td><td>empty share of merchant id, region, closed date</td><td>a form or an export stopped sending a field</td></tr>
-    <tr><td>Mix</td><td>share of each of the six categories</td><td>a default value, a new screen, a relabelling</td></tr>
-    <tr><td>Level</td><td>median amount</td><td>a unit or a currency changed</td></tr>
+    <tr><td>Volume</td><td>rows</td><td class="frag" data-frag="a">a file is late, cut short or sent twice</td></tr>
+    <tr><td><dfn>Missingness</dfn></td><td>empty share of merchant id, region, closed date</td><td class="frag" data-frag="b">a form or an export stopped sending a field</td></tr>
+    <tr><td>Mix</td><td>share of each of the six categories</td><td class="frag" data-frag="c">a default value, a new screen, a relabelling</td></tr>
+    <tr><td>Level</td><td>median amount</td><td class="frag" data-frag="d">a unit or a currency changed</td></tr>
   </table>
-  <p class="small mt-s">Four channels give 44 numbers a month. Twelve normal months, September 2025 to August 2026, are the baseline.</p>
-  <aside class="notes"><p>DS-203 taught profiling one table to understand it. Here the profile becomes a time series that runs every month without a person reading it. Profile per channel because the channels have different producers: a defect in the app's export is diluted when all channels are pooled.</p></aside>
+  <p class="frag small mt-s" data-frag="e">Four channels give 44 numbers a month. Comparing them with twelve normal months is <dfn>profile monitoring</dfn>.</p>
+  <aside class="notes"><p>The kinds and the numbers show from the start. Ask, row by row: what could a change in this number mean? Presses 1 to 4: one answer for each kind. Press 5: the size of the profile, and the name of the method.</p><p>The baseline is September 2025 to August 2026. The profile becomes a time series that runs every month without a person reading it. Profile per channel because the channels have different producers: a defect in the app's export is diluted when all channels are pooled.</p></aside>
 </section>
 
 <section class="slide" data-label="Limits" id="limits-from-normal-months" data-lo="LO7">
   <div class="kicker">How far is too far?</div>
-  <h2>Twelve normal months set the limits: the mean plus or minus three standard deviations</h2>
-  <div class="cols cols-2">
+  <h2>Twelve normal months set the limits</h2>
+  <div class="callout recap small"><b>Recap.</b> The <dfn data-term="standard deviation|standard deviations">standard deviation</dfn> is the typical distance of values from their mean.</div>
+  <div class="cols cols-2 mt-s">
+    <div class="card c-teal frag" data-frag="a"><h4><dfn data-term="control limit|control limits">Control limits</dfn></h4><p class="small mb0">The usual choice: the mean plus or minus three standard deviations.</p></div>
     <div class="stack">
-      <div class="stat"><div class="big">0.157 to 0.233</div><div class="lbl">limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013</div></div>
-      <div class="stat"><div class="big">0.756</div><div class="lbl">the value in September: z = 44</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">0.157 to 0.233</div><div class="lbl">limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013</div></div>
+      <div class="stat frag" data-frag="c"><div class="big">0.756</div><div class="lbl">the value in September: z = 44</div></div>
     </div>
-    <ul class="bullets">
-      <li>z = (value - mean) / standard deviation of the normal months.</li>
-      <li>Three standard deviations: the usual control-chart line.</li>
-      <li>Limits come from your data, not a library default.</li>
-    </ul>
   </div>
-  <aside class="notes"><p>The three-sigma line comes from statistical process control (NIST/SEMATECH e-Handbook, "What are control charts?"). Months are not perfectly independent and twelve is a small baseline: the limits are a screen that says where to look, not a test. Recompute them when a known, accepted change moves the normal level.</p></aside>
+  <p class="small mt-s frag" data-frag="c">z = (value - mean) / standard deviation of the normal months.</p>
+  <aside class="notes"><p>Read the recap line. Press 1: the rule for the limits. Press 2: the limits for one number. Press 3: September, and how far outside it lies.</p><p>The limits come from the office's own data, not from a library default. The three-sigma line comes from statistical process control (NIST/SEMATECH e-Handbook, "What are control charts?"). Months are not perfectly independent and twelve is a small baseline: the limits are a screen that says where to look, not a test. Recompute them when a known, accepted change moves the normal level.</p></aside>
 </section>
 
 <section class="slide" data-label="Five alerts" id="five-alerts" data-lo="LO7">
-  <div class="kicker">Lab 3.3, the September delivery</div>
+  <div class="kicker">The September delivery</div>
   <h2>Five of 44 numbers are outside their limits</h2>
   <table class="t small">
     <tr><th>Channel</th><th>Number</th><th class="num">Normal mean</th><th class="num">September</th><th class="num">z</th></tr>
-    <tr class="hl"><td>app</td><td>empty merchant id</td><td class="num">0.195</td><td class="num">0.756</td><td class="num">44.3</td></tr>
-    <tr class="hl"><td>app</td><td>share DELIVERY</td><td class="num">0.212</td><td class="num">0.392</td><td class="num">19.1</td></tr>
-    <tr><td>app</td><td>share REFUND</td><td class="num">0.272</td><td class="num">0.207</td><td class="num">-8.4</td></tr>
-    <tr class="hl"><td>call centre</td><td>rows</td><td class="num">449</td><td class="num">298</td><td class="num">-8.1</td></tr>
-    <tr><td>web</td><td>empty closed date</td><td class="num">0.402</td><td class="num">0.370</td><td class="num">-3.5</td></tr>
+    <tr class="frag" data-frag="a"><td>app</td><td>empty merchant id</td><td class="num">0.195</td><td class="num">0.756</td><td class="num">44.3</td></tr>
+    <tr class="frag" data-frag="a"><td>app</td><td>share DELIVERY</td><td class="num">0.212</td><td class="num">0.392</td><td class="num">19.1</td></tr>
+    <tr class="frag" data-frag="a"><td>app</td><td>share REFUND</td><td class="num">0.272</td><td class="num">0.207</td><td class="num">-8.4</td></tr>
+    <tr class="frag" data-frag="b"><td>call centre</td><td>rows</td><td class="num">449</td><td class="num">298</td><td class="num">-8.1</td></tr>
+    <tr class="frag" data-frag="b"><td>web</td><td>empty closed date</td><td class="num">0.402</td><td class="num">0.370</td><td class="num">-3.5</td></tr>
   </table>
-  <aside class="notes"><p>Ask the room to group them before the next slides: which alerts could share one cause? The two app category shares move together because shares add up to one. The web alert is small and in the harmless direction. The lab's task 4 takes each one to a cause.</p></aside>
+  <aside class="notes"><p>Press 1: three alerts in the app. Press 2: one in the call centre, one on the web. Ask: which alerts could share one cause? Leave the groups on the board; the next slides test them.</p><p>The two app category shares move together because shares add up to one. The web alert is small and in the harmless direction. The lab's task 4 takes each one to a cause.</p></aside>
 </section>
 
-<section class="slide" data-label="Missingness jump" id="missingness-jump" data-lo="LO7">
-  <div class="kicker">The first alert, by day</div>
-  <h2>The empty merchant id jumped from one in five to nine in ten, on the day of a release</h2>
+<section class="slide" data-label="By day" id="missingness-jump" data-lo="LO7">
+  <div class="kicker">The first alert, day by day</div>
+  <h2>When did the app's merchant ids go missing?</h2>
   <div class="bars">
-    <div class="row"><span>1 to 7 September</span><div class="bar c-teal" style="--w:20%"></div><span class="val">0.09 to 0.26 a day</span></div>
-    <div class="row"><span>8 to 30 September</span><div class="bar c-coral" style="--w:93%"></div><span class="val">0.84 to 1.00 a day</span></div>
+    <div class="frag row" data-frag="a"><span>1 to 7 September</span><div class="bar c-teal" style="--w:20%"></div><span class="val">0.09 to 0.26 a day</span></div>
+    <div class="frag row" data-frag="a"><span>8 to 30 September</span><div class="bar c-coral" style="--w:93%"></div><span class="val">0.84 to 1.00 a day</span></div>
   </div>
-  <p class="small mt">The producers' change log: on 8 September the portal app 5.0 brought a new merchant search screen. It sends the name the complainant typed, and almost never the registry id.</p>
-  <aside class="notes"><p>A missingness jump after an upstream release is a change in the producer, not in the complainants. It breaks the per-merchant figures for app complaints from 8 September; the rate by region is untouched. Owner of the fix: the portal product owner. Owner of the decision on the figures: the head of market monitoring.</p></aside>
+  <p class="frag small mt" data-frag="b">The change log of the <dfn data-term="producer|producers">producers</dfn>, the teams that send the files: on 8 September app 5.0 brought a new merchant search. It sends the name as typed, and almost never the registry id.</p>
+  <aside class="notes"><p>Ask: did the share climb slowly over the month, or jump on one day? Press 1: it jumped on 8 September, from about one in five to nine in ten. Press 2: what the producers changed that day.</p><p>A missingness jump after an upstream release is a change in the producer, not in the complainants. It breaks the per-merchant figures for app complaints from 8 September; the rate by region is untouched. Owner of the fix: the portal product owner. Owner of the decision on the figures: the head of market monitoring.</p></aside>
 </section>
 
 <section class="slide" data-label="Daily limit" id="daily-limit" data-lo="LO7">
   <div class="kicker">Finding the first day</div>
   <h2>A day has fewer rows than a month, so its limit is wider</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The daily limit</h4><p class="small mb0">p + 3 x sqrt(p x (1 - p) / n), where p is the normal share and n the rows of that day.</p></div>
-    <div class="card c-coral"><h4>In the app</h4><p class="small mb0">About 37 complaints a day: the daily limit for an empty merchant id is about 0.39, not 0.233.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>The daily limit</h4><p class="small mb0">p + 3 x sqrt(p x (1 - p) / n), where p is the normal share and n the rows of that day.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>In the app</h4><p class="small mb0">About 37 complaints a day: the daily limit for an empty merchant id is about 0.39, not 0.233.</p></div>
   </div>
-  <p class="small mt">With it, both app alerts start on 8 September, the day of the release.</p>
-  <aside class="notes"><p>A common mistake in Lab 3.3 is to compare daily shares with the monthly limit: the first "bad" day then appears on 1 September, a week before anything changed. The square-root term is the standard error of a proportion, met in DS-201; here it only sets the width of a screen.</p></aside>
+  <p class="frag small mt" data-frag="c">With it, both app alerts start on 8 September, the day of the release.</p>
+  <aside class="notes"><p>Press 1: the formula. Press 2: its value in the app. Press 3: the first day outside it, for both alerts.</p><p>A common mistake in Lab 3.3 is to compare daily shares with the monthly limit: the first "bad" day then appears on 1 September, a week before anything changed. The square-root term is the standard error of a proportion (depth in DS-201); here it only sets the width of a screen.</p></aside>
 </section>
 
 <section class="slide" data-label="Stability index" id="stability-index" data-lo="LO7">
   <div class="kicker">One number for a whole mix</div>
-  <h2>A stability index sums the change over all six categories</h2>
+  <h2>A <dfn data-term="stability index|population stability index|PSI">stability index</dfn> sums the change over all six categories</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="card c-navy flat"><h4>Population stability index</h4><p class="small mb0">PSI = sum over categories of (new share - normal share) x ln(new share / normal share)</p></div>
-      <div class="card c-teal flat"><h4>Its limit</h4><p class="small mb0">Compute each normal month against the other eleven; the largest value is what chance can do.</p></div>
+      <div class="frag card c-navy flat" data-frag="a"><h4>Population stability index</h4><p class="small mb0">PSI = sum over categories of (new share - normal share) x ln(new share / normal share)</p></div>
+      <div class="frag card c-teal flat" data-frag="b"><h4>Its limit</h4><p class="small mb0">Compute each normal month against the other eleven; the largest value is what chance alone can do.</p></div>
     </div>
     <table class="t small">
-      <tr><th>Channel</th><th class="num">September</th><th class="num">Largest normal month</th></tr>
-      <tr class="hl"><td>app</td><td class="num">0.164</td><td class="num">0.020</td></tr>
-      <tr><td>web</td><td class="num">0.011</td><td class="num">0.024</td></tr>
-      <tr><td>call centre</td><td class="num">0.012</td><td class="num">0.022</td></tr>
-      <tr><td>email</td><td class="num">0.020</td><td class="num">0.032</td></tr>
+      <tr class="frag" data-frag="c"><th>Channel</th><th class="num">September</th><th class="num">Largest normal month</th></tr>
+      <tr class="frag hl" data-frag="c"><td>app</td><td class="num">0.164</td><td class="num">0.020</td></tr>
+      <tr class="frag" data-frag="c"><td>web</td><td class="num">0.011</td><td class="num">0.024</td></tr>
+      <tr class="frag" data-frag="c"><td>call centre</td><td class="num">0.012</td><td class="num">0.022</td></tr>
+      <tr class="frag" data-frag="c"><td>email</td><td class="num">0.020</td><td class="num">0.032</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Fixed cut-offs such as 0.1 and 0.25 are common in credit scoring, but they are conventions: how much a mix moves by chance depends on the volume and the number of categories. The app's DELIVERY share went from 0.234 before the release to 0.442 after it: the new screen starts the category list on DELIVERY, and about three users in ten leave it there.</p></aside>
+  <aside class="notes"><p>Press 1: the formula. Press 2: where its limit comes from. Press 3: four channels, each against its own largest normal month; only the app is outside.</p><p>Fixed cut-offs such as 0.1 and 0.25 are common in credit scoring, but they are conventions: how much a mix moves by chance depends on the volume and the number of categories. The app's DELIVERY share went from 0.234 before the release to 0.442 after it: the new screen starts the category list on DELIVERY, and about three users in ten leave it there.</p></aside>
 </section>
 
-<section class="slide" data-label="Causes" id="alert-to-cause" data-lo="LO7">
-  <div class="kicker">Lab 3.3, task 4</div>
+<section class="slide" data-label="Alert by alert" id="alert-to-cause" data-lo="LO7">
+  <div class="kicker">What each alert turned out to be</div>
   <h2>An alert says where to look; the change log and the dates say why</h2>
   <table class="t small">
     <tr><th>Alerts</th><th>Evidence</th><th>Cause</th><th>What happens</th></tr>
-    <tr><td>app: merchant id, DELIVERY, REFUND</td><td>start on 8 September, the day app 5.0 shipped</td><td>release</td><td>hold app figures by merchant and category</td></tr>
-    <tr><td>call centre: rows</td><td>file ends 19 September; export job moved 20 September</td><td>late source</td><td>wait, or state completeness (Day 4)</td></tr>
-    <tr><td>web: closed date</td><td>small, harmless direction, no change behind it</td><td>chance</td><td>log it; watch October</td></tr>
+    <tr><td>app: merchant id, DELIVERY, REFUND</td><td class="frag" data-frag="a">start on 8 September, the day app 5.0 shipped</td><td class="frag" data-frag="a">release</td><td class="frag" data-frag="a">hold app figures by merchant and category</td></tr>
+    <tr><td>call centre: rows</td><td class="frag" data-frag="b">file ends 19 September; export job moved 20 September</td><td class="frag" data-frag="b">late file</td><td class="frag" data-frag="b">wait, or state completeness (Day 4)</td></tr>
+    <tr><td>web: closed date</td><td class="frag" data-frag="c">small, harmless direction, no change behind it</td><td class="frag" data-frag="c">chance</td><td class="frag" data-frag="c">log it; watch October</td></tr>
   </table>
-  <aside class="notes"><p>Five alerts, three causes. The monitor raises warnings for a person to decide; it does not block the run by itself, because a month that is different is not always wrong. Once a cause is known, a rule can be written for it: for example, a completeness rule on merchant id for the app, owned by the portal product owner.</p></aside>
+  <aside class="notes"><p>The alerts show from the start. Press 1: the app, whose release you have seen. Ask: the call centre sent 298 rows instead of about 449; what would you check? Press 2: the last day in the file. Press 3: the web alert, which has no cause.</p><p>Five alerts, three causes. The monitor raises warnings for a person to decide; it does not block the run by itself, because a month that is different is not always wrong. Once a cause is known, a rule can be written for it: for example, a completeness rule on merchant id for the app, owned by the portal product owner.</p></aside>
 </section>
 
-<section class="slide" data-label="False alarms" id="alerts-cost" data-lo="LO7">
-  <div class="kicker">Stretch of Lab 3.3 · recap of DS-307, alerts by chance</div>
+<section class="slide" data-label="44 numbers" id="alerts-cost" data-lo="LO7">
+  <div class="kicker">Alerts when nothing is wrong</div>
   <h2>With 44 numbers a month, the limit decides how often people are called for nothing</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">39</div><div class="lbl">alerts in the 12 normal months at two standard deviations</div></div>
-    <div class="stat"><div class="big">8</div><div class="lbl">alerts in the same months at three standard deviations</div></div>
+    <div class="frag stat" data-frag="a"><div class="big">39</div><div class="lbl">alerts in the 12 normal months at two standard deviations</div></div>
+    <div class="frag stat" data-frag="b"><div class="big">8</div><div class="lbl">alerts in the same months at three standard deviations</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.</div>
-  <aside class="notes"><p>DS-307 (investigating an anomaly) showed how many alerts chance raises when many metrics are watched; here the same arithmetic sets the monitor's limit. Each normal month was treated as new against the other eleven. Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Drift in a deployed model's inputs is a different question, taught in AE-205 and AE-305 (model monitoring); this monitor watches the data an analysis is built from.</p></aside>
+  <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> Three false alerts a month teach people to ignore the monitor. Wider limits, fewer numbers, or a person who reads them once a month: choose, and write the choice down.</div>
+  <aside class="notes"><p>Ask: at two standard deviations, how many alerts would the 12 normal months have raised, with 44 numbers each? Press 1: 39. Press 2: 8 at three standard deviations. Press 3: what false alerts cost, and the three ways to have fewer.</p><p>Each normal month was treated as new against the other eleven (stretch of Lab 3.3). Every extra number watched adds chances of a false alert, which is why the web alert in September needs a cause before anyone acts on it. Depth on alerts raised by chance is in DS-307. Drift in a deployed model's inputs is a different question (AE-205 and AE-305); this monitor watches the data an analysis is built from.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO7">
@@ -403,19 +405,19 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Two parties" id="producer-consumer" data-lo="LO4">
-  <div class="kicker">A data contract</div>
-  <h2>A contract writes down what the consumer relies on</h2>
+  <div class="kicker">A promise about a table</div>
+  <h2>A <dfn data-term="data contract|contract|contracts">data contract</dfn> writes down what a table's users rely on</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Producer: data engineer</h4><p class="small mb0">Runs the preparation pipeline and publishes <code>complaints_prepared</code>. Runs the contract before publishing.</p></div>
-    <div class="card c-coral"><h4>Consumer: market monitoring</h4><p class="small mb0">Builds the monthly rate from it. Agrees the clauses; can run the contract on arrival.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>Producer: data engineer</h4><p class="small mb0">Runs the preparation pipeline and publishes <code>complaints_prepared</code>. Runs the contract before publishing.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>Consumer: market monitoring</h4><p class="small mb0">Builds the monthly rate from it. Agrees what it says; can run the contract on arrival.</p></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Without a contract, a renamed column breaks the report on the morning it is due, and nobody knew it was relied on.</div>
-  <aside class="notes"><p>The rules of Session 2 gate the raw extract inside the pipeline. The contract is on the output side: it states what the published table promises. Some clauses repeat rules; that is deliberate.</p></aside>
+  <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> Without one, a renamed column breaks the report on the morning it is due, and nobody knew it was relied on.</div>
+  <aside class="notes"><p>Press 1: who makes the table. Press 2: who builds on it. Press 3: the morning without a contract.</p><p>The rules of Session 2 gate the raw extract inside the pipeline. The contract is on the output side: it states what the published table promises. Some clauses repeat rules; that is deliberate.</p></aside>
 </section>
 
 <section class="slide" data-label="ODCS" id="odcs-schema" data-lo="LO4">
-  <div class="kicker">The Open Data Contract Standard, v3.2.0</div>
-  <h2>The schema part: one property per column the consumer uses</h2>
+  <div class="kicker">An open standard, v3.2.0</div>
+  <h2>One entry for each column the consumer uses</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="contract.odcs.yaml"><code class="language-yaml">apiVersion: v3.2.0
 kind: DataContract
@@ -432,17 +434,17 @@ schema:
   - name: region_code
     ...</code></pre>
     <ul class="bullets">
-      <li>An open, vendor-neutral standard maintained by the Bitol project of the Linux Foundation.</li>
-      <li>Ten properties for the ten columns of today's table.</li>
-      <li><code>description</code> says purpose, usage and limitations, in words.</li>
+      <li class="frag" data-frag="a">The <dfn data-term="Open Data Contract Standard|ODCS">Open Data Contract Standard</dfn> (ODCS): open, vendor-neutral, from the Linux Foundation's Bitol project.</li>
+      <li class="frag" data-frag="b">Ten properties for the ten columns of today's table.</li>
+      <li class="frag" data-frag="c"><code>description</code> says purpose, usage and limitations, in words.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The full contract is written by Lab 3.4 to artifacts/d3_4/contract.odcs.yaml; the reference copy is in data/reference. The physicalType values are the DuckDB types: DATE, DECIMAL(12,2), BIGINT, VARCHAR.</p></aside>
+  <aside class="notes"><p>Read the file from the top: what it is, its version, the table, then one property per column. Press 1: the standard. Press 2: how many columns. Press 3: the words around them.</p><p>The full contract is written by Lab 3.4 to artifacts/d3_4/contract.odcs.yaml; the reference copy is in data/reference. The physicalType values are the DuckDB types: DATE, DECIMAL(12,2), BIGINT, VARCHAR.</p></aside>
 </section>
 
-<section class="slide" data-label="Clauses" id="quality-clauses" data-lo="LO4">
-  <div class="kicker">Quality clauses</div>
-  <h2>A small library of metrics, or a SQL query that returns a number</h2>
+<section class="slide" data-label="Limits on values" id="quality-clauses" data-lo="LO4">
+  <div class="kicker">What the values must satisfy</div>
+  <h2>A ready-made metric, or a SQL query that returns a number</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="contract.odcs.yaml"><code class="language-yaml">- name: category
   quality:
@@ -458,16 +460,16 @@ schema:
            WHERE ${property} &gt; 50000
     mustBe: 0</code></pre>
     <ul class="bullets">
-      <li>Library metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount.</li>
-      <li>Operators: mustBe, mustBeGreaterThan, mustBeLessThan and their kin.</li>
-      <li>Six clauses in Lab 3.4, plus "required" on seven columns.</li>
+      <li class="frag" data-frag="a">A <dfn data-term="quality clause|quality clauses|clause|clauses">quality clause</dfn> sets a limit on one number.</li>
+      <li class="frag" data-frag="b">Ready-made metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount.</li>
+      <li class="frag" data-frag="c">Six clauses in Lab 3.4, plus "required" on seven columns.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The metric names and the sql form are those of ODCS v3.2.0's data-quality section. The clauses carry Day 3's rules to the output side: U01, V01, V02, A01, K01 and a row count of more than 20,000.</p></aside>
+  <aside class="notes"><p>Read the two clauses: a list of allowed codes, and a query. Press 1: what a clause is. Press 2: the ready-made metrics (the limits read mustBe, mustBeGreaterThan, mustBeLessThan). Press 3: what Lab 3.4 writes.</p><p>The metric names and the sql form are those of ODCS v3.2.0's data-quality section. The clauses carry Day 3's rules to the output side: U01, V01, V02, A01, K01 and a row count of more than 20,000.</p></aside>
 </section>
 
 <section class="slide" data-label="Run it" id="compile-to-sql" data-lo="LO4">
-  <div class="kicker">Lab 3.4, a contract that runs</div>
+  <div class="kicker">A contract that runs</div>
   <h2>Every clause becomes one query and one comparison</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="compile_clause()"><code class="language-python">if m == "duplicateValues":
@@ -477,23 +479,24 @@ if m == "invalidValues":
     return (f"SELECT count(*) FROM {t} "
             f"WHERE {col} NOT IN ({vals})")</code></pre>
     <div class="stack">
-      <div class="stat"><div class="big">23 of 23</div><div class="lbl">checks pass on today's 30,000-row table</div></div>
-      <div class="card c-teal flat"><h4>Types first</h4><p class="small mb0">Each column's type is checked before its values.</p></div>
+      <div class="frag stat" data-frag="a"><div class="big">23 of 23</div><div class="lbl">checks pass on today's 30,000-row table</div></div>
+      <div class="frag card c-teal flat" data-frag="b"><h4>Types first</h4><p class="small mb0">Each column's type is checked before its values.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>A contract nobody runs is documentation. Tools such as the Data Contract CLI do this compilation for many engines; writing it once by hand shows there is no magic. Day 4 runs the contract inside the pipeline before publishing.</p></aside>
+  <aside class="notes"><p>Read one branch: a metric becomes a query. Press 1: the result on the prepared table. Press 2: types come before values.</p><p>A contract nobody runs is documentation. Tools such as the Data Contract CLI do this compilation for many engines; writing it once by hand shows there is no magic. Day 4 runs the contract inside the pipeline before publishing.</p></aside>
 </section>
 
-<section class="slide" data-label="Breaking" id="breaking-vs-compatible" data-lo="LO4">
-  <div class="kicker">Lab 3.4, two proposed changes</div>
-  <h2>A rename fails the contract; an added column passes</h2>
+<section class="slide" data-label="Three changes" id="breaking-vs-compatible" data-lo="LO4">
+  <div class="kicker">Three proposed changes</div>
+  <h2>Which of these changes break the contract?</h2>
   <table class="t small">
     <tr><th>Change</th><th>Contract result</th><th>Version</th></tr>
-    <tr class="hl"><td>A: <code>region_code</code> renamed to <code>region</code>; <code>amount_sar</code> sent as "SAR 120.00"</td><td>3 checks fail: column missing, type changed, amount clause cannot run</td><td>2.0.0</td></tr>
-    <tr><td>B: a nullable <code>merchant_name</code> added</td><td>every check passes</td><td>1.1.0</td></tr>
-    <tr><td>A corrected description</td><td>nothing to check</td><td>1.0.1</td></tr>
+    <tr><td>A: <code>region_code</code> renamed to <code>region</code>; <code>amount_sar</code> sent as "SAR 120.00"</td><td class="frag" data-frag="a">3 checks fail: column missing, type changed, amount clause cannot run</td><td class="frag" data-frag="a">2.0.0</td></tr>
+    <tr><td>B: a nullable <code>merchant_name</code> added</td><td class="frag" data-frag="b">every check passes: a compatible change</td><td class="frag" data-frag="b">1.1.0</td></tr>
+    <tr><td>A corrected description</td><td class="frag" data-frag="c">nothing to check</td><td class="frag" data-frag="c">1.0.1</td></tr>
   </table>
-  <aside class="notes"><p>B passes because the contract lists what the consumer relies on, not every column the table may have; a report that selects named columns is not hurt by a new one. A would have broken the rate on the morning it is due. The version numbers are the stretch.</p></aside>
+  <p class="frag small mt-s" data-frag="d">A <dfn data-term="breaking change|breaking changes">breaking change</dfn> fails the contract: it needs a new major version, agreed by both sides.</p>
+  <aside class="notes"><p>The three changes show from the start. Ask: which of them fail the contract? Vote on each before its press. Press 1: the rename and the new type fail. Press 2: the added column passes. Press 3: the corrected description has nothing to check. Press 4: the name, and what the version number says.</p><p>B passes because the contract lists what the consumer relies on, not every column the table may have; a report that selects named columns is not hurt by a new one. A would have broken the rate on the morning it is due. The version numbers are the stretch of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO4">
@@ -509,7 +512,7 @@ if m == "invalidValues":
     </div>
     <div class="callout tip why"><b>Why.</b> A changed type breaks every consumer that computes with the column; the contract's type check fails before any value is read.</div>
   </div>
-  <aside class="notes"><p>Answer: B. The row count clause is "greater than 20,000", so D passes. Follow-up: what version number does B need? 2.0.0, a breaking change.</p></aside>
+  <aside class="notes"><p>Answer: B. The row count clause is "greater than 20,000", so D passes. As a breaking change, B needs version 2.0.0.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
@@ -521,11 +524,11 @@ if m == "invalidValues":
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>A rule has an owner</h4><p class="small mb0">Dimension, attributes, threshold and a reason; judged on seeded defects and on clean data.</p></div>
-    <div class="card c-coral"><h4>Monitor what no rule names</h4><p class="small mb0">Limits set from normal months; every alert traced to a cause before anyone acts.</p></div>
-    <div class="card c-purple"><h4>A contract that runs</h4><p class="small mb0">The consumer's columns and clauses, compiled to SQL, checked before publishing.</p></div>
+    <div class="frag card c-teal" data-frag="a"><h4>A rule has an owner</h4><p class="small mb0">Dimension, attributes, threshold and a reason; judged on seeded defects and on clean data.</p></div>
+    <div class="frag card c-coral" data-frag="b"><h4>Monitor what no rule names</h4><p class="small mb0">Limits set from normal months; every alert traced to a cause before anyone acts.</p></div>
+    <div class="frag card c-purple" data-frag="c"><h4>A contract that runs</h4><p class="small mb0">The consumer's columns and clauses, compiled to SQL, checked before publishing.</p></div>
   </div>
-  <aside class="notes"><p>Tomorrow the rules and the contract go inside a pipeline: steps, a runner, a run log, gates that quarantine and block, and the lineage that explains a changed figure.</p></aside>
+  <aside class="notes"><p>One card a press.</p><p>Tomorrow the rules and the contract go inside a pipeline: steps, a runner, a run log, gates that quarantine and block, and the lineage that explains a changed figure.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
