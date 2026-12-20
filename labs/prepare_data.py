@@ -338,7 +338,7 @@ def main() -> None:
     wr(DATA / "corpus" / "complaints_text.csv.gz", corpus, gz=True)
     wr(REF / "truth_labels.csv.gz", truth, gz=True)
 
-    # pre-label proxy known before labelling (a keyword step): right about 80% of the time
+    # pre-label proxy known before labelling (a keyword step): right about 70% of the time
     index = []
     rng_idx = random.Random(SEED + 7)
     for c in corpus:

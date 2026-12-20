@@ -140,7 +140,7 @@ B.check(len(alerts) == 5, "five metrics are outside their three-standard-deviati
 # %% [markdown]
 # ## 3 · A stability index for the category mix (5')
 #
-# Six category shares give six alerts or none. A population stability index (PSI) gives one number for
+# Six category shares can give any number of alerts, from none to six. A population stability index (PSI) gives one number for
 # the whole mix: the sum over categories of (new share - baseline share) x ln(new share / baseline share).
 # There is no universal limit: set it from the baseline, by computing each normal month against the
 # other eleven.

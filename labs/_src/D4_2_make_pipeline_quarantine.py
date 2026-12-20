@@ -261,7 +261,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why is the corrected batch published while 927 complaints and 150 actions sit in quarantine?
+# 1. Why is the corrected batch published while 915 complaints and 150 actions sit in quarantine?
 #    <details><summary>Answer</summary>Each quarantine rule stayed under its owner's threshold; the rows that are left are right, and the set-aside rows are kept with their reasons.</details>
 # 2. The seeded run stopped. What does the monthly report see?
 #    <details><summary>Answer</summary>Last month's published table, unchanged: nothing was written to published/. The run log says why.</details>

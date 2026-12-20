@@ -67,7 +67,7 @@ try:
 except NotImplementedError:
     scores = pd.DataFrame(B.reference("d2_2_routing")["scores"]).T
 print(scores.round(4))
-B.check(scores.loc["R6", "accuracy"] < 0.85 and scores.loc["R2", "accuracy"] > 0.9, "R6 scores lowest, R2 highest")
+B.check(scores.loc["R6", "accuracy"] < 0.85 and scores.loc["R2", "accuracy"] > 0.9, "R6 scores low, R2 high")
 
 # %% [markdown]
 # ## 2 · A pass rule with a minimum count (5')
@@ -103,7 +103,7 @@ print("on watch:", sorted(watch))
 # 0.800. The rule compares the bound itself, so R3 is on watch by a hair. Round for display, never
 # before a decision.
 #
-# 🔍 **Look at** R5: over ten days its accuracy looks acceptable or borderline. Lab 2.3 asks whether
+# 🔍 **Look at** R5: over ten days its accuracy is the lowest of the six, close to R6's. Lab 2.3 asks whether
 # that average hides a change.
 
 # %% [markdown]

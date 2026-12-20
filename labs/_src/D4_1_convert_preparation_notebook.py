@@ -77,8 +77,8 @@ for f in monday:
     print(f"{f:28s} {monday[f]}  {tuesday[f]}  {'same' if monday[f] == tuesday[f] else 'DIFFERENT'}")
 
 # %% [markdown]
-# ✏️ **Exercise** · Name the four causes: for each, the cell and what makes it unrepeatable. Two show
-# in the hashes above; two would show on another day or another machine.
+# ✏️ **Exercise** · Name the four causes: for each, the cell and what makes it unrepeatable. Up to three
+# show in the hashes above (a file that matched may differ on your next try); one needs a new Python process.
 
 # %%
 try:

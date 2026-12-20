@@ -10,7 +10,7 @@
 # stratified sample back to the population.
 #
 # **Reference state.** `data/corpus/corpus_index.csv.gz`: 30,000 complaint ids with `variety`,
-# `channel` and `prelabel` (a keyword step, right about four times in five). Expert labels for any
+# `channel` and `prelabel` (a keyword step, right about seven times in ten). Expert labels for any
 # drawn complaint come from `B.expert_labels(ids)`.
 #
 # **Tasks**

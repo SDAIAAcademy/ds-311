@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+- Corrected figures: the new dedupe key of Lab 4.3 dropped 72 complaints in R04, of which 2 were resubmissions, not 4; the late complaints in R04 are 30, not 260 (all regions); 1,194 amounts are in halalas (rule A02 counts 1,195, one of them a correct amount); the four source tables hold 60,614 rows; a pattern for Latin-digit mobile numbers leaves 20 of 40 complaints with an identifying number, and 30 of the 40 carry personal data; the keyword pre-label is right about seven times in ten; the mixed-WARRANTY stratum holds 16 complaints.
+- Corrected explanations: 927 in Lab 3.2 counts rule failures and 915 counts complaints; the shuffle in the old notebook of Lab 4.1 can change all three files within one Python process; leaving R3 out shows in the WARRANTY alpha, not in the overall alpha; R6's accuracy is stated as two averages; the capstone boundaries follow the reference category.
+- Corrected lab text: the kappa in checkpoint 1 of Lab 1.3 is about 0.44; the message and the hint on R5 in Lab 2.2; the number of alerts six shares can give in Lab 3.3; the channels and the row count in Lab 3.4; checkpoint 1 of Lab 4.2.
+- Corrected against official pages: the SQL clauses of the contract use `{object}` and `{property}`, as ODCS v3.2.0 defines them; the lineage events are described as a simplified model of OpenLineage, which requires fields they leave out; Argilla's latest release is from March 2025.
+- Reworded: `checkpoint-1` on Days 1, 3 and 4, so that only the key answers the question. No data, result, check, answer key or outcome changed.
+
 ## 2027.3.0 (2026-12-20)
 
 - Teaching pace: the decks now introduce each term before they use it and reveal ideas one press at a time, with notes that follow the presses. Questions the room is asked are no longer answered by the heading, the breadcrumb or a highlighted row.

@@ -80,7 +80,7 @@ except NotImplementedError:
     print("mask() not written: every complaint stays Restricted and nothing is sent")
 naive = items.text.map(lambda t: re.sub(r"05\d{8}", "[PHONE]", t))
 print(items["class"].value_counts().to_dict())
-print("a naive Latin-digit pattern leaves", int(naive.map(B.residual_digits).sum()), "complaints with an identifier")
+print("a naive Latin-digit pattern leaves", int(naive.map(B.residual_digits).sum()), "complaints with an identifying number")
 B.check((items["class"] == "Masked: may be sent").sum() >= 38, "at least 38 of 40 complaints are safe to send after masking")
 print(items.masked.iloc[0])
 

@@ -71,7 +71,7 @@ try:
     PROPERTIES += [
         dict(name="received_date", logicalType="date", physicalType="DATE", required=True, description="Day the portal received the complaint"),
         dict(name="month", logicalType="string", physicalType="VARCHAR", required=True, description="YYYY-MM of received_date; the rate's period"),
-        dict(name="channel", logicalType="string", physicalType="VARCHAR", required=True, description="app, web or call centre"),
+        dict(name="channel", logicalType="string", physicalType="VARCHAR", required=True, description="app, web, call centre or email"),
         dict(name="merchant_id", logicalType="string", physicalType="VARCHAR", required=False, description="Registry id; empty when the portal had none"),
         dict(name="category", logicalType="string", physicalType="VARCHAR", required=True, description="One of the six codes of guideline v1.1"),
         dict(name="amount_sar", logicalType="number", physicalType="DECIMAL(12,2)", required=False, description="Disputed amount in Saudi riyals"),
@@ -94,11 +94,11 @@ B.check(all(p["physicalType"].replace(" ", "") == actual[p["name"]].replace(" ",
 # ODCS v3.2.0 names a small library of metrics, each compared with an operator such as `mustBe`,
 # `mustBeLessThan` or `mustBeGreaterThan`: `nullValues`, `missingValues`, `invalidValues` (with
 # `arguments.validValues`), `duplicateValues` and `rowCount`. Anything else is a `type: sql` clause
-# whose query returns one number, with `${object}` and `${property}` standing for the table and column.
+# whose query returns one number, with `{object}` and `{property}` standing for the table and column.
 #
 # ✏️ **Exercise** · Attach clauses that carry Day 3's rules into the contract: category in the six
-# codes, region in the thirteen, no amount above SAR 50,000, no negative `days_to_close`, and at least
-# 20,000 rows a month's extract. Two are given.
+# codes, region in the thirteen, no amount above SAR 50,000, no negative `days_to_close`, and more than
+# 20,000 rows in the whole extract. Two are given.
 
 # %%
 SIX = ["REFUND", "DEFECT", "DELIVERY", "PRICE", "AD", "WARRANTY"]
@@ -112,9 +112,9 @@ try:
     QUALITY |= {
         "category": [dict(metric="invalidValues", arguments=dict(validValues=SIX), mustBe=0, description="The six codes of the guideline (rule V02)")],
         "region_code": [dict(metric="invalidValues", arguments=dict(validValues=REGIONS), mustBe=0, description="The thirteen regions (rule V01)")],
-        "amount_sar": [dict(type="sql", query="SELECT count(*) FROM ${object} WHERE ${property} > 50000", mustBe=0,
+        "amount_sar": [dict(type="sql", query="SELECT count(*) FROM {object} WHERE {property} > 50000", mustBe=0,
                             description="No consumer amount above SAR 50,000 (rule A01)")],
-        "days_to_close": [dict(type="sql", query="SELECT count(*) FROM ${object} WHERE ${property} < 0", mustBe=0,
+        "days_to_close": [dict(type="sql", query="SELECT count(*) FROM {object} WHERE {property} < 0", mustBe=0,
                                description="Closed on or after received (rule K01)")],
     }
     # END SOLUTION
@@ -157,7 +157,7 @@ OPS = {"mustBe": lambda v, t: v == t, "mustNotBe": lambda v, t: v != t, "mustBeG
 def compile_clause(table: str, column: str | None, c: dict) -> str:
     # BEGIN SOLUTION
     if c.get("type") == "sql":
-        return c["query"].replace("${object}", table).replace("${property}", column or "")
+        return c["query"].replace("{object}", table).replace("{property}", column or "")
     m = c["metric"]
     if m == "rowCount":
         return f"SELECT count(*) FROM {table}"

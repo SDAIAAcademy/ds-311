@@ -57,7 +57,7 @@
     <ul class="bullets">
       <li class="frag" data-frag="a">The <b>true category</b> is what labelling produces: not available yet.</li>
       <li class="frag" data-frag="b">The <b>language variety</b> is known from language detection.</li>
-      <li class="frag" data-frag="c">A <dfn data-term="pre-label|pre-labels|pre-labelled|pre-labelling">pre-label</dfn>, a first guess from keywords or a model, is known, and right about four times in five.</li>
+      <li class="frag" data-frag="c">A <dfn data-term="pre-label|pre-labels|pre-labelled|pre-labelling">pre-label</dfn>, a first guess from keywords or a model, is known, and right about seven times in ten.</li>
       <li class="frag" data-frag="d">Four varieties times six pre-labels: 24 strata.</li>
     </ul>
     <div class="frag card c-teal" data-frag="e"><h4>The smallest strata</h4><p class="small mb0">Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.</p></div>
@@ -78,7 +78,7 @@
     <div class="frag step c-coral" data-frag="d"><b>4 · Draw</b>with a fixed seed</div>
   </div>
   <div class="frag callout tip mt" data-frag="e"><b>The trade.</b> A floor costs precision in the large strata and buys enough rare cases to test raters on them.</div>
-  <aside class="notes"><p>Presses 1 to 4: the four steps. Press 5: what the floor costs and buys.</p><p>Proportional allocation alone would give the mixed-WARRANTY stratum (111 of 30,000) under one item. The floor of six is the office's choice; a larger golden set or a higher floor are both defensible.</p></aside>
+  <aside class="notes"><p>Presses 1 to 4: the four steps. Press 5: what the floor costs and buys.</p><p>Proportional allocation alone would give the mixed-WARRANTY stratum (16 of 30,000) under one item. The floor of six is the office's choice; a larger golden set or a higher floor are both defensible.</p></aside>
 </section>
 
 <section class="slide" data-label="Coverage" id="stratified-coverage" data-lo="LO3">
@@ -342,7 +342,7 @@ def status(row):
   <div class="kicker">Checkpoint</div>
   <h2>Which response fits R5?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 has scored about 0.72 throughout. What should happen to R5's work?</p>
+    <p class="lead">R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 averages about 0.72 over the ten days, with no fall. What should happen to R5's work?</p>
     <div class="opts">
       <div class="opt" data-why="Applies the steady-low response to a rater whose problem is recent">Put R5 on double labelling from now on, like R6</div>
       <div class="opt" data-why="Discards good work from before the change">Re-label everything R5 has ever labelled</div>
@@ -390,10 +390,10 @@ def status(row):
 </section>
 
 <section class="slide" data-label="One pattern" id="arabic-digits-leak" data-lo="LO3">
-  <div class="kicker">40 complaints with personal data</div>
+  <div class="kicker">40 complaints, 30 with personal data</div>
   <h2>Does one phone-number pattern hide every identifier?</h2>
   <div class="cols cols-2">
-    <div class="stat frag" data-frag="a"><div class="big">19 of 40</div><div class="lbl">complaints still carry an identifier after a pattern for mobile numbers in Latin digits</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">20 of 40</div><div class="lbl">complaints still carry an identifying number after a pattern for mobile numbers in Latin digits</div></div>
     <pre class="code s frag" data-frag="b" data-file="mask(text)"><code class="language-python">t = text.translate(B.TO_LATIN)   # ٠١٢ → 012
 for name in ["IBAN", "EMAIL", "PHONE",
              "NATIONAL_ID"]:
@@ -402,7 +402,7 @@ for name in ["IBAN", "EMAIL", "PHONE",
   </div>
   <p class="small mt frag" data-frag="b">Arabic-Indic digits become Latin digits first; then one pattern for each kind of identifier.</p>
   <p class="small mt-s frag" data-frag="c">After full masking, 40 of 40 are classified safe to send.</p>
-  <aside class="notes"><p>Ask: one pattern hides mobile numbers; in how many of the 40 complaints does an identifier still get through? Press 1: 19. Press 2: what full masking does about it. Press 3: the result.</p><p>From the Lab 2.4 solution run. The naive pattern only replaces Latin-digit mobile numbers, so IBANs, ID numbers and Arabic-Indic phone numbers pass. The residual check (seven digits in a row, in either digit set) is the safety net under the patterns: it fails closed.</p></aside>
+  <aside class="notes"><p>Ask: one pattern hides mobile numbers; in how many of the 40 complaints does an identifier still get through? Press 1: 20 still carry a number; counting e-mail addresses too, 24. Press 2: what full masking does about it. Press 3: the result.</p><p>From the Lab 2.4 solution run. The naive pattern only replaces Latin-digit mobile numbers, so IBANs, ID numbers and Arabic-Indic phone numbers pass. The residual check (seven digits in a row, in either digit set) is the safety net under the patterns: it fails closed.</p></aside>
 </section>
 
 <section class="slide" data-label="Pre-labels" id="prelabel-call" data-lo="LO3">

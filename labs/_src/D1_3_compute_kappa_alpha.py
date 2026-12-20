@@ -218,7 +218,7 @@ except NotImplementedError:
 # ## Checkpoint
 #
 # 1. Two raters agree on 90% of complaints about a category that 90% of complaints belong to. What is kappa likely to be, and why?
-#    <details><summary>Answer</summary>Near zero: chance agreement is already about 0.82 when both say the common category almost always, so little agreement is left above chance.</details>
+#    <details><summary>Answer</summary>About 0.44, far below 0.90: chance agreement is already about 0.82 when both say the common category 90% of the time, so little agreement is left above chance.</details>
 # 2. Why report alpha by language variety and not only overall?
 #    <details><summary>Answer</summary>An overall figure can hide a variety where the labels are unreliable; the analysis that uses the labels inherits that weakness for those complainants.</details>
 # 3. Why does WARRANTY's interval come out so wide?

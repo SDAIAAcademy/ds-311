@@ -10,7 +10,7 @@
 # affected outputs and write the incident note with the answer.
 #
 # **Reference state.** `data/runs/`: for each run (`run_a`, September; `run_b`, October) the staged
-# extract, `run_log.json`, `lineage.jsonl` (OpenLineage events) and `figures.csv`; the two versions of
+# extract, `run_log.json`, `lineage.jsonl` (events modelled on OpenLineage, simplified) and `figures.csv`; the two versions of
 # the regions table; `git_log.txt`, the commits between the runs.
 #
 # **Tasks**
@@ -217,7 +217,7 @@ try:
     # BEGIN SOLUTION
     NOTE = {
         "what happened": "August's complaint rate for R04 was published at 48.06 per 100,000 in September and republished at 39.14 in October.",
-        "root cause": "Commit c9d05b3 changed the dedupe key to customer, merchant and day. It merges complaints about different products from one merchant on one day: it dropped 72 R04 August complaints, of which only 4 were resubmissions.",
+        "root cause": "Commit c9d05b3 changed the dedupe key to customer, merchant and day. It merges complaints about different products from one merchant on one day: it dropped 72 R04 August complaints, of which only 2 were resubmissions.",
         "other changes, both correct": "260 late arrivals for August (+30 in R04) and the regions table 2026.2 (R04 population up 5.5%).",
         "affected outputs": f"the prepared table, and the August rate of {len(affected)} regions off by more than 1% ({', '.join(affected)}); R04 by far the most.",
         "correction": "Dedupe on customer, merchant and product within one day; keep the late arrivals and the new population.",

@@ -55,11 +55,11 @@
     <tr><td>Complaint texts in four language varieties</td><td class="num">30,000</td><td>Days 1 and 2</td></tr>
     <tr><td>Trial labels (the <dfn>pilot</dfn>): three raters, two rounds</td><td class="num">300 x 3 x 2</td><td>Day 1</td></tr>
     <tr><td>Six raters over ten days</td><td class="num">2,986 labels</td><td>Day 2</td></tr>
-    <tr><td>Four source tables with planted defects</td><td class="num">30,300 rows</td><td>Days 3 and 4</td></tr>
+    <tr><td>Four source tables with planted defects</td><td class="num">60,614 rows</td><td>Days 3 and 4</td></tr>
     <tr><td>Two runs of the preparation, with their records</td><td class="num">2 runs</td><td>Day 4</td></tr>
   </table>
   <p class="small mt-s">About 18% of the texts carry invented personal data, hidden before any model call on Day 2.</p>
-  <aside class="notes"><p>A reference table: read the first column, and say the pilot in a sentence: a small trial before the real labelling.</p><p>Numbers come from labs/data/reference/summary.json, written by the generator. The planted personal data covers phone numbers, e-mail addresses, ID numbers and IBANs. It is invented but realistic in form, which is the point: masking on Day 2 has to catch it, including phone numbers written in Arabic-Indic digits.</p></aside>
+  <aside class="notes"><p>A reference table: read the first column, and say the pilot in a sentence: a small trial before the real labelling.</p><p>Numbers come from labs/data/reference/summary.json, written by the generator; Lab 3.1 prints the rows of the four tables (30,300 complaints, 153 merchants, 13 regions and 30,148 case actions). The planted personal data covers phone numbers, e-mail addresses, ID numbers and IBANs. It is invented but realistic in form, which is the point: masking on Day 2 has to catch it, including phone numbers written in Arabic-Indic digits.</p></aside>
 </section>
 
 <section class="slide" data-label="Setup" id="setup-check">
@@ -197,14 +197,14 @@ uv run jupyter lab</code></pre>
     <div class="frag card c-cyan" data-frag="b"><h4>A locked spreadsheet</h4><p class="small mb0">Validation lists, protected columns, one sheet per rater.</p></div>
     <div class="frag card c-coral" data-frag="c"><h4>What all need</h4><p class="small mb0">Rater id, item id, guideline version and time spent on every label.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: platforms. Press 2: a spreadsheet is enough to start. Press 3: what to insist on in either.</p><p>Tool names are examples, not endorsements; check versions before a cohort (Label Studio and Argilla both released new versions in 2026). Whatever the tool, insist on the export carrying the guideline version: without it, round 1 and round 2 cannot be compared.</p></aside>
+  <aside class="notes"><p>Press 1: platforms. Press 2: a spreadsheet is enough to start. Press 3: what to insist on in either.</p><p>Tool names are examples, not endorsements; check versions before a cohort (Label Studio released new versions in 2026; Argilla's latest release, 2.8.0, is from March 2025, and its authors plan no new features). Whatever the tool, insist on the export carrying the guideline version: without it, round 1 and round 2 cannot be compared.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>What does a pile of splits on one pair tell you?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">In a pilot, 70% of all disagreements fall on DEFECT against REFUND, and the rest spread thinly. What is the most likely cause?</p>
+    <p class="lead">In a pilot, 70% of all disagreements fall on DEFECT against REFUND, across all three rater pairs; the rest spread thinly. What is the most likely cause?</p>
     <div class="opts">
       <div class="opt" data-ok>The schema does not say which question the label answers</div>
       <div class="opt" data-why="Treats a systematic pattern as random error: tiredness would spread over every pair">The raters were tired and misread the texts</div>
@@ -213,7 +213,7 @@ uv run jupyter lab</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Random error spreads over many pairs; a pile on one pair is two readings of the schema.</div>
   </div>
-  <aside class="notes"><p>Answer: A. If many choose C: one rater could produce such a pile, if the other two agree with each other, so check the pattern by rater before blaming one.</p></aside>
+  <aside class="notes"><p>Answer: A. If many choose C: one rater could produce such a pile, if the other two agreed with each other, but here all three pairs split. Check the pattern by rater before blaming one.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
@@ -442,7 +442,7 @@ uv run jupyter lab</code></pre>
     <li class="frag" data-frag="d">Alpha by language variety.</li>
     <li class="frag" data-frag="e">The guideline version, raters and sample.</li>
   </ul>
-  <aside class="notes"><p>One line a press. Stop at press 3: leaving one rater out is how R3 is found.</p><p>There is no universal threshold. Krippendorff suggests relying on data with alpha of 0.8 or more and drawing tentative conclusions from 0.667 upwards; the office's labelling lead sets a threshold for each use, which is the defensible practice. Avoid quoting a threshold without its source.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
+  <aside class="notes"><p>One line a press. Stop at press 3: leaving R3 out lifts the WARRANTY alpha from 0.164 to 0.424, while the overall alpha hardly moves (0.594 to 0.601). Look by category, not only overall.</p><p>There is no universal threshold. Krippendorff suggests relying on data with alpha of 0.8 or more and drawing tentative conclusions from 0.667 upwards; the office's labelling lead sets a threshold for each use, which is the defensible practice. Avoid quoting a threshold without its source.</p><p>Sources: Krippendorff, Computing Krippendorff's Alpha-Reliability.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO2">

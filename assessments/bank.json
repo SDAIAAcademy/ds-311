@@ -437,7 +437,7 @@
       "explanation": "Stratum P: 20 / 50 = 0.40 of 2,000 = 800. Stratum Q: 3 / 150 = 0.02 of 28,000 = 560. Together 1,360 / 30,000 = 4.5%. The sample oversampled stratum P, so the unweighted 23 / 200 = 11.5% overstates the share.",
       "misconceptions": [
         "",
-        "Trusts the pre-label, which is right only about four times in five",
+        "Trusts the pre-label, which is right only about seven times in ten",
         "Uses an oversampled set as if it were a simple random sample",
         "Averages stratum shares without weighting them by stratum size"
       ],

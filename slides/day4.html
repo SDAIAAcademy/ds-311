@@ -35,7 +35,7 @@
     <tr><td>category_by_region.csv</td><td><code>1cdc3da2…</code></td><td class="frag" data-frag="a"><code>1cdc3da2…</code></td><td class="frag" data-frag="a">same, today</td></tr>
   </table>
   <p class="frag small mt-s" data-frag="b">On Tuesday one cell was re-run after a comment was edited. Nothing else changed.</p>
-  <aside class="notes"><p>Monday's hashes show from the start. Ask: the same notebook reads the same extract on Tuesday; how many of the three files match? Press 1: one of three. Press 2: what was different on Tuesday.</p><p>Hashes from the Lab 4.1 solution run; yours will differ on the first two files, which is the point. The third is the same only because both runs happened in one Python process: on another machine its column order changes. Nobody can say from the files which of the two rates market monitoring should publish.</p></aside>
+  <aside class="notes"><p>Monday's hashes show from the start. Ask: the same notebook reads the same extract on Tuesday; how many of the three files match? Press 1: one of three. Press 2: what was different on Tuesday.</p><p>Hashes from the Lab 4.1 solution run; the first two files will differ in yours too, which is the point. The third matched by luck: the shuffle picks which of two complaints from one customer is kept, they come from different regions, and in about half of the runs this file changes as well. In a new Python process its column order also changes. Nobody can say from the files which of the two rates market monitoring should publish.</p></aside>
 </section>
 
 <section class="slide" data-label="Four causes" id="four-causes" data-lo="LO5">
@@ -95,9 +95,9 @@
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>Which change makes the step repeatable?</h2>
+  <h2>Which change makes the step repeatable and explainable?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A dedupe cell shuffles the complaints with <code>df.sample(frac=1)</code>, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. What is the fix?</p>
+    <p class="lead">A dedupe cell shuffles the complaints with <code>df.sample(frac=1)</code>, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. Which fix is repeatable and tells readers which copy is kept?</p>
     <div class="opts">
       <div class="opt" data-ok>Sort by received date and complaint id, then keep the first: a rule anyone can state</div>
       <div class="opt" data-why="Makes the output repeatable but leaves the choice of copy arbitrary and unexplained">Add <code>random_state=1</code> to the shuffle</div>
@@ -106,7 +106,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> A seed makes the result repeatable; an explicit order makes it repeatable and explainable: "the earliest complaint is kept".</div>
   </div>
-  <aside class="notes"><p>Answer: A. B is acceptable for repeatability but leaves the analyst unable to say which copy is kept and why. The pipeline's dedupe orders by received date and complaint id.</p></aside>
+  <aside class="notes"><p>Answer: A. B makes the step repeatable but leaves the analyst unable to say which copy is kept and why. The pipeline's dedupe orders by received date and complaint id.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-1" data-auto="lab" data-lab="4.1">
@@ -195,7 +195,7 @@
     <tr><th>Choice</th><th>When it fits</th><th>What the published figure says</th></tr>
     <tr class="frag" data-frag="a"><td>Wait</td><td>the figure triggers an action that is hard to undo</td><td>"August: published once the call-centre file is complete"</td></tr>
     <tr class="frag" data-frag="b"><td>Publish, with completeness</td><td>readers can use a <dfn>provisional</dfn> figure, one marked as likely to change</td><td>"R04, August: 48.06, provisional: about 91% of the expected complaints"</td></tr>
-    <tr class="frag" data-frag="c"><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 260 late complaints added"</td></tr>
+    <tr class="frag" data-frag="c"><td>Revise later</td><td>a later run brings the late rows</td><td>"Revised on 5 October from 48.06: 30 late complaints added"</td></tr>
   </table>
   <p class="frag small mt-s" data-frag="d">Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.</p>
   <aside class="notes"><p>One choice a press, each with the sentence the reader sees. Press 4: two ways to measure completeness.</p><p>The office's rule, owned by the head of market monitoring: publish on the 5th; mark a figure provisional when any of its sources is under 98% complete; revise once, a month later, with a note. The completeness belongs in the run log next to each input, so the published file can state it. In Lab 4.3 the revision came without a note and mixed with a code change, and the office asked which figure was right.</p></aside>
@@ -205,7 +205,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>What does the report show after a blocked run?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The October run stops on A02: a channel's median amount tripled. Market monitoring's monthly report reads <code>published/monthly_rate.csv</code>. What does it show the next morning?</p>
+    <p class="lead">The October run stops on A02: a channel's median amount more than tripled. Market monitoring's monthly report reads <code>published/monthly_rate.csv</code>. What does it show the next morning?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes a stopped run still writes its partial results">October's figures, with the bad channel removed</div>
       <div class="opt" data-why="Thinks a block deletes the previous output">Nothing: the file is deleted</div>
@@ -286,7 +286,7 @@
       <li class="frag" data-frag="c">Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the event: the dedupe step of run B. Press 1: job and run. Press 2: the datasets. Press 3: how two runs are compared.</p><p>The events follow the OpenLineage object model (job, run, dataset, facets); the facets here are simplified, not the standard facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
+  <aside class="notes"><p>Read the event: the dedupe step of run B. Press 1: job and run. Press 2: the datasets. Press 3: how two runs are compared.</p><p>The events follow the OpenLineage object model (job, run, dataset, facets); these events are a simplified model of it. The standard requires eventTime, producer and schemaURL, which are left out here, and it has its own facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
 </section>
 
 <section class="slide" data-label="One at a time" id="one-at-a-time" data-lo="LO6">
@@ -298,7 +298,7 @@
     <div class="row"><span>+ new population</span><div class="frag bar c-teal" data-frag="b" style="--w:95%"></div><span class="frag val" data-frag="b">50.15</span></div>
     <div class="row"><span>+ new dedupe key</span><div class="frag bar c-coral" data-frag="c" style="--w:74%"></div><span class="frag val" data-frag="c">39.14</span></div>
   </div>
-  <p class="frag small mt" data-frag="d">Giving each change its share is <dfn data-term="attribution">attribution</dfn>. The new key dropped 72 complaints; only 4 were the same complaint sent again.</p>
+  <p class="frag small mt" data-frag="d">Giving each change its share is <dfn data-term="attribution">attribution</dfn>. The new key dropped 72 complaints; only 2 were the same complaint sent again.</p>
   <aside class="notes"><p>The September figure and the three changes show from the start. Ask the question of the heading: which change caused the fall? Vote; each row adds one change to the row above, so the last total alone is no answer. Then add one change a press. Press 1: the late arrivals raise it. Press 2: the new population lowers it a little. Press 3: the new key, a fall of 11.01. Press 4: what the key removed, and the name of the method.</p><p>Figures are per 100,000 residents. The order follows when each change reached the pipeline. The key merges complaints about different products bought from one merchant on one day: a cluster of such complaints arrived in R04 in August. Late arrivals (+30) and the new population are both right.</p></aside>
 </section>
 
@@ -417,7 +417,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> A number taken from the run that produced the table can be checked and regenerated; a rounded or borrowed one cannot.</div>
   </div>
-  <aside class="notes"><p>Answer: B. D is the subtle one: Lab 3.2's counts (927 complaint failures) came from another run with another gate order.</p></aside>
+  <aside class="notes"><p>Answer: B. D is the subtle one: Lab 3.2's 927 counts rule failures, and some complaints fail two rules; this run log counts 915 distinct complaints.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">

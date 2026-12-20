@@ -16,7 +16,7 @@ OPS = {"mustBe": lambda v, t: v == t, "mustNotBe": lambda v, t: v != t, "mustBeG
 
 def compile_clause(table: str, column: str | None, c: dict) -> str:
     if c.get("type") == "sql":
-        return c["query"].replace("${object}", table).replace("${property}", column or "")
+        return c["query"].replace("{object}", table).replace("{property}", column or "")
     m = c["metric"]
     if m == "rowCount":
         return f"SELECT count(*) FROM {table}"

@@ -7,7 +7,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Who needs which response?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 stayed between 0.68 and 0.79. What do you do?</p>
+    <p class="lead">Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 scored 0.68, then 0.79. What do you do?</p>
     <div class="opts">
       <div class="opt" data-why="Lets two similar averages hide two different histories">Coach both raters the same way</div>
       <div class="opt" data-ok>Re-check R5's recent labels; coach R6 and double-label its work</div>
@@ -99,7 +99,7 @@ FROM complaints</code></pre>
     <div class="row"><span>App, August</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">SAR 54,706</span></div>
   </div>
   <p class="small mt frag" data-frag="b">The new app export sent halalas, 100 to a riyal. A <dfn data-term="batch defect|batch defects">batch defect</dfn> moves every row; a limit on one row sees only some.</p>
-  <p class="small mt-s frag" data-frag="c">Only 619 of the 1,195 amounts pass SAR 50,000.</p>
+  <p class="small mt-s frag" data-frag="c">Only 619 of the 1,194 amounts pass SAR 50,000.</p>
   <aside class="notes"><p>Three medians show from the start. Press 1: the app in August. Ask: what could multiply a median by about a hundred? Press 2: the unit. Press 3: how many rows a limit of SAR 50,000 would catch.</p><p>The app vendor changed its export in August. A row-level rule on the maximum sees only the larger amounts; the batch moved as a whole. This is why Lab 3.2 has a second accuracy rule on the monthly median by channel. August's refund figures would have been wrong for every app complaint.</p></aside>
 </section>
 
@@ -129,14 +129,14 @@ FROM complaints</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Is the maximum enough?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. What does his rule miss?</p>
+    <p class="lead">The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. Which of those amounts does his rule miss?</p>
     <div class="opts">
       <div class="opt" data-ok>The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them</div>
-      <div class="opt" data-why="Assumes multiplying by 100 pushes every amount over the limit">Nothing: every halala amount is above SAR 50,000</div>
-      <div class="opt" data-why="Confuses a unit error with a duplicate">The duplicated complaints of August</div>
+      <div class="opt" data-why="Assumes multiplying by 100 pushes every amount over the limit">None: every halala amount is above SAR 50,000</div>
+      <div class="opt" data-why="Confuses a unit error with a duplicate">Only the amounts of August's duplicated complaints</div>
       <div class="opt" data-why="Thinks the threshold, not the level of the check, is the problem">Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A unit error moves the whole batch; a row rule sees only the rows it pushes past the limit. 619 of 1,195 rows passed SAR 50,000.</div>
+    <div class="callout tip why"><b>Why.</b> A unit error moves the whole batch; a row rule sees only the rows it pushes past the limit. 619 of 1,194 rows passed SAR 50,000.</div>
   </div>
   <aside class="notes"><p>Answer: A. D is tempting: any fixed limit still misses small purchases multiplied by 100. Look at the medians by month and channel instead.</p></aside>
 </section>
@@ -203,7 +203,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <div class="frag card c-coral" data-frag="b"><h4>On the clean extract</h4><p class="small mb0">The same eleven rules on the same month without defects: no row fails.</p></div>
   </div>
   <div class="frag callout warn small mt" data-frag="c"><b>What goes wrong.</b> A rule that fires on good data trains people to ignore it, and then to switch it off.</div>
-  <aside class="notes"><p>Press 1: the defects we know are there. Press 2: the test people forget. Press 3: what a noisy rule does to its readers.</p><p>The eight: 60 duplicates, 600 regions, 170 codes, 85 dates out of order, 1,195 halala amounts, 12 future dates, 150 orphan actions, 3 registry duplicates. The trainer's list of seeded defects is in data/reference/seeded_defects.json. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. The pipeline's dedupe step removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.</p></aside>
+  <aside class="notes"><p>Press 1: the defects we know are there. Press 2: the test people forget. Press 3: what a noisy rule does to its readers.</p><p>The eight: 60 duplicates, 600 regions, 170 codes, 85 dates out of order, 1,194 halala amounts, 12 future dates, 150 orphan actions, 3 registry duplicates. The trainer's list of seeded defects is in data/reference/seeded_defects.json. A02 counts 1,195: the extra row has a correct amount but a planted future date, so it is alone in its month and channel. The ninth defect, 240 resubmissions, is valid row by row: no rule catches it. The pipeline's dedupe step removes them on Day 4, and Lab 4.3 shows what a wrong dedupe key does to a published figure.</p></aside>
 </section>
 
 <section class="slide" data-label="Types first" id="schema-at-read" data-lo="LO4">
@@ -456,8 +456,8 @@ schema:
 - name: amount_sar
   quality:
   - type: sql
-    query: SELECT count(*) FROM ${object}
-           WHERE ${property} &gt; 50000
+    query: SELECT count(*) FROM {object}
+           WHERE {property} &gt; 50000
     mustBe: 0</code></pre>
     <ul class="bullets">
       <li class="frag" data-frag="a">A <dfn data-term="quality clause|quality clauses|clause|clauses">quality clause</dfn> sets a limit on one number.</li>

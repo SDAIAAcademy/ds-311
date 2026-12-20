@@ -72,7 +72,7 @@ def make(out: Path, seed: int, defect: str | None) -> None:
         boundary = rng.random() < 0.12
         if boundary:
             (a, b), txts = rng.choice(list(BOUNDARY.items()))
-            truth = a  # the reference decision: the cause, not the place
+            truth = a  # the reference decision: the first category of the pair
             text = txts["english" if var == "english" else ("gulf" if var in ("gulf", "mixed") else "msa")]
         else:
             truth = rng.choices(CATS, [0.3, 0.2, 0.2, 0.2, 0.1])[0]
