@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -116,11 +116,11 @@ Every step returns `rows_in`, `rows_out` and its parameters: the record of the r
 
 - **Pinned versions.** A lock file fixes the exact version of every package, here DuckDB 2.0.0; the log records which one ran.
 
-#### [day4#checkpoint-1] Which change makes the step repeatable?
+#### [day4#checkpoint-1] Which change makes the step repeatable and explainable?
 
 *Checkpoint*
 
-**Question:** A dedupe cell shuffles the complaints with `df.sample(frac=1)`, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. What is the fix?
+**Question:** A dedupe cell shuffles the complaints with `df.sample(frac=1)`, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. Which fix is repeatable and tells readers which copy is kept?
 
 - A. Sort by received date and complaint id, then keep the first: a rule anyone can state
 - B. Add `random_state=1` to the shuffle
@@ -221,7 +221,7 @@ Deleting a quarantined complaint orphans its actions, so the next rule judges a 
 | --- | --- | --- |
 | Wait | the figure triggers an action that is hard to undo | "August: published once the call-centre file is complete" |
 | Publish, with completeness | readers can use a provisional figure, one marked as likely to change | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
-| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 260 late complaints added" |
+| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 30 late complaints added" |
 
 Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.
 
@@ -229,7 +229,7 @@ Completeness of a source: rows received against the rows its normal months lead 
 
 *Checkpoint*
 
-**Question:** The October run stops on A02: a channel's median amount tripled. Market monitoring's monthly report reads `published/monthly_rate.csv`. What does it show the next morning?
+**Question:** The October run stops on A02: a channel's median amount more than tripled. Market monitoring's monthly report reads `published/monthly_rate.csv`. What does it show the next morning?
 
 - A. October's figures, with the bad channel removed
 - B. Nothing: the file is deleted
@@ -329,7 +329,7 @@ Course map: Day 4 of 4, session 3 of 4
 | + new population | 50.15 |
 | + new dedupe key | 39.14 |
 
-Giving each change its share is attribution. The new key dropped 72 complaints; only 4 were the same complaint sent again.
+Giving each change its share is attribution. The new key dropped 72 complaints; only 2 were the same complaint sent again.
 
 #### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
 

@@ -38,7 +38,7 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "In a pilot, 70% of all disagreements fall on DEFECT against REFUND, and the rest spread thinly. What is the most likely cause?",
+      "prompt": "In a pilot, 70% of all disagreements fall on DEFECT against REFUND, across all three rater pairs; the rest spread thinly. What is the most likely cause?",
       "options": [
         "The schema does not say which question the label answers",
         "The raters were tired and misread the texts",
@@ -67,8 +67,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 18
     },
     {
@@ -103,8 +103,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 28
     },
     {
@@ -139,8 +139,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 37
     },
     {
@@ -175,8 +175,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 46
     },
     {
@@ -211,8 +211,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 2
     },
     {
@@ -247,8 +247,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 12
     },
     {
@@ -283,14 +283,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 21
     },
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 has scored about 0.72 throughout. What should happen to R5's work?",
+      "prompt": "R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 averages about 0.72 over the ten days, with no fall. What should happen to R5's work?",
       "options": [
         "Put R5 on double labelling from now on, like R6",
         "Re-label everything R5 has ever labelled",
@@ -319,8 +319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 30
     },
     {
@@ -355,14 +355,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 40
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 stayed between 0.68 and 0.79. What do you do?",
+      "prompt": "Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 scored 0.68, then 0.79. What do you do?",
       "options": [
         "Coach both raters the same way",
         "Re-check R5's recent labels; coach R6 and double-label its work",
@@ -391,18 +391,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 2
     },
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: \"no amount above SAR 50,000\". August's app batch was sent in halalas. What does his rule miss?",
+      "prompt": "The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: \"no amount above SAR 50,000\". August's app batch was sent in halalas. Which of those amounts does his rule miss?",
       "options": [
         "The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them",
-        "Nothing: every halala amount is above SAR 50,000",
-        "The duplicated complaints of August",
+        "None: every halala amount is above SAR 50,000",
+        "Only the amounts of August's duplicated complaints",
         "Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000"
       ],
       "key": {
@@ -417,7 +417,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A unit error moves the whole batch; a row rule sees only the rows it pushes past the limit. 619 of 1,195 rows passed SAR 50,000.",
+      "explanation": "A unit error moves the whole batch; a row rule sees only the rows it pushes past the limit. 619 of 1,194 rows passed SAR 50,000.",
       "misconceptions": [
         "",
         "Assumes multiplying by 100 pushes every amount over the limit",
@@ -427,8 +427,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 11
     },
     {
@@ -463,8 +463,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 20
     },
     {
@@ -499,8 +499,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 32
     },
     {
@@ -535,8 +535,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 40
     },
     {
@@ -571,14 +571,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 2
     },
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "A dedupe cell shuffles the complaints with df.sample(frac=1), then keeps the first copy of each customer, merchant and product. Two runs keep different copies. What is the fix?",
+      "prompt": "A dedupe cell shuffles the complaints with df.sample(frac=1), then keeps the first copy of each customer, merchant and product. Two runs keep different copies. Which fix is repeatable and tells readers which copy is kept?",
       "options": [
         "Sort by received date and complaint id, then keep the first: a rule anyone can state",
         "Add random_state=1 to the shuffle",
@@ -607,14 +607,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 9
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "The October run stops on A02: a channel's median amount tripled. Market monitoring's monthly report reads published/monthly_rate.csv. What does it show the next morning?",
+      "prompt": "The October run stops on A02: a channel's median amount more than tripled. Market monitoring's monthly report reads published/monthly_rate.csv. What does it show the next morning?",
       "options": [
         "October's figures, with the bad channel removed",
         "Nothing: the file is deleted",
@@ -643,8 +643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 18
     },
     {
@@ -679,8 +679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 19
     },
     {
@@ -715,8 +715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 28
     },
     {
@@ -751,8 +751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 35
     },
     {
@@ -787,8 +787,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-rise-or-raters",
@@ -822,8 +822,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 12
     },
     {
@@ -858,8 +858,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-order",
@@ -893,8 +893,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-wellbeing",
@@ -928,8 +928,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-first-rule",
@@ -963,8 +963,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 23
     },
     {
@@ -999,8 +999,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-rare",
@@ -1034,8 +1034,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-kappa-rare",
@@ -1069,8 +1069,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 31
     },
     {
@@ -1105,8 +1105,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-changelog",
@@ -1141,8 +1141,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d1-revise-two",
@@ -1177,8 +1177,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 42
     },
     {
@@ -1213,8 +1213,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-proxy",
@@ -1248,8 +1248,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-weighted-share",
@@ -1276,15 +1276,15 @@
       "explanation": "Stratum P: 20 / 50 = 0.40 of 2,000 = 800. Stratum Q: 3 / 150 = 0.02 of 28,000 = 560. Together 1,360 / 30,000 = 4.5%. The sample oversampled stratum P, so the unweighted 23 / 200 = 11.5% overstates the share.",
       "misconceptions": [
         "",
-        "Trusts the pre-label, which is right only about four times in five",
+        "Trusts the pre-label, which is right only about seven times in ten",
         "Uses an oversampled set as if it were a simple random sample",
         "Averages stratum shares without weighting them by stratum size"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 10
     },
     {
@@ -1319,8 +1319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-routing",
@@ -1354,8 +1354,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-pass-rule",
@@ -1389,8 +1389,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 17
     },
     {
@@ -1425,8 +1425,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-limit",
@@ -1460,8 +1460,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-drift-who",
@@ -1495,8 +1495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 26
     },
     {
@@ -1531,8 +1531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-cost",
@@ -1566,8 +1566,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d2-design-budget",
@@ -1601,8 +1601,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 37
     },
     {
@@ -1637,8 +1637,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-text-load",
@@ -1672,8 +1672,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-owner",
@@ -1707,8 +1707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-batch-currency",
@@ -1742,8 +1742,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 9
     },
     {
@@ -1778,8 +1778,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-clean",
@@ -1813,8 +1813,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-threshold-stop",
@@ -1848,8 +1848,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 15
     },
     {
@@ -1884,8 +1884,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 19
     },
     {
@@ -1920,8 +1920,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 25
     },
     {
@@ -1956,8 +1956,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 30
     },
     {
@@ -1992,8 +1992,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d3-breaking-two",
@@ -2028,8 +2028,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 39
     },
     {
@@ -2064,8 +2064,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-lock",
@@ -2099,8 +2099,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-sorted-same",
@@ -2134,8 +2134,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 6
     },
     {
@@ -2170,8 +2170,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-clean-checkout",
@@ -2205,8 +2205,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-provisional",
@@ -2240,8 +2240,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 17
     },
     {
@@ -2276,8 +2276,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 17
     },
     {
@@ -2312,8 +2312,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-attribution",
@@ -2347,8 +2347,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-newer",
@@ -2382,8 +2382,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-lineage",
@@ -2417,8 +2417,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-lineage-denominator",
@@ -2452,8 +2452,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 24
     },
     {
@@ -2488,8 +2488,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 25
     },
     {
@@ -2525,8 +2525,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000
     },
     {
       "id": "q-d4-datasheet-count",
@@ -2560,8 +2560,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730650000,
-      "updatedAt": 1797730650000,
+      "createdAt": 1797760565000,
+      "updatedAt": 1797760565000,
       "slide": 32
     }
   ]

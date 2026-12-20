@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-311/index.html"
@@ -211,4 +211,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit f0566a2
+Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit 33656a9

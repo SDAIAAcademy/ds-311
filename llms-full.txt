@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -94,7 +94,7 @@ The case organisation: a fictional regulator with 30,000 synthetic complaints in
 | Complaint texts in four language varieties | 30,000 | Days 1 and 2 |
 | Trial labels (the pilot): three raters, two rounds | 300 x 3 x 2 | Day 1 |
 | Six raters over ten days | 2,986 labels | Day 2 |
-| Four source tables with planted defects | 30,300 rows | Days 3 and 4 |
+| Four source tables with planted defects | 60,614 rows | Days 3 and 4 |
 | Two runs of the preparation, with their records | 2 runs | Day 4 |
 
 About 18% of the texts carry invented personal data, hidden before any model call on Day 2.
@@ -223,7 +223,7 @@ The largest disagreeing pairs; three more have 2 each.
 
 *Checkpoint*
 
-**Question:** In a pilot, 70% of all disagreements fall on DEFECT against REFUND, and the rest spread thinly. What is the most likely cause?
+**Question:** In a pilot, 70% of all disagreements fall on DEFECT against REFUND, across all three rater pairs; the rest spread thinly. What is the most likely cause?
 
 - A. The schema does not say which question the label answers
 - B. The raters were tired and misread the texts
@@ -683,7 +683,7 @@ Each group is a stratum; to stratify, use what is known before labelling.
 
 - The **true category** is what labelling produces: not available yet.
 - The **language variety** is known from language detection.
-- A pre-label, a first guess from keywords or a model, is known, and right about four times in five.
+- A pre-label, a first guess from keywords or a model, is known, and right about seven times in ten.
 - Four varieties times six pre-labels: 24 strata.
 
 - **The smallest strata.** Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.
@@ -960,7 +960,7 @@ R6 labels almost three times as fast as R2 and was below the line from the start
 
 *Checkpoint*
 
-**Question:** R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 has scored about 0.72 throughout. What should happen to R5's work?
+**Question:** R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 averages about 0.72 over the ten days, with no fall. What should happen to R5's work?
 
 - A. Put R5 on double labelling from now on, like R6
 - B. Re-label everything R5 has ever labelled
@@ -1016,9 +1016,9 @@ SDAIA's Generative AI Guidelines for Government tell staff not to enter data cla
 
 #### [day2#arabic-digits-leak] Does one phone-number pattern hide every identifier?
 
-*40 complaints with personal data*
+*40 complaints, 30 with personal data*
 
-**19 of 40** complaints still carry an identifier after a pattern for mobile numbers in Latin digits
+**20 of 40** complaints still carry an identifying number after a pattern for mobile numbers in Latin digits
 
 ```python
 # file: mask(text)
@@ -1133,7 +1133,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 2*
 
-**Question:** Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 stayed between 0.68 and 0.79. What do you do?
+**Question:** Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 scored 0.68, then 0.79. What do you do?
 
 - A. Coach both raters the same way
 - B. Re-check R5's recent labels; coach R6 and double-label its work
@@ -1235,7 +1235,7 @@ FROM complaints
 
 The new app export sent halalas, 100 to a riyal. A batch defect moves every row; a limit on one row sees only some.
 
-Only 619 of the 1,195 amounts pass SAR 50,000.
+Only 619 of the 1,194 amounts pass SAR 50,000.
 
 #### [day3#rule-anatomy] A rule says who owns it, what it checks and how much failure is accepted
 
@@ -1262,11 +1262,11 @@ dict(id="C01", dimension="completeness",
 
 *Checkpoint*
 
-**Question:** The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. What does his rule miss?
+**Question:** The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. Which of those amounts does his rule miss?
 
 - A. The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them
-- B. Nothing: every halala amount is above SAR 50,000
-- C. The duplicated complaints of August
+- B. None: every halala amount is above SAR 50,000
+- C. Only the amounts of August's duplicated complaints
 - D. Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000
 
 #### [day3#lab-3-1] Profile four tables, propose rules
@@ -1603,8 +1603,8 @@ schema:
 - name: amount_sar
   quality:
   - type: sql
-    query: SELECT count(*) FROM ${object}
-           WHERE ${property} > 50000
+    query: SELECT count(*) FROM {object}
+           WHERE {property} > 50000
     mustBe: 0
 ```
 
@@ -1786,11 +1786,11 @@ Every step returns `rows_in`, `rows_out` and its parameters: the record of the r
 
 - **Pinned versions.** A lock file fixes the exact version of every package, here DuckDB 2.0.0; the log records which one ran.
 
-#### [day4#checkpoint-1] Which change makes the step repeatable?
+#### [day4#checkpoint-1] Which change makes the step repeatable and explainable?
 
 *Checkpoint*
 
-**Question:** A dedupe cell shuffles the complaints with `df.sample(frac=1)`, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. What is the fix?
+**Question:** A dedupe cell shuffles the complaints with `df.sample(frac=1)`, then keeps the first copy of each customer, merchant and product. Two runs keep different copies. Which fix is repeatable and tells readers which copy is kept?
 
 - A. Sort by received date and complaint id, then keep the first: a rule anyone can state
 - B. Add `random_state=1` to the shuffle
@@ -1891,7 +1891,7 @@ Deleting a quarantined complaint orphans its actions, so the next rule judges a 
 | --- | --- | --- |
 | Wait | the figure triggers an action that is hard to undo | "August: published once the call-centre file is complete" |
 | Publish, with completeness | readers can use a provisional figure, one marked as likely to change | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
-| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 260 late complaints added" |
+| Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 30 late complaints added" |
 
 Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.
 
@@ -1899,7 +1899,7 @@ Completeness of a source: rows received against the rows its normal months lead 
 
 *Checkpoint*
 
-**Question:** The October run stops on A02: a channel's median amount tripled. Market monitoring's monthly report reads `published/monthly_rate.csv`. What does it show the next morning?
+**Question:** The October run stops on A02: a channel's median amount more than tripled. Market monitoring's monthly report reads `published/monthly_rate.csv`. What does it show the next morning?
 
 - A. October's figures, with the bad channel removed
 - B. Nothing: the file is deleted
@@ -1999,7 +1999,7 @@ Course map: Day 4 of 4, session 3 of 4
 | + new population | 50.15 |
 | + new dedupe key | 39.14 |
 
-Giving each change its share is attribution. The new key dropped 72 complaints; only 4 were the same complaint sent again.
+Giving each change its share is attribution. The new key dropped 72 complaints; only 2 were the same complaint sent again.
 
 #### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
 

@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -77,7 +77,7 @@ The case organisation: a fictional regulator with 30,000 synthetic complaints in
 | Complaint texts in four language varieties | 30,000 | Days 1 and 2 |
 | Trial labels (the pilot): three raters, two rounds | 300 x 3 x 2 | Day 1 |
 | Six raters over ten days | 2,986 labels | Day 2 |
-| Four source tables with planted defects | 30,300 rows | Days 3 and 4 |
+| Four source tables with planted defects | 60,614 rows | Days 3 and 4 |
 | Two runs of the preparation, with their records | 2 runs | Day 4 |
 
 About 18% of the texts carry invented personal data, hidden before any model call on Day 2.
@@ -206,7 +206,7 @@ The largest disagreeing pairs; three more have 2 each.
 
 *Checkpoint*
 
-**Question:** In a pilot, 70% of all disagreements fall on DEFECT against REFUND, and the rest spread thinly. What is the most likely cause?
+**Question:** In a pilot, 70% of all disagreements fall on DEFECT against REFUND, across all three rater pairs; the rest spread thinly. What is the most likely cause?
 
 - A. The schema does not say which question the label answers
 - B. The raters were tired and misread the texts

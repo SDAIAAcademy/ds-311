@@ -49,7 +49,7 @@ schema:
     logicalType: string
     physicalType: VARCHAR
     required: true
-    description: app, web or call centre
+    description: app, web, call centre or email
   - name: merchant_id
     logicalType: string
     physicalType: VARCHAR
@@ -79,7 +79,7 @@ schema:
     description: Disputed amount in Saudi riyals
     quality:
     - type: sql
-      query: SELECT count(*) FROM ${object} WHERE ${property} > 50000
+      query: SELECT count(*) FROM {object} WHERE {property} > 50000
       mustBe: 0
       description: No consumer amount above SAR 50,000 (rule A01)
   - name: region_code
@@ -118,7 +118,7 @@ schema:
     description: Days from received to closed; empty while open
     quality:
     - type: sql
-      query: SELECT count(*) FROM ${object} WHERE ${property} < 0
+      query: SELECT count(*) FROM {object} WHERE {property} < 0
       mustBe: 0
       description: Closed on or after received (rule K01)
   quality:

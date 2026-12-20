@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 2*
 
-**Question:** Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 stayed between 0.68 and 0.79. What do you do?
+**Question:** Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 scored 0.68, then 0.79. What do you do?
 
 - A. Coach both raters the same way
 - B. Re-check R5's recent labels; coach R6 and double-label its work
@@ -129,7 +129,7 @@ FROM complaints
 
 The new app export sent halalas, 100 to a riyal. A batch defect moves every row; a limit on one row sees only some.
 
-Only 619 of the 1,195 amounts pass SAR 50,000.
+Only 619 of the 1,194 amounts pass SAR 50,000.
 
 #### [day3#rule-anatomy] A rule says who owns it, what it checks and how much failure is accepted
 
@@ -156,11 +156,11 @@ dict(id="C01", dimension="completeness",
 
 *Checkpoint*
 
-**Question:** The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. What does his rule miss?
+**Question:** The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: "no amount above SAR 50,000". August's app batch was sent in halalas. Which of those amounts does his rule miss?
 
 - A. The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them
-- B. Nothing: every halala amount is above SAR 50,000
-- C. The duplicated complaints of August
+- B. None: every halala amount is above SAR 50,000
+- C. Only the amounts of August's duplicated complaints
 - D. Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000
 
 #### [day3#lab-3-1] Profile four tables, propose rules
@@ -497,8 +497,8 @@ schema:
 - name: amount_sar
   quality:
   - type: sql
-    query: SELECT count(*) FROM ${object}
-           WHERE ${property} > 50000
+    query: SELECT count(*) FROM {object}
+           WHERE {property} > 50000
     mustBe: 0
 ```
 

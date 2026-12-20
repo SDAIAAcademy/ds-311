@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -85,7 +85,7 @@ Each group is a stratum; to stratify, use what is known before labelling.
 
 - The **true category** is what labelling produces: not available yet.
 - The **language variety** is known from language detection.
-- A pre-label, a first guess from keywords or a model, is known, and right about four times in five.
+- A pre-label, a first guess from keywords or a model, is known, and right about seven times in ten.
 - Four varieties times six pre-labels: 24 strata.
 
 - **The smallest strata.** Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.
@@ -362,7 +362,7 @@ R6 labels almost three times as fast as R2 and was below the line from the start
 
 *Checkpoint*
 
-**Question:** R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 has scored about 0.72 throughout. What should happen to R5's work?
+**Question:** R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 averages about 0.72 over the ten days, with no fall. What should happen to R5's work?
 
 - A. Put R5 on double labelling from now on, like R6
 - B. Re-label everything R5 has ever labelled
@@ -418,9 +418,9 @@ SDAIA's Generative AI Guidelines for Government tell staff not to enter data cla
 
 #### [day2#arabic-digits-leak] Does one phone-number pattern hide every identifier?
 
-*40 complaints with personal data*
+*40 complaints, 30 with personal data*
 
-**19 of 40** complaints still carry an identifier after a pattern for mobile numbers in Latin digits
+**20 of 40** complaints still carry an identifying number after a pattern for mobile numbers in Latin digits
 
 ```python
 # file: mask(text)

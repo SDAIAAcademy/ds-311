@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:37:30Z",
-    "version": "2027.3.0",
-    "commit": "f0566a2"
+    "at": "2026-12-20T09:56:05Z",
+    "version": "2027.3.1",
+    "commit": "33656a9"
   },
   "lang": "en",
   "dir": "ltr",
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 0,
       "title": "Five sets of data, all synthetic",
-      "text": "What you will work with Five sets of data, all synthetic Data Size Used on Complaint texts in four language varieties 30,000 Days 1 and 2 Trial labels (the pilot): three raters, two rounds 300 x 3 x 2 Day 1 Six raters over ten days 2,986 labels Day 2 Four source tables with planted defects 30,300 rows Days 3 and 4 Two runs of the preparation, with their records 2 runs Day 4 About 18% of the texts carry invented personal data, hidden before any model call on Day 2.",
+      "text": "What you will work with Five sets of data, all synthetic Data Size Used on Complaint texts in four language varieties 30,000 Days 1 and 2 Trial labels (the pilot): three raters, two rounds 300 x 3 x 2 Day 1 Six raters over ten days 2,986 labels Day 2 Four source tables with planted defects 60,614 rows Days 3 and 4 Two runs of the preparation, with their records 2 runs Day 4 About 18% of the texts carry invented personal data, hidden before any model call on Day 2.",
       "href": "../slides/day1.html#what-the-data-holds"
     },
     {
@@ -168,7 +168,7 @@
       "n": 18,
       "session": 1,
       "title": "What does a pile of splits on one pair tell you?",
-      "text": "Checkpoint What does a pile of splits on one pair tell you? In a pilot, 70% of all disagreements fall on DEFECT against REFUND, and the rest spread thinly. What is the most likely cause? The schema does not say which question the label answers The raters were tired and misread the texts One rater needs retraining on the six codes The pilot is too small to show anything",
+      "text": "Checkpoint What does a pile of splits on one pair tell you? In a pilot, 70% of all disagreements fall on DEFECT against REFUND, across all three rater pairs; the rest spread thinly. What is the most likely cause? The schema does not say which question the label answers The raters were tired and misread the texts One rater needs retraining on the six codes The pilot is too small to show anything",
       "href": "../slides/day1.html#checkpoint-1"
     },
     {
@@ -510,7 +510,7 @@
       "n": 7,
       "session": 1,
       "title": "Split the complaints into groups, then draw from each",
-      "text": "Drawing rare cases on purpose Split the complaints into groups, then draw from each Each group is a stratum; to stratify, use what is known before labelling. The true category is what labelling produces: not available yet. The language variety is known from language detection. A pre-label, a first guess from keywords or a model, is known, and right about four times in five. Four varieties times six pre-labels: 24 strata. The smallest strata Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.",
+      "text": "Drawing rare cases on purpose Split the complaints into groups, then draw from each Each group is a stratum; to stratify, use what is known before labelling. The true category is what labelling produces: not available yet. The language variety is known from language detection. A pre-label, a first guess from keywords or a model, is known, and right about seven times in ten. Four varieties times six pre-labels: 24 strata. The smallest strata Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.",
       "href": "../slides/day2.html#stratify-on-known-fields"
     },
     {
@@ -717,7 +717,7 @@
       "n": 30,
       "session": 3,
       "title": "Which response fits R5?",
-      "text": "Checkpoint Which response fits R5? R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 has scored about 0.72 throughout. What should happen to R5's work? Put R5 on double labelling from now on, like R6 Re-label everything R5 has ever labelled Re-check R5's work since the drift began, and find out what changed Nothing: R5's ten-day average is close to R6's",
+      "text": "Checkpoint Which response fits R5? R5 scored 0.975 on gold for five days and 0.375 for the last three. R6 averages about 0.72 over the ten days, with no fall. What should happen to R5's work? Put R5 on double labelling from now on, like R6 Re-label everything R5 has ever labelled Re-check R5's work since the drift began, and find out what changed Nothing: R5's ten-day average is close to R6's",
       "href": "../slides/day2.html#checkpoint-3"
     },
     {
@@ -762,7 +762,7 @@
       "n": 35,
       "session": 4,
       "title": "Does one phone-number pattern hide every identifier?",
-      "text": "40 complaints with personal data Does one phone-number pattern hide every identifier? 19 of 40 complaints still carry an identifier after a pattern for mobile numbers in Latin digits t = text.translate(B.TO_LATIN) # ٠١٢ → 012 for name in [\"IBAN\", \"EMAIL\", \"PHONE\", \"NATIONAL_ID\"]: t = re.sub(B.PII_PATTERNS[name], f\"[{name}]\", t) Arabic-Indic digits become Latin digits first; then one pattern for each kind of identifier. After full masking, 40 of 40 are classified safe to send.",
+      "text": "40 complaints, 30 with personal data Does one phone-number pattern hide every identifier? 20 of 40 complaints still carry an identifying number after a pattern for mobile numbers in Latin digits t = text.translate(B.TO_LATIN) # ٠١٢ → 012 for name in [\"IBAN\", \"EMAIL\", \"PHONE\", \"NATIONAL_ID\"]: t = re.sub(B.PII_PATTERNS[name], f\"[{name}]\", t) Arabic-Indic digits become Latin digits first; then one pattern for each kind of identifier. After full masking, 40 of 40 are classified safe to send.",
       "href": "../slides/day2.html#arabic-digits-leak"
     },
     {
@@ -852,7 +852,7 @@
       "n": 2,
       "session": 0,
       "title": "Who needs which response?",
-      "text": "Review of Day 2 Who needs which response? Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 stayed between 0.68 and 0.79. What do you do? Coach both raters the same way Re-check R5's recent labels; coach R6 and double-label its work Re-check R6's recent labels; leave R5, whose average is the same Wait for more gold answers before doing anything",
+      "text": "Review of Day 2 Who needs which response? Over ten days R5 and R6 both average about 0.72 on gold. R5 scored 0.975 in the first five days and 0.375 in the last three; R6 scored 0.68, then 0.79. What do you do? Coach both raters the same way Re-check R5's recent labels; coach R6 and double-label its work Re-check R6's recent labels; leave R5, whose average is the same Wait for more gold answers before doing anything",
       "href": "../slides/day3.html#review-day2"
     },
     {
@@ -915,7 +915,7 @@
       "n": 9,
       "session": 1,
       "title": "What happened to the app's amounts in August?",
-      "text": "Median amount, by month and channel What happened to the app's amounts in August? Web, August SAR 530 App, June SAR 545 App, July SAR 694 App, August SAR 54,706 The new app export sent halalas, 100 to a riyal. A batch defect moves every row; a limit on one row sees only some. Only 619 of the 1,195 amounts pass SAR 50,000.",
+      "text": "Median amount, by month and channel What happened to the app's amounts in August? Web, August SAR 530 App, June SAR 545 App, July SAR 694 App, August SAR 54,706 The new app export sent halalas, 100 to a riyal. A batch defect moves every row; a limit on one row sees only some. Only 619 of the 1,194 amounts pass SAR 50,000.",
       "href": "../slides/day3.html#halala-batch"
     },
     {
@@ -933,7 +933,7 @@
       "n": 11,
       "session": 1,
       "title": "Is the maximum enough?",
-      "text": "Checkpoint Is the maximum enough? The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: \"no amount above SAR 50,000\". August's app batch was sent in halalas. What does his rule miss? The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them Nothing: every halala amount is above SAR 50,000 The duplicated complaints of August Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000",
+      "text": "Checkpoint Is the maximum enough? The profile shows a maximum amount of SAR 694,783. The data engineer proposes one rule: \"no amount above SAR 50,000\". August's app batch was sent in halalas. Which of those amounts does his rule miss? The halala amounts that stayed under SAR 50,000; a rule on the batch's median catches them None: every halala amount is above SAR 50,000 Only the amounts of August's duplicated complaints Only amounts between SAR 40,000 and 50,000; lower the limit to 40,000",
       "href": "../slides/day3.html#checkpoint-1"
     },
     {
@@ -1167,7 +1167,7 @@
       "n": 37,
       "session": 4,
       "title": "A ready-made metric, or a SQL query that returns a number",
-      "text": "What the values must satisfy A ready-made metric, or a SQL query that returns a number - name: category quality: - metric: invalidValues arguments: validValues: [REFUND, DEFECT, DELIVERY, PRICE, AD, WARRANTY] mustBe: 0 - name: amount_sar quality: - type: sql query: SELECT count(*) FROM ${object} WHERE ${property} > 50000 mustBe: 0 A quality clause sets a limit on one number. Ready-made metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount. Six clauses in Lab 3.4, plus \"required\" on seven columns.",
+      "text": "What the values must satisfy A ready-made metric, or a SQL query that returns a number - name: category quality: - metric: invalidValues arguments: validValues: [REFUND, DEFECT, DELIVERY, PRICE, AD, WARRANTY] mustBe: 0 - name: amount_sar quality: - type: sql query: SELECT count(*) FROM {object} WHERE {property} > 50000 mustBe: 0 A quality clause sets a limit on one number. Ready-made metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount. Six clauses in Lab 3.4, plus \"required\" on seven columns.",
       "href": "../slides/day3.html#quality-clauses"
     },
     {
@@ -1301,8 +1301,8 @@
       "id": "checkpoint-1",
       "n": 9,
       "session": 1,
-      "title": "Which change makes the step repeatable?",
-      "text": "Checkpoint Which change makes the step repeatable? A dedupe cell shuffles the complaints with df.sample(frac=1), then keeps the first copy of each customer, merchant and product. Two runs keep different copies. What is the fix? Sort by received date and complaint id, then keep the first: a rule anyone can state Add random_state=1 to the shuffle Run the cell only once per month Remove the dedupe step",
+      "title": "Which change makes the step repeatable and explainable?",
+      "text": "Checkpoint Which change makes the step repeatable and explainable? A dedupe cell shuffles the complaints with df.sample(frac=1), then keeps the first copy of each customer, merchant and product. Two runs keep different copies. Which fix is repeatable and tells readers which copy is kept? Sort by received date and complaint id, then keep the first: a rule anyone can state Add random_state=1 to the shuffle Run the cell only once per month Remove the dedupe step",
       "href": "../slides/day4.html#checkpoint-1"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 17,
       "session": 2,
       "title": "Wait, publish with the completeness stated, or revise later",
-      "text": "Decide before the build runs Wait, publish with the completeness stated, or revise later Choice When it fits What the published figure says Wait the figure triggers an action that is hard to undo \"August: published once the call-centre file is complete\" Publish, with completeness readers can use a provisional figure, one marked as likely to change \"R04, August: 48.06, provisional: about 91% of the expected complaints\" Revise later a later run brings the late rows \"Revised on 5 October from 48.06: 260 late complaints added\" Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.",
+      "text": "Decide before the build runs Wait, publish with the completeness stated, or revise later Choice When it fits What the published figure says Wait the figure triggers an action that is hard to undo \"August: published once the call-centre file is complete\" Publish, with completeness readers can use a provisional figure, one marked as likely to change \"R04, August: 48.06, provisional: about 91% of the expected complaints\" Revise later a later run brings the late rows \"Revised on 5 October from 48.06: 30 late complaints added\" Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.",
       "href": "../slides/day4.html#late-choices"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 18,
       "session": 2,
       "title": "What does the report show after a blocked run?",
-      "text": "Checkpoint What does the report show after a blocked run? The October run stops on A02: a channel's median amount tripled. Market monitoring's monthly report reads published/monthly_rate.csv. What does it show the next morning? October's figures, with the bad channel removed Nothing: the file is deleted September's figures, unchanged, while the run log says why October stopped October's figures with a warning in the log",
+      "text": "Checkpoint What does the report show after a blocked run? The October run stops on A02: a channel's median amount more than tripled. Market monitoring's monthly report reads published/monthly_rate.csv. What does it show the next morning? October's figures, with the bad channel removed Nothing: the file is deleted September's figures, unchanged, while the run log says why October stopped October's figures with a warning in the log",
       "href": "../slides/day4.html#checkpoint-2"
     },
     {
@@ -1446,7 +1446,7 @@
       "n": 25,
       "session": 3,
       "title": "Which change caused the fall?",
-      "text": "R04 in August, recomputed after each change Which change caused the fall? September run 48.06 + late arrivals 52.90 + new population 50.15 + new dedupe key 39.14 Giving each change its share is attribution. The new key dropped 72 complaints; only 4 were the same complaint sent again.",
+      "text": "R04 in August, recomputed after each change Which change caused the fall? September run 48.06 + late arrivals 52.90 + new population 50.15 + new dedupe key 39.14 Giving each change its share is attribution. The new key dropped 72 complaints; only 2 were the same complaint sent again.",
       "href": "../slides/day4.html#one-at-a-time"
     },
     {
