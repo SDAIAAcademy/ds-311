@@ -8,8 +8,8 @@ judgement (a guideline's wording, the list of anomalies), the key gives one defe
 |---|---|
 | 1.1 Label 40 complaints | 26 of 40 complaints get the same label from all three; the most split pairs are DEFECT/REFUND (6) and AD/PRICE (6). |
 | 1.2 Definitions and rules | Guideline v1.0 with six definitions and ordered decision rules; it passes the lint and decides all 12 edge cases. |
-| 1.3 Kappa and alpha | Pairwise kappa 0.601, 0.619, 0.564; alpha 0.594. WARRANTY alpha 0.164 (0.061 to 0.267). Varieties: MSA 0.669, Gulf 0.470, English 0.674, mixed 0.340. Largest coincidence pair DEFECT-REFUND (36.5). |
-| 1.4 Adjudicate 30 | Adjudication matches the reference on all 30; R3 chose DEFECT six times where the rule says REFUND; 8 of 28 majorities overturned (example C103462). Round 2 alpha 0.789 (0.744 to 0.825). |
+| 1.3 Kappa and alpha | Pairwise kappa 0.601, 0.619, 0.564; alpha 0.594. WARRANTY alpha 0.164 (0.061 to 0.267 in quick mode, 200 resamples; 0.063 to 0.260 with the default 1,000). Varieties: MSA 0.669, Gulf 0.470, English 0.674, mixed 0.340. Largest coincidence pair DEFECT-REFUND (36.5). |
+| 1.4 Adjudicate 30 | Adjudication matches the reference on all 30; R3 chose DEFECT six times where R1 chose WARRANTY; 8 of 28 majorities overturned (example C103462). Round 2 alpha 0.789 (0.744 to 0.825 in quick mode; 0.744 to 0.829 with the default 1,000 resamples). |
 | 2.1 Stratified golden set | Random 240: 4 WARRANTY, 18 mixed. Stratified with a floor of six: 29 WARRANTY, 42 mixed. Weighted WARRANTY share 0.034 against 0.025 in the corpus. |
 | 2.2 Gold and queues | Gold accuracy R5 0.712, R6 0.725, both on watch, and R3 0.888 on watch by a hair (lower bound 0.7998, shown as 0.800 when rounded). Queues: accept 1,081, re-label 731, adjudicate 139, restricted 64; no breach of the routing rules. |
 | 2.3 Drifting rater | R5 from 0.975 to 0.375 (z = 5.37): drift, 211 labels to re-check. R6 steadily low. R4 had 69.4 minutes of distressing content on day 7. |

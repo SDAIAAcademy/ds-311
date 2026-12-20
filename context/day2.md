@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -57,17 +57,19 @@ Course map: Day 2 of 4, session 1 of 4
 
 #### [day2#what-gold-is-for] Gold questions measure each rater against a known answer
 
-*A golden set*
+*Is each rater right?*
 
-- **What it is.** Complaints labelled by experts and adjudicated: the expected answer is known.
+- **What it is.** A golden set: complaints labelled by experts and adjudicated, so the answer is known.
 - **How it is used.** Mixed into each rater's work, unmarked. Accuracy on them estimates accuracy on the rest.
 - **What it must cover.** Every category and every language variety, including the rare ones a rater might miss.
 
 > **What goes wrong.** A golden set of easy, common complaints scores everyone highly and tests nothing.
 
-#### [day2#random-sample-misses] A random sample holds four WARRANTY complaints
+#### [day2#random-sample-misses] How many rare complaints does a random sample hold?
 
-*Lab 2.1, a simple random sample of 240*
+*A random sample of 240*
+
+WARRANTY is about 2.5% of the 30,000 complaints; mixed text is about 6%.
 
 - **4** WARRANTY complaints of 240
 - **18** mixed Arabic and English
@@ -75,31 +77,33 @@ Course map: Day 2 of 4, session 1 of 4
 
 A rater who misses every WARRANTY complaint still scores above 98% on this golden set.
 
-#### [day2#stratify-on-known-fields] Stratify on what is known before labelling
+#### [day2#stratify-on-known-fields] Split the complaints into groups, then draw from each
 
-*What you can stratify on*
+*Drawing rare cases on purpose*
+
+Each group is a stratum; to stratify, use what is known before labelling.
 
 - The **true category** is what labelling produces: not available yet.
 - The **language variety** is known from language detection.
-- A **pre-label** from keywords or a model is known, and right about four times in five.
-- 24 strata: four varieties times six pre-labels.
+- A pre-label, a first guess from keywords or a model, is known, and right about four times in five.
+- Four varieties times six pre-labels: 24 strata.
 
 - **The smallest strata.** Mixed text pre-labelled WARRANTY, English pre-labelled WARRANTY: the ones that matter most for gold.
 
-#### [day2#floor-per-stratum] A floor per stratum, the rest in proportion
+#### [day2#floor-per-stratum] Each stratum gets a minimum, its floor; the rest follow size
 
 *How many from each stratum*
 
-1. **1 · Floor** min(6, stratum size) each
+1. **1 · Floor** six from each, or all if fewer
 2. **2 · Share the rest** in proportion to what is left
 3. **3 · Round** so the total is exactly 240
 4. **4 · Draw** with a fixed seed
 
 > **The trade.** A floor costs precision in the large strata and buys enough rare cases to test raters on them.
 
-#### [day2#stratified-coverage] The stratified set holds seven times the WARRANTY complaints
+#### [day2#stratified-coverage] What does the floor buy in a set of 240?
 
-*Lab 2.1, after expert labelling*
+*The same size of set, after expert labelling*
 
 | 240 complaints | WARRANTY | Mixed text | WARRANTY in mixed |
 | --- | --- | --- | --- |
@@ -108,17 +112,17 @@ A rater who misses every WARRANTY complaint still scores above 98% on this golde
 
 Coverage is counted on the experts' labels, not on the pre-labels the strata used.
 
-#### [day2#weight-back] An oversampled set must be weighted before it estimates shares
+#### [day2#weight-back] A set with extra rare cases cannot estimate shares as it stands
 
 *Using gold for estimates*
 
 | Item | Value |
 | --- | --- |
-| WARRANTY, unweighted | 12.1% |
+| WARRANTY, as drawn | 12.1% |
 | WARRANTY, weighted | 3.4% |
 | WARRANTY, whole corpus | 2.5% |
 
-Each drawn complaint stands for Nh / nh complaints of its stratum.
+Each drawn complaint stands for Nh / nh complaints of its stratum: its weight.
 
 #### [day2#hidden-gold] Raters learn gold questions they see too often
 
@@ -177,18 +181,20 @@ Course map: Day 2 of 4, session 2 of 4
 
 Distressing complaints go only to the two raters approved for them, R2 and R4.
 
-#### [day2#gold-accuracy-interval] Three raters fall below the line, one of them by a hair
+#### [day2#gold-accuracy-interval] Which raters are clearly above the 0.80 line?
 
-*Lab 2.2, 80 gold answers per rater*
+*80 gold answers per rater*
 
-| Rater | Right | Accuracy | 95% interval |
+| Rater | Right | Accuracy | 95% Wilson interval |
 | --- | --- | --- | --- |
 | R1 | 76 | 0.950 | 0.878 to 0.980 |
 | R2 | 75 | 0.938 | 0.862 to 0.973 |
-| R3 | 71 | 0.888 | 0.7998 to 0.940 |
+| R3 | 71 | 0.888 | **0.7998** to 0.940 |
 | R4 | 72 | 0.900 | 0.815 to 0.948 |
-| R5 | 57 | 0.712 | 0.605 to 0.800 |
-| R6 | 58 | 0.725 | 0.619 to 0.811 |
+| R5 | 57 | 0.712 | **0.605** to 0.800 |
+| R6 | 58 | 0.725 | **0.619** to 0.811 |
+
+The Wilson interval suits a share from few answers: it never leaves 0 to 1.
 
 #### [day2#pass-rule-minimum] Judge the lower end of the interval, after a minimum count
 
@@ -205,20 +211,20 @@ def status(row):
 ```
 
 - **Why a minimum.** 9 of 9 right has an interval reaching down to about 0.70.
-- **Why the lower bound.** A rater passes when we are fairly sure they are good enough, not when they might be.
+- **Why the lower bound.** A rater passes when we are fairly sure they are good enough, not when they might be. Others are on watch.
 
-#### [day2#routing-rules] Every item goes to exactly one queue
+#### [day2#routing-rules] Routing sends every item to exactly one queue
 
-*Review queues*
+*After labelling*
 
 1. **Distressing?** restricted queue: approved raters only
 2. **Two labels that disagree?** adjudication
 3. **One label from a rater on watch?** re-label
 4. **Otherwise** accept
 
-#### [day2#queue-sizes] Almost half of the round needs a second look
+#### [day2#queue-sizes] How much of the round needs a second look?
 
-*Lab 2.2, 2,015 work items*
+*2,015 work items, routed*
 
 | Item | Value |
 | --- | --- |
@@ -227,7 +233,7 @@ def status(row):
 | Adjudicate | 139 |
 | Restricted | 64 |
 
-Tomorrow's work: 3.5 adjudicator hours, 8.3 hours of re-labelling, 3.6 hours in the restricted queue.
+Together 934 of 2,015, almost half. Tomorrow's work: 3.5 adjudicator hours, 8.3 hours of re-labelling, 3.6 hours in the restricted queue.
 
 #### [day2#restricted-compliance] The restricted queue is audited, not assumed
 
@@ -280,14 +286,16 @@ Course map: Day 2 of 4, session 3 of 4
 
 *Two raters far below the line*
 
-- **Steadily low.** Always below the team. Needs coaching and double labelling; past work is as good as it ever was.
+Over ten days R5 scores 0.712 on gold and R6 scores 0.725.
+
+- **Steadily low.** Always below the team. Needs coaching and double labelling (a second label on every item); past work is as good as it ever was.
 - **Drift.** Was good, then changed. Needs a conversation about what changed, and recent work re-checked.
 
-R5 ends at 0.712 and R6 at 0.725 over ten days. Only the daily picture tells them apart.
+Only the daily picture tells the two apart.
 
-#### [day2#daily-accuracy] R5 falls from day 6; R6 was low from the start
+#### [day2#daily-accuracy] Which of the two raters drifted?
 
-*Lab 2.3, gold accuracy by day (eight answers a day)*
+*Gold accuracy by day, eight answers a day*
 
 | Rater | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -295,15 +303,15 @@ R5 ends at 0.712 and R6 at 0.725 over ten days. Only the daily picture tells the
 | R5 | 1.00 | 1.00 | 1.00 | 1.00 | 0.88 | 0.50 | 0.62 | 0.50 | 0.38 | 0.25 |
 | R6 | 0.38 | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 | 0.75 | 0.88 |
 
-Eight gold answers a day make each cell coarse: one answer moves it by 0.125.
+R5 falls from day 6; R6 was low from the start. One answer moves a cell by 0.125.
 
 #### [day2#own-baseline-rule] Compare each rater with their own first days
 
-*A drift rule*
+*Deciding when to act*
 
-1. Baseline: days 1 to 5, 40 gold answers.
+1. Baseline, the usual level: days 1 to 5, 40 gold answers.
 2. Recent: days 8 to 10, 24 gold answers.
-3. One-sided two-proportion test on the drop.
+3. z: the drop divided by its standard error, the size chance alone would give.
 4. Flag when the drop is at least 0.10 and z is at least 2.
 
 | Rater | Base | Recent | z |
@@ -323,9 +331,9 @@ Eight gold answers a day make each cell coarse: one answer moves it by 0.125.
 
 > **The response follows the diagnosis.** R5's 211 work labels since day 6 go back for re-checking; R6 stays on double labelling and gets coaching.
 
-#### [day2#what-r5-confuses] After day 6, R5 calls defects and deliveries refunds
+#### [day2#what-r5-confuses] What does R5 get wrong from day 6?
 
-*Lab 2.3 stretch*
+*The gold answers R5 got wrong*
 
 | Gold label, days 6 to 10 | R5 said REFUND | R5 right |
 | --- | --- | --- |
@@ -335,7 +343,7 @@ Eight gold answers a day make each cell coarse: one answer moves it by 0.125.
 
 A pattern like this points at a reading of rule 2 that spread too far: "any mention of money is REFUND".
 
-#### [day2#workload-and-limits] One rater went past the distressing-content limit
+#### [day2#workload-and-limits] Did anyone pass the 60-minute limit for distressing content?
 
 *Workload against the guideline*
 
@@ -348,7 +356,7 @@ A pattern like this points at a reading of rule 2 that spread too far: "any ment
 | R5 | 89 |
 | R2 | 56 |
 
-R6 labels almost three times as fast as R2 and is the least accurate: speed is a quality signal too.
+R6 labels almost three times as fast as R2 and was below the line from the start: speed is a quality signal too.
 
 #### [day2#checkpoint-3] Which response fits R5?
 
@@ -397,20 +405,22 @@ Course map: Day 2 of 4, session 4 of 4
 
 > **What goes wrong.** A cheap first pass whose error is too high is not cheap: the analysts pay for it later in a wrong figure.
 
-#### [day2#mask-and-classify] Mask, then classify: only what is safe leaves the office
+#### [day2#mask-and-classify] Only what is safe leaves the office
 
 *Before any model call*
 
-1. **Raw text** Restricted: names, phones, IDs, IBANs
+1. **Raw text** names, phones, IDs, IBANs: classified Restricted
 2. **Mask** identifiers replaced by tags
 3. **Classify** anything that still looks like an identifier stays Restricted
 4. **Send** only what the owner cleared
 
 SDAIA's Generative AI Guidelines for Government tell staff not to enter data classified Restricted or higher into generative AI tools.
 
-#### [day2#arabic-digits-leak] A pattern for Latin digits misses numbers written in Arabic-Indic digits
+#### [day2#arabic-digits-leak] Does one phone-number pattern hide every identifier?
 
-*Lab 2.4*
+*40 complaints with personal data*
+
+**19 of 40** complaints still carry an identifier after a pattern for mobile numbers in Latin digits
 
 ```python
 # file: mask(text)
@@ -421,11 +431,11 @@ for name in ["IBAN", "EMAIL", "PHONE",
                f"[{name}]", t)
 ```
 
-**19 of 40** complaints still carry an identifier after a naive phone pattern
+Arabic-Indic digits become Latin digits first; then one pattern for each kind of identifier.
 
-- After full masking, 40 of 40 are classified safe to send.
+After full masking, 40 of 40 are classified safe to send.
 
-#### [day2#prelabel-call] One chat-completions call per masked complaint
+#### [day2#prelabel-call] One request to a language model for each masked complaint
 
 *The pre-labelling step*
 
@@ -435,34 +445,34 @@ Prompt for System message:
 You label consumer complaints for a consumer protection office. Reply with exactly one code: REFUND, DEFECT, DELIVERY, PRICE, AD or WARRANTY. Rules in order: warranty repair refused is WARRANTY; refund asked and refused is REFUND; …
 ```
 
-- **A free hosted model.** An open-weight model through OpenRouter's free tier; any OpenAI-style endpoint works.
+- **A free hosted model.** An open-weight model through OpenRouter's free tier; any chat-completions endpoint (the common request format) works.
 - **Without a key.** A scripted stand-in answers, and the notebook says so. Its labels are keyword rules, not a model's.
 
-#### [day2#three-designs-cost] The cheapest design is also the least accurate
+#### [day2#three-designs-cost] Which design stays within 5% errors at the lowest cost?
 
-*Lab 2.4, a trial on 300 gold complaints*
+*A trial on 300 gold complaints*
 
 | Design | SAR per accepted label | Error against gold | Adjudicated |
 | --- | --- | --- | --- |
-| Double labelling | 1.94 | 0.3% | 51 |
-| Audited single (15% audit) | 0.93 | 5.0% | 5 |
-| Model-assisted, every pre-label checked | 0.37 | 10.0% | 0 |
+| Double labelling, splits adjudicated | 1.94 | 0.3% | 51 |
+| Audited single labelling: one label, 15% checked | 0.93 | 5.0% | 5 |
+| Model-assisted: every pre-label checked by a person | 0.37 | 10.0% | 0 |
 
 With a limit of 5% wrong labels, audited single labelling is the cheapest design that qualifies.
 
-#### [day2#anchoring] People confirm a wrong pre-label more often than they should
+#### [day2#anchoring] What happens when the pre-label is wrong?
 
-*Why model-assisted errs*
+*Why the model-assisted design errs*
 
 **28%** of 60 wrong pre-labels confirmed by the person checking
 
-- Confirming is fast; disagreeing takes thought.
+- Anchoring: a suggested answer pulls people towards it. Confirming is fast; disagreeing takes thought.
 - Hide the pre-label on a sample of items to measure the effect.
-- Never accept a pre-label unseen: the entry's AI policy and the office's.
+- Never accept a pre-label unseen.
 
 #### [day2#qc-report] The quality-control report in five lines
 
-*The evidence for LO3*
+*Today's labs, on one page*
 
 1. Gold accuracy per rater with intervals; R3 (by a hair), R5 and R6 on watch.
 2. R5 drifted from day 6; 211 work labels re-checked. R6 steadily low: coaching and double labelling.
@@ -503,8 +513,8 @@ Mask and classify complaints before any model call, pre-label the masked ones th
 - **Own baseline for drift.** A team rule finds the lowest; an own-baseline rule finds who changed.
 - **Mask, classify, then count cost.** Nothing Restricted leaves; cost is compared within the error limit.
 
-#### [day2#next] Day 3: Rules, monitors and contracts
+#### [day2#next] Day 3: Rules and monitors
 
 *Next*
 
-Four source tables with seeded defects. The first lab is AI-off: read a profile and propose rules on your own.
+Four source tables with planted defects. The first lab is AI-off: find what is wrong and propose rules on your own.

@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -55,9 +55,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#notebook-twice] The same notebook on the same extract wrote two different tables
+#### [day4#notebook-twice] Same notebook, same extract: do we get the same tables?
 
-*Lab 4.1, the old notebook run twice*
+*The old notebook, run on Monday and on Tuesday*
+
+A hash is a short fingerprint of a file: same bytes, same hash.
 
 | File | Monday | Tuesday |  |
 | --- | --- | --- | --- |
@@ -69,7 +71,9 @@ On Tuesday one cell was re-run after a comment was edited. Nothing else changed.
 
 #### [day4#four-causes] Four ways a notebook stops being repeatable
 
-*Hidden state*
+*Why Tuesday differed*
+
+Hidden state: anything that changes the result but is not written down as an input.
 
 - **The clock.** A `prepared_at` column from `now()`: every run is new bytes.
 - **State changed in place.** Population multiplied by 1.01 inside a cell: run it twice, grow twice.
@@ -80,20 +84,20 @@ On Tuesday one cell was re-run after a comment was edited. Nothing else changed.
 
 #### [day4#steps-explicit] Each step names its inputs and outputs and returns its counts
 
-*pipeline/steps.py*
+*From cells to steps*
 
 1. **extract** four files → tables with a row id
-2. **gate** rules → quarantine or stop
+2. **gate** a check that can stop the run
 3. **clean** types, trimmed text
-4. **dedupe** resubmissions within a day
+4. **dedupe** repeats of one complaint removed
 5. **enrich** merchant, region, days to close
 6. **publish** written last, renamed into place
 
-Every step returns `rows_in`, `rows_out` and its parameters: the run log is made of these.
+Every step returns `rows_in`, `rows_out` and its parameters: the record of the run.
 
 #### [day4#run-log] A run log answers "what made this table?" months later
 
-*Lab 4.1, the runner*
+*The runner's record*
 
 ```json
 // file: run_log.json
@@ -110,7 +114,7 @@ Every step returns `rows_in`, `rows_out` and its parameters: the run log is made
 
 **same bytes** two runs a second apart wrote identical tables
 
-- **Pinned versions.** `uv.lock` pins DuckDB 2.0.0; the run log records which one ran.
+- **Pinned versions.** A lock file fixes the exact version of every package, here DuckDB 2.0.0; the log records which one ran.
 
 #### [day4#checkpoint-1] Which change makes the step repeatable?
 
@@ -152,7 +156,7 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#gates-in-pipeline] Two gates stand between the extract and the published table
 
-*Gates in the pipeline*
+*Between the extract and the reader*
 
 1. **extract**
 2. **Gate 1 · rules** quarantine rows; stop on a block
@@ -162,18 +166,18 @@ Course map: Day 4 of 4, session 2 of 4
 
 > **Exit codes.** 0 published; 2 stopped, nothing written to `published/`, the run log says why.
 
-#### [day4#quarantine-order] Judge every rule before deleting anything
+#### [day4#quarantine-order] Why does one rule count 970 orphans, or 150?
 
-*Lab 4.2, quarantine one rule at a time*
+*One rule, one extract*
 
 - **970** orphan actions when each rule deletes before the next runs
 - **150** orphan actions when all rules judge the untouched tables
 
-Deleting a quarantined complaint orphans its actions: a rule run after a delete judges a different table.
+Deleting a quarantined complaint orphans its actions, so the next rule judges a different table. Judge every rule before deleting anything.
 
-#### [day4#seeded-vs-corrected] Stopped on the halala batch; published once it was corrected
+#### [day4#seeded-vs-corrected] What does the pipeline publish from each extract?
 
-*Lab 4.2, the August batch*
+*Three extracts of the same month, one pipeline*
 
 | Extract | Exit | Published | Quarantined |
 | --- | --- | --- | --- |
@@ -183,11 +187,12 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
 
 #### [day4#clean-checkout] Run it from a clean checkout, not from your own folder
 
-*Lab 4.2, evidence that it works*
+*Evidence that it works*
 
 - `git clone` into an empty folder, then run there.
 - A forgotten file or a package only you have breaks the clone, not your folder.
 - In the lab, the clone published the **same bytes** as the working folder, and stopped on the seeded extract.
+- Continuous integration (CI) does the same on every push.
 
 ```yaml
 # file: pipeline/ci/pipeline.yml
@@ -198,15 +203,15 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
     test $? -eq 2
 ```
 
-#### [day4#late-source] The 5 September build published August with 260 complaints still to come
+#### [day4#late-source] How much of August did the 5 September build hold?
 
-*A source that is late*
+*The build of 5 September*
 
 - **2,721** August complaints in the extract of 5 September
 - **2,981** August complaints by 5 October: 260 more, received 20 to 31 August
 - **91%** of August was in the published figure
 
-> **What goes wrong.** A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes.
+> **What goes wrong.** A scheduled build cannot tell "no complaints" from "not arrived yet": both are fewer rows, and every gate passes. This is a late source.
 
 #### [day4#late-choices] Wait, publish with the completeness stated, or revise later
 
@@ -215,7 +220,7 @@ Deleting a quarantined complaint orphans its actions: a rule run after a delete 
 | Choice | When it fits | What the published figure says |
 | --- | --- | --- |
 | Wait | the figure triggers an action that is hard to undo | "August: published once the call-centre file is complete" |
-| Publish, with completeness | readers can use a provisional figure | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
+| Publish, with completeness | readers can use a provisional figure, one marked as likely to change | "R04, August: 48.06, provisional: about 91% of the expected complaints" |
 | Revise later | a later run brings the late rows | "Revised on 5 October from 48.06: 260 late complaints added" |
 
 Completeness of a source: rows received against the rows its normal months lead you to expect, or the last day received against the last day of the period.
@@ -280,18 +285,18 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#what-changed] Three things changed between the runs
 
-*Lab 4.3, run logs and lineage*
+*Two run logs, side by side*
 
 | What | Run A, September | Run B, October |
 | --- | --- | --- |
 | Extract rows | 30,240 | 30,500 |
 | Regions table | 2026.1 | 2026.2 (R04 population +5.5%) |
-| Dedupe key | complaint id | customer, merchant, day |
+| Dedupe key: the fields that make two rows one complaint | complaint id | customer, merchant, day |
 | Code | a41c2e7 | c9d05b3 "dedupe on customer, merchant and day" |
 
 #### [day4#lineage-event] A lineage event records which job ran, on what, with which parameters
 
-*Lineage, one event per step and run*
+*One event per step and run*
 
 ```json
 // file: run_b/lineage.jsonl, the dedupe step
@@ -313,18 +318,9 @@ Course map: Day 4 of 4, session 3 of 4
 - **Datasets**: what it read and wrote, with row counts.
 - Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.
 
-#### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
+#### [day4#one-at-a-time] Which change caused the fall?
 
-*Recap of DS-307: what a metric counts*
-
-- **Exact duplicates.** The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.
-- **Resubmissions.** A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.
-
-> **What goes wrong.** Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.
-
-#### [day4#one-at-a-time] The new dedupe key caused the fall
-
-*Lab 4.3, one change at a time*
+*R04 in August, recomputed after each change*
 
 | Item | Value |
 | --- | --- |
@@ -333,15 +329,24 @@ Course map: Day 4 of 4, session 3 of 4
 | + new population | 50.15 |
 | + new dedupe key | 39.14 |
 
-R04, August, per 100,000 residents. The new key dropped 72 complaints; only 4 were resubmissions.
+Giving each change its share is attribution. The new key dropped 72 complaints; only 4 were the same complaint sent again.
 
-#### [day4#corrected-answer] Neither: the corrected figure is 49.53
+#### [day4#dedupe-key] A dedupe key is a claim about what counts as the same complaint
 
-*Lab 4.3, the decision*
+*What counts as one complaint*
+
+- **Exact duplicates.** The same complaint id twice: the export wrote a row again. Rule U01 quarantines the second copy.
+- **Resubmissions.** A new id, the same customer, merchant and product within a day: the complainant tried again. Each row is valid.
+
+> **What goes wrong.** Drop the product from the key and two purchases from one shop on one day become one complaint. Too wide a key removes real complaints; too narrow counts one problem twice.
+
+#### [day4#corrected-answer] What do you tell the stakeholder?
+
+*The decision*
 
 - Keep the late arrivals and the 2026.2 population.
 - De-duplicate resubmissions only: same customer, merchant **and product** within one day.
-- R04: 324 complaints, **49.53** per 100,000.
+- R04: 324 complaints, **49.53** per 100,000. Neither figure was right.
 - All 13 regions' October figures were off by more than 1%; R04 by 21%.
 
 - **The incident note.** What happened, root cause, other changes, affected outputs, correction, the answer to the stakeholder, prevention.
@@ -385,7 +390,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#datasheet-why] A datasheet tells the next analyst what was done to the data
 
-*Handing over prepared data*
+*For analysts who were not in the room*
 
 - **Preprocessing.** Which extract and code; what was removed, by which rule; how duplicates were treated.
 - **Labelling.** The guideline version; agreement overall and by language variety; the weakest category.
@@ -393,7 +398,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#section-from-log] Every number comes from the run log
 
-*Lab 4.4, the preprocessing part*
+*The preprocessing part*
 
 | Statement | Number | Taken from |
 | --- | --- | --- |
@@ -405,7 +410,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#agreement-in-datasheet] Report agreement where it is weakest
 
-*Lab 4.4, the labelling part*
+*The labelling part*
 
 | Item | Value |
 | --- | --- |
@@ -420,13 +425,13 @@ Krippendorff's alpha, pilot round 2 under guideline v1.1. Known limits follow fr
 
 #### [day4#known-limits] A known limit names a use the table cannot support
 
-*Lab 4.4, the known limits*
+*What the table is not for*
 
 | Limit | So do not |
 | --- | --- |
 | Mixed Arabic-English text has the lowest agreement, 0.743 | compare categories across language varieties without intervals |
 | WARRANTY is still confused with DEFECT, alpha 0.680 | publish a WARRANTY trend on its own |
-| Complaints without a region are quarantined, not imputed | read a regional rate as a count of all complaints |
+| Complaints without a region are quarantined, not filled in | read a regional rate as a count of all complaints |
 | A month's last days may be incomplete on the 5th | treat a provisional figure as final |
 
 #### [day4#checkpoint-4] Where should the datasheet's numbers come from?

@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,16 +59,18 @@ Course map: Day 3 of 4, session 1 of 4
 
 *What the consumer protection office prepares every month*
 
-- **Complaints.** The portal extract of 5 September: 30,300 rows, one per complaint, with its category from the labels.
-- **Merchants.** The registry: 153 rows, Arabic and English names, a commercial registration number.
+- **Complaints.** The portal extract of 5 September: 30,300 rows, one per complaint, with its label.
+- **Merchants.** The registry: 153 rows, with a commercial registration (CR) number.
 - **Regions.** Thirteen regions with their populations: the denominator of the rate.
 - **Case actions.** 30,148 actions taken by officers: warnings, referrals, refunds.
 
 > **What goes wrong.** Each table can be correct on its own and the join still wrong: a missing region drops a complaint from the rate silently.
 
-#### [day3#six-dimensions] You can profile a table and write a check per dimension; today each check gets an owner
+#### [day3#six-dimensions] Six questions to ask of any column
 
-*Recall from DS-202 and DS-203*
+*Before writing any rule*
+
+> **Recap.** A quality dimension names one way data can be wrong.
 
 | Dimension | The question | In the office's extract |
 | --- | --- | --- |
@@ -79,11 +81,13 @@ Course map: Day 3 of 4, session 1 of 4
 | Accuracy | Is the value true? | Amounts of SAR 694,783 |
 | Timeliness | Is it recent enough? | Newest complaint against the extract date |
 
-**New today:** owners, thresholds and severities; defects in a batch, not a row; rules that run every month.
+**New today:** an owner for each rule, defects in a batch and not a row, and rules that run every month.
 
-#### [day3#profile-as-text] Profile all four tables as they arrived, loaded as text
+#### [day3#profile-as-text] Summarise every column, loaded as text
 
-*Lab 3.1, before any rule*
+*A first look*
+
+A profile is one row of facts per column: empty, distinct, smallest, largest, most common.
 
 ```sql
 -- file: profile(table)
@@ -96,12 +100,12 @@ SELECT count(*) FILTER (WHERE c IS NULL
 FROM complaints
 ```
 
-- **Why text.** A typed load turns "warranty" or "2027-06-25" into an error or a NULL before anyone sees it.
-- **Across tables.** An orphan action or a region missing from the regions table shows only when two profiles are read together.
+- **Why text.** A typed load fails on a value that does not fit, before anyone sees what was sent.
+- **Across tables.** An orphan action, one whose complaint is missing, shows only when two profiles are read together.
 
 #### [day3#profile-findings] The profile points at the anomalies; one query confirms each
 
-*Lab 3.1, read from the profile*
+*Read from the profile*
 
 | What the profile shows | Confirmed by | Rows |
 | --- | --- | --- |
@@ -112,20 +116,22 @@ FROM complaints
 | 14 region codes for 13 regions; 414 empty | not in the regions table | 600 |
 | Actions for 22,676 complaint ids | action without a complaint | 150 |
 
-#### [day3#halala-batch] August's app batch arrived in halalas
+#### [day3#halala-batch] What happened to the app's amounts in August?
 
-*The anomaly the maximum hides*
+*Median amount, by month and channel*
 
 | Item | Value |
 | --- | --- |
+| Web, August | SAR 530 |
 | App, June | SAR 545 |
 | App, July | SAR 694 |
 | App, August | SAR 54,706 |
-| Web, August | SAR 530 |
 
-Median amount by month and channel. Multiplied by 100, only 619 of the 1,195 amounts pass SAR 50,000.
+The new app export sent halalas, 100 to a riyal. A batch defect moves every row; a limit on one row sees only some.
 
-#### [day3#rule-anatomy] A rule names its owner, dimension, attributes and threshold
+Only 619 of the 1,195 amounts pass SAR 50,000.
+
+#### [day3#rule-anatomy] A rule says who owns it, what it checks and how much failure is accepted
 
 *What a rule must state*
 
@@ -137,12 +143,12 @@ dict(id="C01", dimension="completeness",
      description="Every complaint has a region: "
                  "the rate is published by region",
      attributes=["region_code"],
-     severity="quarantine", max_rate=0.03,
+     ..., max_rate=0.03,
      sql="SELECT rid FROM complaints WHERE "
          "region_code IS NULL OR trim(region_code) = ''")
 ```
 
-- **Owner.** Who accepts the threshold and answers when the rule fires.
+- **Owner.** Who accepts the limit and answers when the rule fires.
 - **Business description.** Why the figure needs it, in the user's words.
 - **Threshold.** The share of failing rows the owner accepts.
 
@@ -195,23 +201,23 @@ WHERE coalesce(closed_date, '') <> ''
     < TRY_CAST(received_date AS DATE)
 ```
 
-- The same query **counts** failures, **lists** them and **moves** them to quarantine.
+- The same query **counts** failures, **lists** them and **sets** them aside.
 - Every table gets a row id, `rid`, so a failing row can be named.
 - Rules run on text: a bad value fails the rule, not the load.
 
-#### [day3#severity-ladder] Warn, quarantine or block
+#### [day3#severity-ladder] What should happen when a rule fails?
 
-*What happens when a rule fails*
+*One failing rule*
 
 1. **Warn** log it; the run goes on
 2. **Quarantine** set the failing rows aside with the rule id; stop above the threshold
 3. **Block** stop before anything is published
 
-> **Choosing.** Quarantine when the remaining rows are still right; block when the error could be in rows that look fine.
+> **The rule's severity.** Quarantine when the remaining rows are still right; block when the error could be in rows that look fine.
 
-#### [day3#rule-results] Two accuracy rules stop the run; the rest quarantine or log
+#### [day3#rule-results] Which rules stop the run?
 
-*Lab 3.2, the seeded extract*
+*Seven of the eleven rules, on the September extract*
 
 | Rule | Dimension | Owner | Failing | Threshold | Action |
 | --- | --- | --- | --- | --- | --- |
@@ -219,22 +225,24 @@ WHERE coalesce(closed_date, '') <> ''
 | C01 region present | completeness | Market monitoring | 414 | 3% | quarantined |
 | V02 category valid | validity | Labelling lead | 170 | 1% | quarantined |
 | K01 closed after received | consistency | Data engineer | 85 | 0.5% | quarantined |
-| A01 amount ≤ SAR 50,000 | accuracy | Market monitoring | 619 | 0.1% | stop |
+| A01 amount up to SAR 50,000 | accuracy | Market monitoring | 619 | 0.1% | stop |
 | A02 monthly median by channel | accuracy | Market monitoring | 1,195 | 0.1% | stop |
 | U02 one entry per CR number | uniqueness | Data engineer | 3 | 0 | logged |
 
-#### [day3#judge-both-ways] Catch every seeded defect, and stay quiet on clean data
+#### [day3#judge-both-ways] Catch every planted defect, and stay quiet on clean data
 
 *How a rule set is judged*
 
-- **On the seeded extract.** Eight listed defects, each caught in full by the rule meant for it: 60 duplicates, 600 regions, 170 codes, 85 dates out of order, 1,195 halala amounts, 12 future dates, 150 orphan actions, 3 registry duplicates.
-- **On the clean extract.** The same eleven rules on the same month without defects: no rule fails a single row.
+- **On the extract with defects.** Eight seeded defects, planted on purpose: each one caught in full by the rule meant for it.
+- **On the clean extract.** The same eleven rules on the same month without defects: no row fails.
 
 > **What goes wrong.** A rule that fires on good data trains people to ignore it, and then to switch it off.
 
-#### [day3#schema-at-read] Declare the types at read, and keep the rows that do not fit in a reject table
+#### [day3#schema-at-read] Declare the types while reading the file
 
-*Stretch of Lab 3.2: the other way to load*
+*The other way to load*
+
+A schema at read states the type of each column. Rows that do not fit go to a reject table.
 
 ```sql
 -- file: schema at read, DuckDB
@@ -252,16 +260,16 @@ SELECT * FROM read_csv('extract_v2.csv',
 | rejected: amount written "SAR 1,613.14" | 269 |
 | rejected: date "2026-02-30" | 5 |
 
-Each reject keeps its line, its column, the error and the raw line, so the producer can be shown exactly what broke.
+Each reject keeps its line, its column, the error and the raw line: proof for whoever sent the file.
 
-#### [day3#rejects-as-rule] A silent cast turns a format change into missing values
+#### [day3#rejects-as-rule] What if the same file is loaded as text and converted later?
 
 *Text and rules, or types and rejects?*
 
-- **Text, then TRY_CAST.** The 269 amounts become NULL. A01 catches none of them; that week's refund totals drop without a warning.
+- **Text, then TRY_CAST.** The 269 amounts become NULL: a silent cast. A01 catches none; that week's refund totals drop without a warning.
 - **Typed at read, with rejects.** The 269 rows land in the reject table. The reject count is one more rule, with an owner, a threshold and a severity.
 
-> **At the office.** Any reject in a contract column blocks the run: rejected rows are not random. Owner: the data engineer.
+> **At the office.** Any reject in a column readers use blocks the run: rejected rows are not random. Owner: the data engineer.
 
 #### [day3#checkpoint-2] What should C01 do?
 
@@ -308,11 +316,11 @@ Course map: Day 3 of 4, session 3 of 4
 - **9 of 9** complaint rules of Lab 3.2 pass
 - **0** rows fail any rule
 
-> **What goes wrong.** A rule tests a defect someone imagined. An empty merchant id is allowed, and DELIVERY is a valid code, so no rule can see a month in which both suddenly become common.
+> **What goes wrong.** A rule tests a defect someone imagined. A value can be allowed and still be far too common, and no rule sees that.
 
 #### [day3#month-as-numbers] Turn each month of each channel into the same eleven numbers
 
-*A profile you can compare*
+*Comparing months*
 
 | Kind | Numbers | What a change can mean |
 | --- | --- | --- |
@@ -321,22 +329,24 @@ Course map: Day 3 of 4, session 3 of 4
 | Mix | share of each of the six categories | a default value, a new screen, a relabelling |
 | Level | median amount | a unit or a currency changed |
 
-Four channels give 44 numbers a month. Twelve normal months, September 2025 to August 2026, are the baseline.
+Four channels give 44 numbers a month. Comparing them with twelve normal months is profile monitoring.
 
-#### [day3#limits-from-normal-months] Twelve normal months set the limits: the mean plus or minus three standard deviations
+#### [day3#limits-from-normal-months] Twelve normal months set the limits
 
 *How far is too far?*
+
+> **Recap.** The standard deviation is the typical distance of values from their mean.
+
+- **Control limits.** The usual choice: the mean plus or minus three standard deviations.
 
 - **0.157 to 0.233** limits for the empty share of merchant id in the app: mean 0.195, standard deviation 0.013
 - **0.756** the value in September: z = 44
 
-- z = (value - mean) / standard deviation of the normal months.
-- Three standard deviations: the usual control-chart line.
-- Limits come from your data, not a library default.
+z = (value - mean) / standard deviation of the normal months.
 
 #### [day3#five-alerts] Five of 44 numbers are outside their limits
 
-*Lab 3.3, the September delivery*
+*The September delivery*
 
 | Channel | Number | Normal mean | September | z |
 | --- | --- | --- | --- | --- |
@@ -346,16 +356,16 @@ Four channels give 44 numbers a month. Twelve normal months, September 2025 to A
 | call centre | rows | 449 | 298 | -8.1 |
 | web | empty closed date | 0.402 | 0.370 | -3.5 |
 
-#### [day3#missingness-jump] The empty merchant id jumped from one in five to nine in ten, on the day of a release
+#### [day3#missingness-jump] When did the app's merchant ids go missing?
 
-*The first alert, by day*
+*The first alert, day by day*
 
 | Item | Value |
 | --- | --- |
 | 1 to 7 September | 0.09 to 0.26 a day |
 | 8 to 30 September | 0.84 to 1.00 a day |
 
-The producers' change log: on 8 September the portal app 5.0 brought a new merchant search screen. It sends the name the complainant typed, and almost never the registry id.
+The change log of the producers, the teams that send the files: on 8 September app 5.0 brought a new merchant search. It sends the name as typed, and almost never the registry id.
 
 #### [day3#daily-limit] A day has fewer rows than a month, so its limit is wider
 
@@ -371,7 +381,7 @@ With it, both app alerts start on 8 September, the day of the release.
 *One number for a whole mix*
 
 - **Population stability index.** PSI = sum over categories of (new share - normal share) x ln(new share / normal share)
-- **Its limit.** Compute each normal month against the other eleven; the largest value is what chance can do.
+- **Its limit.** Compute each normal month against the other eleven; the largest value is what chance alone can do.
 
 | Channel | September | Largest normal month |
 | --- | --- | --- |
@@ -382,17 +392,17 @@ With it, both app alerts start on 8 September, the day of the release.
 
 #### [day3#alert-to-cause] An alert says where to look; the change log and the dates say why
 
-*Lab 3.3, task 4*
+*What each alert turned out to be*
 
 | Alerts | Evidence | Cause | What happens |
 | --- | --- | --- | --- |
 | app: merchant id, DELIVERY, REFUND | start on 8 September, the day app 5.0 shipped | release | hold app figures by merchant and category |
-| call centre: rows | file ends 19 September; export job moved 20 September | late source | wait, or state completeness (Day 4) |
+| call centre: rows | file ends 19 September; export job moved 20 September | late file | wait, or state completeness (Day 4) |
 | web: closed date | small, harmless direction, no change behind it | chance | log it; watch October |
 
 #### [day3#alerts-cost] With 44 numbers a month, the limit decides how often people are called for nothing
 
-*Stretch of Lab 3.3 · recap of DS-307, alerts by chance*
+*Alerts when nothing is wrong*
 
 - **39** alerts in the 12 normal months at two standard deviations
 - **8** alerts in the same months at three standard deviations
@@ -436,18 +446,18 @@ Profile twelve normal months and the September 2026 delivery per channel, set th
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#producer-consumer] A contract writes down what the consumer relies on
+#### [day3#producer-consumer] A data contract writes down what a table's users rely on
 
-*A data contract*
+*A promise about a table*
 
 - **Producer: data engineer.** Runs the preparation pipeline and publishes `complaints_prepared`. Runs the contract before publishing.
-- **Consumer: market monitoring.** Builds the monthly rate from it. Agrees the clauses; can run the contract on arrival.
+- **Consumer: market monitoring.** Builds the monthly rate from it. Agrees what it says; can run the contract on arrival.
 
-> **What goes wrong.** Without a contract, a renamed column breaks the report on the morning it is due, and nobody knew it was relied on.
+> **What goes wrong.** Without one, a renamed column breaks the report on the morning it is due, and nobody knew it was relied on.
 
-#### [day3#odcs-schema] The schema part: one property per column the consumer uses
+#### [day3#odcs-schema] One entry for each column the consumer uses
 
-*The Open Data Contract Standard, v3.2.0*
+*An open standard, v3.2.0*
 
 ```yaml
 # file: contract.odcs.yaml
@@ -467,13 +477,13 @@ schema:
     ...
 ```
 
-- An open, vendor-neutral standard maintained by the Bitol project of the Linux Foundation.
+- The Open Data Contract Standard (ODCS): open, vendor-neutral, from the Linux Foundation's Bitol project.
 - Ten properties for the ten columns of today's table.
 - `description` says purpose, usage and limitations, in words.
 
-#### [day3#quality-clauses] A small library of metrics, or a SQL query that returns a number
+#### [day3#quality-clauses] A ready-made metric, or a SQL query that returns a number
 
-*Quality clauses*
+*What the values must satisfy*
 
 ```yaml
 # file: contract.odcs.yaml
@@ -492,13 +502,13 @@ schema:
     mustBe: 0
 ```
 
-- Library metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount.
-- Operators: mustBe, mustBeGreaterThan, mustBeLessThan and their kin.
+- A quality clause sets a limit on one number.
+- Ready-made metrics: nullValues, missingValues, invalidValues, duplicateValues, rowCount.
 - Six clauses in Lab 3.4, plus "required" on seven columns.
 
 #### [day3#compile-to-sql] Every clause becomes one query and one comparison
 
-*Lab 3.4, a contract that runs*
+*A contract that runs*
 
 ```python
 # file: compile_clause()
@@ -514,15 +524,17 @@ if m == "invalidValues":
 
 - **Types first.** Each column's type is checked before its values.
 
-#### [day3#breaking-vs-compatible] A rename fails the contract; an added column passes
+#### [day3#breaking-vs-compatible] Which of these changes break the contract?
 
-*Lab 3.4, two proposed changes*
+*Three proposed changes*
 
 | Change | Contract result | Version |
 | --- | --- | --- |
 | A: `region_code` renamed to `region`; `amount_sar` sent as "SAR 120.00" | 3 checks fail: column missing, type changed, amount clause cannot run | 2.0.0 |
-| B: a nullable `merchant_name` added | every check passes | 1.1.0 |
-| A corrected description | nothing to check | 1.0.1 |
+| B: a nullable `merchant_name` added | every check passes: a compatible change | 1.1.0 |
+| C: a corrected description | nothing to check | 1.0.1 |
+
+A breaking change fails the contract: it needs a new major version, agreed by both sides.
 
 #### [day3#checkpoint-4] Which change breaks the contract?
 

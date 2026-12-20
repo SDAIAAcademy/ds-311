@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:51Z",
-    "version": "2027.2.1",
-    "commit": "c6889fd"
+    "at": "2026-12-20T01:37:30Z",
+    "version": "2027.3.0",
+    "commit": "f0566a2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-311",
     "code": "DS-311",
-    "version": "2027.2.1",
+    "version": "2027.3.0",
     "title": "Data Quality, Labelling and Pipelines for Analysis",
     "tagline": "Build the labels, rules, contract and gated pipeline an analysis depends on, and trace a figure that changed",
     "description": "Participants build the data an analysis depends on for a consumer protection office, a fictional regulator holding 30,000 synthetic complaint records in Arabic and English. They write a labelling guideline, pilot it, measure agreement and adjudicate, run golden-question checks and review queues across a rater team, turn analysts' requirements into quality rules, monitors that catch the defects no rule names, and a data contract, and package the preparation as a reproducible pipeline that stops on those rules. Measuring model-made labels is DS-306; platform-scale data engineering is AE-306.",
@@ -203,9 +203,9 @@
             "n": 3,
             "label": "Session 3",
             "title": "Agreement statistics",
-            "summary": "Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals",
+            "summary": "Cohen's kappa for each pair of three raters on six categories, then Krippendorff's alpha by category, rater and language, with intervals",
             "outcomes": [
-              "Apply the kappa of AE-201 to each pair of three raters on six categories",
+              "Apply Cohen's kappa to each pair of three raters on six categories",
               "Compute Krippendorff's alpha from a coincidence matrix",
               "Report agreement by category and language with bootstrap intervals"
             ],
@@ -225,7 +225,7 @@
                   "minutes": 4
                 },
                 {
-                  "text": "Kappa for each pair of raters, as in AE-201",
+                  "text": "Kappa for each pair of raters",
                   "minutes": 6
                 },
                 {

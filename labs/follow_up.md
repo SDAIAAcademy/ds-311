@@ -4,8 +4,10 @@
 
 1. Run `00_setup_check.ipynb` locally or on Colab until every check is green. A missing model key is
    fine: the labs use a scripted stand-in when no key is set.
-2. Re-read the six data-quality dimensions (completeness, uniqueness, validity, consistency,
-   accuracy, timeliness) from DS-202, and the lock-file and Git sections of FN-102.
+2. Read the six data-quality dimensions: completeness (is the value there?), uniqueness (is each thing
+   recorded once?), validity (is the value allowed?), consistency (do related values agree?), accuracy
+   (is it true?) and timeliness (is it recent enough?). Check that you can clone a repository with Git
+   and install from a lock file, the file that fixes every package's version: step 1 does both.
 3. Read the Data Classification Policy's four levels (Top Secret, Secret, Restricted, Public) and the
    rule in the Generative AI Guidelines for Government against entering Restricted data into
    generative AI tools. Day 2's masking lab depends on both.

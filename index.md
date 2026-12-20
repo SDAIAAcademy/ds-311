@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.1"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-311/index.html"
@@ -42,7 +42,7 @@ Slides: https://sdaiaacademy.github.io/ds-311/slides/day1.md
   - Record edge cases, dialect notes and the limits on distressing content
   - [Lab 1.2: Guideline v1.0 for six categories](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_2_write_definitions_rules.ipynb)
 - **Session 3: Agreement statistics**
-  - Apply the kappa of AE-201 to each pair of three raters on six categories
+  - Apply Cohen's kappa to each pair of three raters on six categories
   - Compute Krippendorff's alpha from a coincidence matrix
   - Report agreement by category and language with bootstrap intervals
   - [Lab 1.3: Kappa and alpha on the pilot](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
@@ -211,4 +211,4 @@ A labelled, quality-gated analysis table for a second synthetic case (municipal 
 
 SDAIA Academy · Data Science Track · Data Quality, Labelling and Pipelines for Analysis
 
-Course version 2027.2.1 · engine 1.1.1 · built 2026-12-15 · commit c6889fd
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit f0566a2

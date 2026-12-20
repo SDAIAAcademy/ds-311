@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -23,26 +23,39 @@ Day 1: Write, pilot and measure a labelling guideline
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-311
 
+#### [day1#agenda] Labels are measurements
+
+*Today*
+
+- **Session 1 · What a label measures**: A label is a measurement of a construct, and disagreement shows where the construct is unclear
+- **Session 2 · Writing a guideline**: Definitions, ordered decision rules, edge cases and the rules for raters' wellbeing, written as a versioned document
+- **Session 3 · Agreement statistics**: Cohen's kappa for each pair of three raters on six categories, then Krippendorff's alpha by category, rater and language, with intervals
+- **Session 4 · Adjudication and revision**: Disagreements decided against the guideline with a reason, and a revision that the next round measures
+
+#### [day1#course-map] The course at a glance
+
+*Data Quality, Labelling and Pipelines for Analysis*
+
 #### [day1#four-days-one-table] Four days build the table an analysis depends on
 
 *The course at a glance*
 
-- **Day 1 · Labels.** A guideline, a pilot, agreement and a revision.
-- **Day 2 · Operations.** Gold checks, review queues, drift and cost.
-- **Day 3 · Rules.** Owned rules, a schema at read, monitors and a contract.
-- **Day 4 · Pipelines.** Gates, late sources, lineage and a datasheet.
+- **Day 1 · Labels.** Write rules for labelling, try them, measure, revise.
+- **Day 2 · Operations.** Check a team of labellers, the raters, every day, and count the cost.
+- **Day 3 · Rules.** Quality rules with owners, and a written promise to users.
+- **Day 4 · The run.** One repeatable run that stops on bad data.
 
-> **Day 5 · Capstone.** A labelled, quality-gated table for a second case, reviewed live while the assessor seeds a defect.
+> **Day 5 · Capstone.** A second case, reviewed live while the assessor plants a defect.
 
 #### [day1#measure-then-decide] Every claim about the data is measured before it is trusted
 
 *How this course works*
 
-- **Labels are measurements.** A construct, an instrument and an error.
-- **Rules have owners.** A threshold is a decision someone signs, not a library default.
-- **Runs leave evidence.** Run logs and lineage explain a changed number.
+- **Labels are measurements.** Two people can read one complaint differently.
+- **Rules have owners.** A limit is a decision someone signs, not a software default.
+- **Runs leave evidence.** Written records explain a changed number.
 
-> **AI policy.** AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write the guideline or the rules.
+> **AI policy.** AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write your rules.
 
 #### [day1#case-office] A consumer protection office and its complaints
 
@@ -51,23 +64,23 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 The case organisation: a fictional regulator with 30,000 synthetic complaints in Arabic and English, and a monthly complaint rate per 100,000 residents by region.
 
 - **Head of market monitoring.** Owns the monthly rate.
-- **Labelling lead.** Also the adjudicator.
-- **Data engineer.** Owns the preparation pipeline.
+- **Labelling lead.** Decides when raters disagree.
+- **Data engineer.** Owns the preparation code.
 - **Data protection officer.** Rules on what personal data may leave the office.
 
-#### [day1#what-the-data-holds] Four kinds of data, one seed
+#### [day1#what-the-data-holds] Five sets of data, all synthetic
 
 *What you will work with*
 
 | Data | Size | Used on |
 | --- | --- | --- |
 | Complaint texts in four language varieties | 30,000 | Days 1 and 2 |
-| Pilot labels: three raters, two rounds | 300 x 3 x 2 | Day 1 |
+| Trial labels (the pilot): three raters, two rounds | 300 x 3 x 2 | Day 1 |
 | Six raters over ten days | 2,986 labels | Day 2 |
-| Four source tables with seeded defects | 30,300 rows | Days 3 and 4 |
-| Two pipeline runs with lineage records | 2 runs | Day 4 |
+| Four source tables with planted defects | 30,300 rows | Days 3 and 4 |
+| Two runs of the preparation, with their records | 2 runs | Day 4 |
 
-About 18% of the texts carry planted personal data, masked before any model call on Day 2.
+About 18% of the texts carry invented personal data, hidden before any model call on Day 2.
 
 #### [day1#setup-check] Clone, sync, run the setup check
 
@@ -75,7 +88,7 @@ About 18% of the texts carry planted personal data, masked before any model call
 
 1. Every lab starts from a **supplied state** in `labs/data/`; no lab needs an earlier one.
 2. Run `00_setup_check.ipynb` once.
-3. One Day 2 lab can call a free hosted model; without a key it uses a scripted stand-in.
+3. One Day 2 lab can call a free hosted model; without a key a scripted stand-in (fixed rules) answers.
 
 ```bash
 # file: terminal (local option)
@@ -84,15 +97,6 @@ cd ds-311/labs
 uv sync
 uv run jupyter lab
 ```
-
-#### [day1#agenda] Labels are measurements
-
-*Today*
-
-- **Session 1 · What a label measures**: A label is a measurement of a construct, and disagreement shows where the construct is unclear
-- **Session 2 · Writing a guideline**: Definitions, ordered decision rules, edge cases and the rules for raters' wellbeing, written as a versioned document
-- **Session 3 · Agreement statistics**: Kappa recalled from AE-201 for three raters and six categories, then Krippendorff's alpha by category, rater and language, with intervals
-- **Session 4 · Adjudication and revision**: Disagreements decided against the guideline with a reason, and a revision that the next round measures
 
 ### Session 1: What a label measures
 
@@ -106,12 +110,23 @@ uv run jupyter lab
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#label-is-a-measurement] A label is a measurement, with a construct and an error
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- An extract is a copy of a system's table, taken on one date.
+- A pipeline is a chain of steps, in code, that turns raw files into a table.
+- A seed fixes the random choices, so every run draws the same data.
+- A 95% interval is the range the data support for a figure; more data makes it narrower.
+
+More depth: FN-102, DS-201.
+
+#### [day1#label-is-a-measurement] A label is a measurement
 
 *What a label is*
 
-- **Construct.** What the label is meant to capture: "what the merchant refused", not "what went wrong".
-- **Instrument.** A person reading text under a guideline. Change the guideline and you change the instrument.
+- **Construct.** What the label is meant to capture, such as the reason for the complaint.
+- **Instrument.** A rater (the person who labels) reading under a guideline: the written rules for labelling. Change it and you change the instrument.
 - **Error.** Two people reading the same complaint give different labels. That spread is measurable.
 
 > **So.** A rate by category is only as reliable as the labels under it.
@@ -125,11 +140,11 @@ Course map: Day 1 of 4, session 1 of 4
 3. **3 · Figure** rate by category, region, merchant
 4. **4 · Action** inspection, warning, public notice
 
-If raters split REFUND and DEFECT differently each month, a rise in refusals can be a change of raters, not merchants.
+If the raters change how they read, a rise in one category can come from them, not from merchants.
 
-#### [day1#six-categories] Six categories, and the overlaps already visible
+#### [day1#six-categories] Six categories, and their overlaps
 
-*The label schema*
+*The categories*
 
 | Code | Short name | Overlaps with |
 | --- | --- | --- |
@@ -140,11 +155,13 @@ If raters split REFUND and DEFECT differently each month, a rise in refusals can
 | **AD** | misleading advert or offer | PRICE |
 | **WARRANTY** | warranty or repair refused | DEFECT |
 
+The list of codes a rater may use is the label schema.
+
 #### [day1#one-complaint-two-labels] A broken product and a refused refund: which is it?
 
-*The same text, two honest readings*
+*One complaint, Gulf dialect*
 
-**Complaint C103462, Gulf dialect:** شريت خزانة من التاجر 04 للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
+**Complaint C103462:** شريت خزانة من التاجر 04 للأثاث المحدودة. خرب بعد 5 أيام. طلبت فلوسي ورفضوا.
 
 - **Rater who says DEFECT.** Measured "what is wrong with the product".
 - **Rater who says REFUND.** Measured "what did the merchant refuse".
@@ -156,13 +173,16 @@ If raters split REFUND and DEFECT differently each month, a rise in refusals can
 *What to do with a split*
 
 - **Random** disagreement: tiredness, a misread word. It spreads over every pair of categories.
-- **Systematic** disagreement: two readings of the schema. It piles up on one pair, such as DEFECT and REFUND.
+- Systematic disagreement: two readings of the same categories. It piles up on one pair.
 - The **guideline** fixes systematic splits; training and checks fix random ones.
-- Genuinely ambiguous items become edge cases, not votes.
+- Genuinely ambiguous items become decided examples, not votes.
 
-#### [day1#forty-complaint-splits] On 40 complaints, three people agreed on 26
+#### [day1#forty-complaint-splits] How often do three people agree on 40 complaints?
 
-*The example colleague in Lab 1.1*
+*Before any guideline*
+
+- **26 of 40** the same label from all three
+- **0.68 to 0.85** percent agreement: the share of items a pair labels alike
 
 | Item | Value |
 | --- | --- |
@@ -172,9 +192,7 @@ If raters split REFUND and DEFECT differently each month, a rise in refusals can
 | DELIVERY and REFUND | 4 |
 | AD and DELIVERY | 2 |
 
-**0.68 to 0.85** pairwise percent agreement
-
-Disagreeing pairs, by the two categories given.
+The largest disagreeing pairs; three more have 2 each.
 
 #### [day1#annotation-tools] The tool records labels; it does not define them
 
@@ -227,10 +245,10 @@ Course map: Day 1 of 4, session 2 of 4
 
 - **Definitions.** What each label measures, with includes and excludes.
 - **Decision rules.** An order that resolves every overlap to one label.
-- **Edge cases.** Decided examples raters can match against.
-- **Language notes.** Dialect words and code-switching that signal a fact.
+- **Edge cases.** Hard examples, already decided, to match against.
+- **Language notes.** Dialect words that signal a fact.
 - **Wellbeing.** Who labels distressing content.
-- **Version and change log.** Each label records its version.
+- **Version and change log.** What changed, when and why.
 
 #### [day1#definition-with-excludes] An exclude names where the case goes instead
 
@@ -242,7 +260,7 @@ Course map: Day 1 of 4, session 2 of 4
 | **Includes** | arrived broken; a different model from the listing |
 | **Excludes** | a refund asked and refused: **REFUND**; a warranty repair refused: **WARRANTY** |
 
-> **What goes wrong.** "Excludes: other issues" leaves the rater to guess. The lab's lint fails an exclude that does not name another code.
+> **What goes wrong.** "Excludes: other issues" leaves the rater to guess. The lab's automatic check fails an exclude that does not name another code.
 
 #### [day1#decision-rules-in-order] The first rule that applies decides
 
@@ -257,7 +275,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#rules-as-code] Write the rules as code, and test them like code
 
-*Lab 1.2*
+*Rules that can be tested*
 
 ```python
 # file: decide(f)
@@ -280,9 +298,9 @@ def decide(f):
 
 | Variety | "I asked for a refund and they refused" |
 | --- | --- |
-| MSA | طلبت استرداد المبلغ فرفضوا. |
+| Modern Standard Arabic (MSA) | طلبت استرداد المبلغ فرفضوا. |
 | Gulf dialect | طلبت فلوسي ورفضوا. |
-| Mixed | طلبت refund ورفضوا. |
+| Mixed, or code-switched | طلبت refund ورفضوا. |
 | English | I asked for a refund and they refused. |
 
 About 28% of the office's complaints are in Gulf dialect and 6% mix Arabic and English. A guideline written only for MSA leaves a third of the corpus to guesswork.
@@ -303,8 +321,8 @@ About 28% of the office's complaints are in Gulf dialect and 6% mix Arabic and E
 *A guideline changes*
 
 1. **v0.1** category names only: pilot round 1
-2. **v1.0** definitions, rules, edge cases: Lab 1.2
-3. **v1.1** revised from adjudication: Lab 1.4, pilot round 2
+2. **v1.0** definitions, rules, edge cases
+3. **v1.1** after adjudication: one person decides each split under the rules. Pilot round 2
 
 > **Rule of thumb.** A change in meaning needs a new version; old labels are re-checked or flagged, never silently mixed.
 
@@ -340,15 +358,17 @@ Write guideline v1.0 as data, render it to Markdown, lint it for missing parts, 
 
 *Session 3*
 
-- Apply the kappa of AE-201 to each pair of three raters on six categories
+- Apply Cohen's kappa to each pair of three raters on six categories
 - Compute Krippendorff's alpha from a coincidence matrix
 - Report agreement by category and language with bootstrap intervals
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#cohen-kappa] Kappa: the share of possible agreement above chance, once for each pair
+#### [day1#cohen-kappa] How much agreement is left once chance is taken out?
 
-*Recap of AE-201, on six categories and three raters*
+*Agreement and luck*
+
+> **Recap.** Cohen's kappa is the agreement of two raters above chance, as a share of what chance leaves: 0 is chance, 1 is perfect.
 
 | Round 1, 300 complaints | Value |
 | --- | --- |
@@ -362,14 +382,14 @@ Course map: Day 1 of 4, session 3 of 4
 | R1 and R3 | 0.619 |
 | R2 and R3 | 0.564 |
 
-Cohen's kappa compares exactly two raters. Three raters give three kappas, and none of them uses every label.
+Three raters give three kappas, and none of them uses every label.
 
 #### [day1#krippendorff-alpha] Krippendorff's alpha compares observed with expected disagreement
 
 *Any number of raters, missing labels allowed*
 
-1. Each complaint with m labels adds 1/(m-1) to the cell of every ordered pair of its labels.
-2. Do: the off-diagonal share of that coincidence matrix.
+1. Each complaint with m labels adds 1/(m-1) to the cell of every ordered pair of its labels: the coincidence matrix.
+2. Do: the share of that matrix off its diagonal.
 3. De: the disagreement expected from the label totals alone.
 4. alpha = 1 - Do / De
 
@@ -381,38 +401,40 @@ Cohen's kappa compares exactly two raters. Three raters give three kappas, and n
 
 *Reading the matrix*
 
-| Largest off-diagonal pairs, round 1 | Weight | The guideline rule that should separate them |
+| Largest off-diagonal pairs, round 1 | Size | The guideline rule that should separate them |
 | --- | --- | --- |
 | DEFECT and REFUND | 36.5 | rule 2: a refused refund is REFUND |
 | WARRANTY and DEFECT | 20.0 | rule 1: warranty first |
 | DELIVERY and REFUND | 19.5 | rule 2: a refused refund is REFUND |
 | PRICE and AD | 14.5 | rule 5: compare the charge with the displayed price |
 
-Of 40 WARRANTY labels in round 1, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.
+#### [day1#alpha-by-category] Which category do the raters agree on least?
 
-#### [day1#alpha-by-category] One category is barely above chance
+*Round 1, one category at a time*
 
-*Lab 1.3, by category, with 95% intervals*
-
-| Category | Labels | Alpha | Interval |
+| Category | Labels | Alpha | 95% interval |
 | --- | --- | --- | --- |
-| DELIVERY | 221 | 0.736 | 0.663 to 0.807 |
-| AD | 118 | 0.678 | 0.577 to 0.764 |
-| PRICE | 87 | 0.593 | 0.437 to 0.703 |
-| DEFECT | 241 | 0.575 | 0.473 to 0.653 |
 | REFUND | 193 | 0.512 | 0.422 to 0.589 |
-| WARRANTY | 40 | 0.164 | 0.061 to 0.267 |
+| DEFECT | 241 | 0.575 | 0.473 to 0.653 |
+| DELIVERY | 221 | 0.736 | 0.663 to 0.807 |
+| PRICE | 87 | 0.593 | 0.437 to 0.703 |
+| AD | 118 | 0.678 | 0.577 to 0.764 |
+| WARRANTY | 40 | **0.164** | 0.061 to 0.267 |
 
-#### [day1#alpha-by-variety] Agreement is lowest where the language is least standard
+> **Recap.** The bootstrap redraws the complaints many times, here 200, to see how far a figure moves.
 
-*Lab 1.3, by language variety*
+Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.
+
+#### [day1#alpha-by-variety] Is agreement the same in every language variety?
+
+*Round 1, one language variety at a time*
 
 | Item | Value |
 | --- | --- |
-| English (55) | 0.674 |
 | MSA (136) | 0.669 |
 | Gulf dialect (94) | 0.470 |
 | Mixed (15) | 0.340 |
+| English (55) | 0.674 |
 
 > **Fifteen mixed complaints give an interval from 0.11 to 0.54.** Report it, and say it is too wide to rank.
 
@@ -446,7 +468,7 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-311/blob/main/labs/D1_3_compute_kappa_alpha.ipynb)
 
 - [ ] Percent agreement, and why it flatters (4 min)
-- [ ] Kappa for each pair of raters, as in AE-201 (6 min)
+- [ ] Kappa for each pair of raters (6 min)
 - [ ] Krippendorff's alpha from the coincidence matrix (7 min)
 - [ ] By category and by variety, with intervals (8 min)
 - [ ] ✱ Stretch: Alpha when one rater skipped twenty complaints
@@ -463,11 +485,13 @@ Compute percent agreement, kappa by pair and Krippendorff's alpha on 300 pilot c
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#majority-is-not-adjudication] A majority of three can be wrong in the same way
+#### [day1#majority-is-not-adjudication] When two raters outvote one, are the two right?
 
 *Three labels, one decision*
 
-**8 of 28** majorities in the 30 disagreements that the adjudicator overturned
+Of 30 disagreements in the pilot, 28 were two against one.
+
+**8 of 28** majorities overturned by the adjudicator
 
 - Two raters who share a misreading outvote the one who read the rule.
 - A vote has no reason, so it teaches the guideline nothing.
@@ -482,11 +506,11 @@ Course map: Day 1 of 4, session 4 of 4
 | Majority vote | random slips, many raters | shared misreadings win |
 | Expert adjudicator | systematic splits, a pilot | one person's reading becomes the rule |
 | Discussion to consensus | new edge cases | the loudest voice wins |
-| Keep the disagreement | genuinely ambiguous items | analysts must handle soft labels |
+| Keep the disagreement | genuinely ambiguous items | analysts must handle two labels for one item |
 
-#### [day1#reason-codes] Every decision gets a reason code
+#### [day1#reason-codes] Every decision gets a reason code: one word for why
 
-*Lab 1.4*
+*Deciding with a reason*
 
 - **RULE_ORDER.** Two categories applied; the order decided. The rule may need an example.
 - **MISREAD.** A rater missed a fact, often in dialect or mixed text. The language notes may need a line.
@@ -515,9 +539,9 @@ Counted over 30 disagreements, the codes say what to revise.
 | Rule 5: read the charge against the displayed price first | AD and PRICE split 3 times |
 | Language notes: code-switched "refund", "no refund policy" | 8 MISREAD decisions |
 
-#### [day1#round-two-agreement] Round 2 under v1.1: alpha from 0.594 to 0.789
+#### [day1#round-two-agreement] Did the revision raise agreement, and where most?
 
-*Did the revision work?*
+*Alpha, before and after the revision*
 
 | Alpha | Round 1 | Round 2 |
 | --- | --- | --- |
@@ -562,8 +586,8 @@ Adjudicate 30 pilot disagreements with reason codes, revise the guideline to v1.
 - **Correct for chance.** Report alpha with an interval, by category and by language, not percent agreement alone.
 - **Revise with evidence.** Adjudicate with reasons; tie each change to a count; measure again.
 
-#### [day1#next] Day 2: Golden sets and labelling operations
+#### [day1#next] Day 2: Labelling operations
 
 *Next*
 
-Keep guideline v1.1 and your agreement report. Tomorrow: gold checks over six raters, a drifting rater, and the cost of each design.
+Keep guideline v1.1 and your agreement report. Tomorrow: six raters checked against known answers, and what each label costs.
