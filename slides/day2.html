@@ -16,7 +16,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> The report gives the estimate, its interval and where it is weakest, with the number of items behind the weak group.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Numbers from Lab 1.4. Use this to remind the room that today's quality-control report follows the same habit: every figure with its interval and its base.</p></aside>
+  <aside class="notes"><p>Answer: C. Numbers from Lab 1.4; the interval comes from 200 resamples, and with the lab's default of 1,000 its upper end is 0.829. Use this to remind the room that today's quality-control report follows the same habit: every figure with its interval and its base.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -311,7 +311,7 @@ def status(row):
 
 <section class="slide" data-label="Confusions" id="what-r5-confuses" data-lo="LO3">
   <div class="kicker">The gold answers R5 got wrong</div>
-  <h2>What does R5 get wrong after day 6?</h2>
+  <h2>What does R5 get wrong from day 6?</h2>
   <table class="t small">
     <tr><th>Gold label, days 6 to 10</th><th class="frag num" data-frag="a">R5 said REFUND</th><th class="frag num" data-frag="a">R5 right</th></tr>
     <tr><td>DEFECT</td><td class="frag num" data-frag="a">8</td><td class="frag num" data-frag="a">2</td></tr>
@@ -334,7 +334,7 @@ def status(row):
       <div class="frag row" data-frag="b"><span>R2</span><div class="bar c-teal" style="--w:37%"></div><span class="val">56</span></div>
     </div>
   </div>
-  <p class="frag small mt" data-frag="c">R6 labels almost three times as fast as R2 and is the least accurate: speed is a quality signal too.</p>
+  <p class="frag small mt" data-frag="c">R6 labels almost three times as fast as R2 and was below the line from the start: speed is a quality signal too.</p>
   <aside class="notes"><p>Two raters are approved for this content, R2 and R4. Ask: did either pass the limit on any day? Press 1: R4, on day 7. Press 2: labels per hour for four raters. Press 3: what speed says about quality.</p><p>From the Lab 2.3 solution run. The breach is the workflow's fault: routing sent R4 extra restricted items on day 7. The fix is a routing cap and a check on R4, not a reprimand. Labels per hour comes from the seconds recorded on each label.</p></aside>
 </section>
 
