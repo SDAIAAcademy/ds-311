@@ -79,8 +79,8 @@ Rubric: guideline and agreement 25, rules and contract 25, pipeline 25, incident
 
 ## Assessment, AI use and responsible use
 
-- **Assessment:** a supervised AI-off check on agreement, quality dimensions and rules (20%); the capstone repository on the rubric above (60%); the live review of a defect the assessor seeds (20%). Passing needs 70% overall and at least 60% on the capstone rubric. Authenticity rests on the run logs and commit history, and on the live review, in which an unseen defect must be caught and traced. Certificate: completion with assessed work.
-- **AI use:** AI-off for the supervised check and for the first lab of Days 1 and 3 (Labs 1.1 and 3.1). An assistant as a tutor in the other labs, explaining errors without writing the guideline. Full use in the capstone, defended live. Model pre-labels are checked by people, never accepted unseen.
+- **Assessment:** the capstone repository on the rubric above (75%); the live review of a defect the assessor seeds (25%). The practice questions on the course page are a self-check on agreement, quality dimensions and rules, without marks. Passing needs 70% overall and at least 60% on the capstone rubric. Authenticity rests on the run logs and commit history, and on the live review, in which an unseen defect must be caught and traced. Certificate: completion with assessed work.
+- **AI use:** AI-off for the first lab of Days 1 and 3 (Labs 1.1 and 3.1). An assistant as a tutor in the other labs, explaining errors without writing the guideline. Full use in the capstone, defended live. Model pre-labels are checked by people, never accepted unseen.
 - **Responsible use:** the synthetic complaints carry planted personal data that is masked and classified before any model call (Lab 2.4); agreement is reported by language and dialect; the guideline records who may label distressing content and for how long, and Lab 2.3 checks it.
 - **Pre-work and follow-up:** about two hours before Day 1, and a follow-up task within four weeks that is tracked by its run logs (`labs/follow_up.md`).
 

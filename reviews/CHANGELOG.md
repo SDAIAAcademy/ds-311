@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The course now promises only what it holds.
+
+- Assessment: the supervised check is no longer promised, because the course holds no items for it. Its 20% is shared between the other two parts: the capstone repository counts for 75% and the live review for 25%. Passing stays at 70% overall and at least 60% on the capstone rubric. Changed in the README and in the notes of `rubric` (capstone day).
+- AI policy: AI stays off in Labs 1.1 and 3.1. Changed in the README and on `measure-then-decide` (day 1).
+- The pre-work and the follow-up task (`labs/follow_up.md`) stay as they are.
+- No slide id, checkpoint key, outcome, practice question, data file or lab changed.
+
 ## 2027.3.1 (2026-12-20)
 
 - Corrected figures: the new dedupe key of Lab 4.3 dropped 72 complaints in R04, of which 2 were resubmissions, not 4; the late complaints in R04 are 30, not 260 (all regions); 1,194 amounts are in halalas (rule A02 counts 1,195, one of them a correct amount); the four source tables hold 60,614 rows; a pattern for Latin-digit mobile numbers leaves 20 of 40 complaints with an identifying number, and 30 of the 40 carry personal data; the keyword pre-label is right about seven times in ten; the mixed-WARRANTY stratum holds 16 complaints.
