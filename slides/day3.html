@@ -122,7 +122,7 @@ FROM complaints</code></pre>
       <div class="frag card c-purple flat" data-frag="c"><h4><dfn data-term="threshold|thresholds">Threshold</dfn></h4><p class="small mb0">The share of failing rows the owner accepts.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Read the rule as a sentence. Press 1: the owner. Press 2: the reason. Press 3: the threshold, here 3%, the max_rate of the code. The dots stand for one field that Session 2 introduces.</p><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. The office's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
+  <aside class="notes"><p>Read the rule as a sentence. Press 1: the owner. Press 2: the reason. Press 3: the threshold, here 3%, the max_rate of the code. The dots stand for the severity, which Session 2 introduces. The slide also leaves out key, the column the query returns for each failing row.</p><p>The NDMO Data Quality domain asks each data-quality rule to identify its owner, describe the business requirement, assign a dimension, list the attributes and define the metric. The office's rules carry exactly those fields. The owners: the head of market monitoring uses the rate, the data engineer runs the pipeline, the labelling lead owns the category codes.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -306,7 +306,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
 <section class="slide" data-label="Five alerts" id="five-alerts" data-lo="LO7">
   <div class="kicker">The September delivery</div>
   <h2>Five of 44 numbers are outside their limits</h2>
-  <table class="t small frag" data-frag="a">
+  <table class="t small">
     <tr><th>Channel</th><th>Number</th><th class="num">Normal mean</th><th class="num">September</th><th class="num">z</th></tr>
     <tr><td>app</td><td>empty merchant id</td><td class="num">0.195</td><td class="num">0.756</td><td class="num">44.3</td></tr>
     <tr><td>app</td><td>share DELIVERY</td><td class="num">0.212</td><td class="num">0.392</td><td class="num">19.1</td></tr>
@@ -314,7 +314,7 @@ WHERE coalesce(closed_date, '') &lt;&gt; ''
     <tr><td>call centre</td><td>rows</td><td class="num">449</td><td class="num">298</td><td class="num">-8.1</td></tr>
     <tr><td>web</td><td>empty closed date</td><td class="num">0.402</td><td class="num">0.370</td><td class="num">-3.5</td></tr>
   </table>
-  <aside class="notes"><p>Press 1: all five alerts together. Read them without grouping them. Ask: which alerts could share one cause? Leave the groups on the board; the next slides test them.</p><p>The two app category shares move together because shares add up to one. The web alert is small and in the harmless direction. The lab's task 4 takes each one to a cause.</p></aside>
+  <aside class="notes"><p>All five alerts show from the start; there is no press. Read them one by one, without grouping them. Ask: which alerts could share one cause? Leave the groups on the board; the next slides test them.</p><p>The two app category shares move together because shares add up to one. The web alert is small and in the harmless direction. The lab's task 4 takes each one to a cause.</p></aside>
 </section>
 
 <section class="slide" data-label="By day" id="missingness-jump" data-lo="LO7">

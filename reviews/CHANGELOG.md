@@ -5,7 +5,7 @@
 - Teaching pace: the decks now introduce each term before they use it and reveal ideas one press at a time, with notes that follow the presses. Questions the room is asked are no longer answered by the heading, the breadcrumb or a highlighted row.
 - Added: a course map and a refresher, `course-assumes`, on Day 1; one-line recaps for kappa, the bootstrap, quality dimensions and the standard deviation; the `terms` list in `course.json`.
 - Moved: on Day 4, `dedupe-key` now follows `one-at-a-time`, so that the room finds which change moved the figure before the slide explains why. The sentence on the 40 WARRANTY labels moved from `coincidence-matrix` to `alpha-by-category`.
-- Reworded: Lab 1.3 and the pre-work in `labs/follow_up.md` no longer presume another course. No code, data, figure, answer key or outcome changed.
+- Reworded: Lab 1.3 and the pre-work in `labs/follow_up.md` no longer presume another course. No code, data, figure, checkpoint or practice answer, or outcome changed.
 - Corrected: the recap on `alpha-by-category` and the notes say that the printed bootstrap intervals use 200 resamples (quick mode) and give the values for the default 1,000. `workload-and-limits` no longer calls R6 the least accurate rater (R5 is, 57 of 80 against 58). The trainers' key of Lab 1.4 says R3 chose DEFECT six times where R1 chose WARRANTY, as the lab counts.
 
 ## 2027.2.1 (2026-12-15)
