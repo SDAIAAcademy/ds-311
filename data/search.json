@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:56:05Z",
-    "version": "2027.3.1",
-    "commit": "33656a9"
+    "at": "2026-12-20T13:36:16Z",
+    "version": "2027.4.0",
+    "commit": "f93fc77"
   },
   "lang": "en",
   "dir": "ltr",
@@ -51,7 +51,7 @@
       "n": 5,
       "session": 0,
       "title": "Every claim about the data is measured before it is trusted",
-      "text": "How this course works Every claim about the data is measured before it is trusted Labels are measurements Two people can read one complaint differently. Rules have owners A limit is a decision someone signs, not a software default. Runs leave evidence Written records explain a changed number. AI policy. AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write your rules.",
+      "text": "How this course works Every claim about the data is measured before it is trusted Labels are measurements Two people can read one complaint differently. Rules have owners A limit is a decision someone signs, not a software default. Runs leave evidence Written records explain a changed number. AI policy. AI off in the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write your rules.",
       "href": "../slides/day1.html#measure-then-decide"
     },
     {

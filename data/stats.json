@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T09:56:05Z",
-    "version": "2027.3.1",
-    "commit": "33656a9"
+    "at": "2026-12-20T13:36:16Z",
+    "version": "2027.4.0",
+    "commit": "f93fc77"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 186,
-    "words": 12727,
+    "words": 12723,
     "notes": 166,
     "notes_ratio": 0.89,
     "activities": 20,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Labels are measurements",
       "slides": 49,
-      "words": 3222,
+      "words": 3218,
       "notes": 44,
       "notes_ratio": 0.9,
       "activities": 4,

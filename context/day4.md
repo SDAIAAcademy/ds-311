@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"

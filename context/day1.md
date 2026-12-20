@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -55,7 +55,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Rules have owners.** A limit is a decision someone signs, not a software default.
 - **Runs leave evidence.** Written records explain a changed number.
 
-> **AI policy.** AI off for the supervised check and the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write your rules.
+> **AI policy.** AI off in the first lab of Days 1 and 3. Elsewhere an assistant may explain an error, not write your rules.
 
 #### [day1#case-office] A consumer protection office and its complaints
 
