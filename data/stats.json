@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:36:16Z",
-    "version": "2027.4.0",
-    "commit": "f93fc77"
+    "at": "2026-12-22T13:30:14Z",
+    "version": "2027.5.0",
+    "commit": "04b39b9"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 186,
-    "words": 12723,
+    "words": 12728,
     "notes": 166,
     "notes_ratio": 0.89,
     "activities": 20,
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Pipelines for analysis",
       "slides": 38,
-      "words": 2804,
+      "words": 2809,
       "notes": 33,
       "notes_ratio": 0.87,
       "activities": 6,
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Lineage and a changed figure",
           "slides": 9,
-          "words": 633,
+          "words": 638,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,

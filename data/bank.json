@@ -6,7 +6,7 @@
     "code": "DS-311",
     "title": "Data Quality, Labelling and Pipelines for Analysis",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.5.0"
   },
   "questions": [
     {
@@ -132,11 +132,11 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.825, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?",
+      "prompt": "Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.829, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?",
       "options": [
         "\"Agreement is 0.789.\"",
-        "\"Agreement is 0.789 (0.744 to 0.825), so every variety is reliable.\"",
-        "\"Agreement is 0.789 (0.744 to 0.825); mixed text is lowest, on only 15 complaints.\"",
+        "\"Agreement is 0.789 (0.744 to 0.829), so every variety is reliable.\"",
+        "\"Agreement is 0.789 (0.744 to 0.829); mixed text is lowest, on only 15 complaints.\"",
         "\"Mixed text is excluded because 15 complaints are too few.\""
       ],
       "correct": [

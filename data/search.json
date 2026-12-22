@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:36:16Z",
-    "version": "2027.4.0",
-    "commit": "f93fc77"
+    "at": "2026-12-22T13:30:14Z",
+    "version": "2027.5.0",
+    "commit": "04b39b9"
   },
   "lang": "en",
   "dir": "ltr",
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 3,
       "title": "Which category do the raters agree on least?",
-      "text": "Round 1, one category at a time Which category do the raters agree on least? Category Labels Alpha 95% interval REFUND 193 0.512 0.422 to 0.589 DEFECT 241 0.575 0.473 to 0.653 DELIVERY 221 0.736 0.663 to 0.807 PRICE 87 0.593 0.437 to 0.703 AD 118 0.678 0.577 to 0.764 WARRANTY 40 0.164 0.061 to 0.267 Recap. The bootstrap redraws the complaints many times, here 200, to see how far a figure moves. Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.",
+      "text": "Round 1, one category at a time Which category do the raters agree on least? Category Labels Alpha 95% interval REFUND 193 0.512 0.420 to 0.594 DEFECT 241 0.575 0.486 to 0.655 DELIVERY 221 0.736 0.666 to 0.802 PRICE 87 0.593 0.452 to 0.715 AD 118 0.678 0.576 to 0.766 WARRANTY 40 0.164 0.063 to 0.260 Recap. The bootstrap redraws the complaints many times, here 1,000, to see how far a figure moves. Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.",
       "href": "../slides/day1.html#alpha-by-category"
     },
     {
@@ -321,7 +321,7 @@
       "n": 35,
       "session": 3,
       "title": "Is agreement the same in every language variety?",
-      "text": "Round 1, one language variety at a time Is agreement the same in every language variety? MSA (136) 0.669 Gulf dialect (94) 0.470 Mixed (15) 0.340 English (55) 0.674 Fifteen mixed complaints give an interval from 0.11 to 0.54. Report it, and say it is too wide to rank.",
+      "text": "Round 1, one language variety at a time Is agreement the same in every language variety? MSA (136) 0.669 Gulf dialect (94) 0.470 Mixed (15) 0.340 English (55) 0.674 Fifteen mixed complaints give an interval from 0.10 to 0.53. Report it, and say it is too wide to rank.",
       "href": "../slides/day1.html#alpha-by-variety"
     },
     {
@@ -411,7 +411,7 @@
       "n": 45,
       "session": 4,
       "title": "Did the revision raise agreement, and where most?",
-      "text": "Alpha, before and after the revision Did the revision raise agreement, and where most? Alpha Round 1 Round 2 All categories 0.594 0.789 WARRANTY 0.164 0.680 REFUND 0.512 0.791 Gulf dialect 0.470 0.782 Mixed 0.340 0.743 Round 2 interval for all categories: 0.744 to 0.825. Mixed text stays the weakest variety.",
+      "text": "Alpha, before and after the revision Did the revision raise agreement, and where most? Alpha Round 1 Round 2 All categories 0.594 0.789 WARRANTY 0.164 0.680 REFUND 0.512 0.791 Gulf dialect 0.470 0.782 Mixed 0.340 0.743 Round 2 interval for all categories: 0.744 to 0.829. Mixed text stays the weakest variety.",
       "href": "../slides/day1.html#round-two-agreement"
     },
     {
@@ -465,7 +465,7 @@
       "n": 2,
       "session": 0,
       "title": "Which number goes in the agreement report?",
-      "text": "Review of Day 1 Which number goes in the agreement report? Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.825, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report? \"Agreement is 0.789.\" \"Agreement is 0.789 (0.744 to 0.825), so every variety is reliable.\" \"Agreement is 0.789 (0.744 to 0.825); mixed text is lowest, on only 15 complaints.\" \"Mixed text is excluded because 15 complaints are too few.\"",
+      "text": "Review of Day 1 Which number goes in the agreement report? Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.829, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report? \"Agreement is 0.789.\" \"Agreement is 0.789 (0.744 to 0.829), so every variety is reliable.\" \"Agreement is 0.789 (0.744 to 0.829); mixed text is lowest, on only 15 complaints.\" \"Mixed text is excluded because 15 complaints are too few.\"",
       "href": "../slides/day2.html#review-day1"
     },
     {
@@ -1437,7 +1437,7 @@
       "n": 24,
       "session": 3,
       "title": "A lineage event records which job ran, on what, with which parameters",
-      "text": "One event per step and run A lineage event records which job ran, on what, with which parameters {\"eventType\": \"COMPLETE\", \"eventDate\": \"2026-10-05\", \"run\": {\"runId\": \"run_b-dedupe\", \"facets\": {\"code_version\": \"c9d05b3\", \"params\": {\"key\": [\"customer_key\", \"merchant_name_raw\", \"received_date\"]}}}, \"job\": {\"namespace\": \"complaints-prep\", \"name\": \"dedupe\"}, \"inputs\": [{\"name\": \"complaints_clean\", \"facets\": {\"rows\": 30500}}], \"outputs\": [{\"name\": \"complaints_dedupe\", \"facets\": {\"rows\": 28371}}]} Job : the step. Run: this execution, with its code version and parameters. Datasets : what it read and wrote, with row counts. Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.",
+      "text": "One event per step and run A lineage event records which job ran, on what, with which parameters {\"eventType\": \"COMPLETE\", \"eventTime\": \"2026-10-05T06:02:00Z\", \"producer\": \"https://github.com/SDAIAAcademy/ds-311\", \"schemaURL\": \"https://openlineage.io/spec/2-0-2/ OpenLineage.json#/$defs/RunEvent\", \"run\": {\"runId\": \"run_b-dedupe\", \"facets\": {\"code_version\": \"c9d05b3\", \"params\": {\"key\": [\"customer_key\", \"merchant_name_raw\", \"received_date\"]}}}, \"job\": {\"namespace\": \"complaints-prep\", \"name\": \"dedupe\"}, \"inputs\": [{\"name\": \"complaints_clean\", \"facets\": {\"rows\": 30500}}], \"outputs\": [{\"name\": \"complaints_dedupe\", \"facets\": {\"rows\": 28371}}]} Job : the step. Run: this execution, with its code version and parameters. Datasets : what it read and wrote, with row counts. Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.",
       "href": "../slides/day4.html#lineage-event"
     },
     {

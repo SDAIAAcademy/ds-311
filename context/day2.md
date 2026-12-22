@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -27,11 +27,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.825, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?
+**Question:** Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.829, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?
 
 - A. "Agreement is 0.789."
-- B. "Agreement is 0.789 (0.744 to 0.825), so every variety is reliable."
-- C. "Agreement is 0.789 (0.744 to 0.825); mixed text is lowest, on only 15 complaints."
+- B. "Agreement is 0.789 (0.744 to 0.829), so every variety is reliable."
+- C. "Agreement is 0.789 (0.744 to 0.829); mixed text is lowest, on only 15 complaints."
 - D. "Mixed text is excluded because 15 complaints are too few."
 
 #### [day2#agenda] Golden sets and labelling operations

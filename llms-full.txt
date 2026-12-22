@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -431,14 +431,14 @@ Three raters give three kappas, and none of them uses every label.
 
 | Category | Labels | Alpha | 95% interval |
 | --- | --- | --- | --- |
-| REFUND | 193 | 0.512 | 0.422 to 0.589 |
-| DEFECT | 241 | 0.575 | 0.473 to 0.653 |
-| DELIVERY | 221 | 0.736 | 0.663 to 0.807 |
-| PRICE | 87 | 0.593 | 0.437 to 0.703 |
-| AD | 118 | 0.678 | 0.577 to 0.764 |
-| WARRANTY | 40 | **0.164** | 0.061 to 0.267 |
+| REFUND | 193 | 0.512 | 0.420 to 0.594 |
+| DEFECT | 241 | 0.575 | 0.486 to 0.655 |
+| DELIVERY | 221 | 0.736 | 0.666 to 0.802 |
+| PRICE | 87 | 0.593 | 0.452 to 0.715 |
+| AD | 118 | 0.678 | 0.576 to 0.766 |
+| WARRANTY | 40 | **0.164** | 0.063 to 0.260 |
 
-> **Recap.** The bootstrap redraws the complaints many times, here 200, to see how far a figure moves.
+> **Recap.** The bootstrap redraws the complaints many times, here 1,000, to see how far a figure moves.
 
 Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.
 
@@ -453,7 +453,7 @@ Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARR
 | Mixed (15) | 0.340 |
 | English (55) | 0.674 |
 
-> **Fifteen mixed complaints give an interval from 0.11 to 0.54.** Report it, and say it is too wide to rank.
+> **Fifteen mixed complaints give an interval from 0.10 to 0.53.** Report it, and say it is too wide to rank.
 
 #### [day1#agreement-report] Report the number, its interval, and where it is weak
 
@@ -568,7 +568,7 @@ Counted over 30 disagreements, the codes say what to revise.
 | Gulf dialect | 0.470 | 0.782 |
 | Mixed | 0.340 | 0.743 |
 
-Round 2 interval for all categories: 0.744 to 0.825. Mixed text stays the weakest variety.
+Round 2 interval for all categories: 0.744 to 0.829. Mixed text stays the weakest variety.
 
 #### [day1#checkpoint-4] Which change-log entry would you accept?
 
@@ -625,11 +625,11 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.825, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?
+**Question:** Round 2 of the pilot gives alpha 0.789 overall, with an interval from 0.744 to 0.829, and 0.743 for mixed text from 15 complaints. Which sentence belongs in the report?
 
 - A. "Agreement is 0.789."
-- B. "Agreement is 0.789 (0.744 to 0.825), so every variety is reliable."
-- C. "Agreement is 0.789 (0.744 to 0.825); mixed text is lowest, on only 15 complaints."
+- B. "Agreement is 0.789 (0.744 to 0.829), so every variety is reliable."
+- C. "Agreement is 0.789 (0.744 to 0.829); mixed text is lowest, on only 15 complaints."
 - D. "Mixed text is excluded because 15 complaints are too few."
 
 #### [day2#agenda] Golden sets and labelling operations
@@ -1971,7 +1971,10 @@ Course map: Day 4 of 4, session 3 of 4
 ```json
 // file: run_b/lineage.jsonl, the dedupe step
 {"eventType": "COMPLETE",
- "eventDate": "2026-10-05",
+ "eventTime": "2026-10-05T06:02:00Z",
+ "producer": "https://github.com/SDAIAAcademy/ds-311",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/
+   OpenLineage.json#/$defs/RunEvent",
  "run": {"runId": "run_b-dedupe",
    "facets": {"code_version": "c9d05b3",
      "params": {"key": ["customer_key",

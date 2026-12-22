@@ -1,7 +1,7 @@
 ---
 course: "Data Quality, Labelling and Pipelines for Analysis"
 code: "DS-311"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -301,7 +301,10 @@ Course map: Day 4 of 4, session 3 of 4
 ```json
 // file: run_b/lineage.jsonl, the dedupe step
 {"eventType": "COMPLETE",
- "eventDate": "2026-10-05",
+ "eventTime": "2026-10-05T06:02:00Z",
+ "producer": "https://github.com/SDAIAAcademy/ds-311",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/
+   OpenLineage.json#/$defs/RunEvent",
  "run": {"runId": "run_b-dedupe",
    "facets": {"code_version": "c9d05b3",
      "params": {"key": ["customer_key",
