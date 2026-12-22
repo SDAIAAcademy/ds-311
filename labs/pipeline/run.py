@@ -14,6 +14,7 @@ import json
 import platform
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
@@ -22,6 +23,16 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import steps  # noqa: E402
 import contract  # noqa: E402
+
+
+# Every OpenLineage event must say when it happened, which code wrote it and which schema it follows (schema 2-0-2).
+PRODUCER = "https://github.com/SDAIAAcademy/ds-311"
+SCHEMA_URL = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+
+
+def event(kind: str) -> dict:
+    now = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return {"eventType": kind, "eventTime": now, "producer": PRODUCER, "schemaURL": SCHEMA_URL}
 
 
 def sha(p: Path) -> str:
@@ -55,7 +66,7 @@ def main(argv=None) -> int:
 
     def record(name, info):
         log["steps"].append({"step": name, **info})
-        events.append({"eventType": "COMPLETE", "eventDate": a.extract_date,
+        events.append({**event("COMPLETE"),
                        "run": {"runId": f"{a.run_id}-{name}", "facets": {"parent": a.run_id, "code_version": log["code_version"], "params": info.get("params", {})}},
                        "job": {"namespace": "complaints-prep", "name": name},
                        "outputs": [{"namespace": "complaints-prep", "name": f"complaints_{name}", "facets": {"rows": info.get("rows_out")}}]})
@@ -83,7 +94,7 @@ def main(argv=None) -> int:
         log["quarantined"] = info["quarantined"]
         log["status"] = "blocked"
         log["blocked_by"] = info["blocked_by"]
-        events.append({"eventType": "FAIL", "eventDate": a.extract_date, "run": {"runId": f"{a.run_id}-gate"},
+        events.append({**event("FAIL"), "run": {"runId": f"{a.run_id}-gate"},
                        "job": {"namespace": "complaints-prep", "name": "gate"}, "facets": {"blocked_by": info["blocked_by"]}})
         code = 2
     (a.out / "run_log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

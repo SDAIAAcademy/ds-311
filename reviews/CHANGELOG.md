@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+Source: the Director's answers of 22 December 2026 (point C13). Slide ids, checkpoint keys, correct options and practice questions are unchanged.
+
+- Lineage events carry the three fields that OpenLineage requires (schema 2-0-2, in release 1.56.0): `eventTime`, `producer` and `schemaURL`. `eventTime` takes the place of `eventDate`, which the standard does not have. Changed in `labs/pipeline/run.py`, `labs/prepare_data.py`, both files `labs/data/runs/*/lineage.jsonl`, the slide `lineage-event` (day 4) with its notes, and the introduction of Lab 4.3. The run ids and facets are still simplified, and the notes say so.
+- The intervals on the slides now come from the full run of Labs 1.3 and 1.4 (1,000 resamples), which is what learners see. They came from the short run (200). Six category intervals on day 1, for example WARRANTY 0.063 to 0.260 (it said 0.061 to 0.267); mixed text 0.10 to 0.53 (0.11 to 0.54); round 2 overall 0.744 to 0.829 (0.744 to 0.825), also in the opening question of day 2.
+- Labs 1.3, 1.4, 4.1, 4.2 and 4.3 were run before and after: every check passes.
+
 ## 2027.4.0 (2026-12-20)
 
 The course now promises only what it holds.

@@ -712,6 +712,10 @@ def main() -> None:
     wj(runs / "run_a" / "run_log.json", la)
     wj(runs / "run_b" / "run_log.json", lb)
 
+    # OpenLineage requires eventTime, producer and schemaURL in every event (schema 2-0-2)
+    LINEAGE_PRODUCER = "https://github.com/SDAIAAcademy/ds-311"
+    LINEAGE_SCHEMA = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+
     def lineage(log, regs):
         ev = []
         prev = {"namespace": "complaints-portal", "name": "complaints_extract", "facets": {"rows": log["inputs"][0]["rows"]}}
@@ -720,7 +724,7 @@ def main() -> None:
             inputs = [prev]
             if s["step"] == "enrich":
                 inputs.append({"namespace": "complaints-reference", "name": "regions", "facets": {"version": regs[0]["version"]}})
-            ev.append({"eventType": "COMPLETE", "eventDate": log["refresh_date"], "run": {"runId": f"{log['run_id']}-{s['step']}", "facets": {"parent": log["run_id"], "code_version": log["code_version"], "params": s.get("params", {})}},
+            ev.append({"eventType": "COMPLETE", "eventTime": f"{log['refresh_date']}T06:{len(ev):02d}:00Z", "producer": LINEAGE_PRODUCER, "schemaURL": LINEAGE_SCHEMA, "run": {"runId": f"{log['run_id']}-{s['step']}", "facets": {"parent": log["run_id"], "code_version": log["code_version"], "params": s.get("params", {})}},
                        "job": {"namespace": "complaints-prep", "name": s["step"]}, "inputs": inputs, "outputs": [out]})
             prev = out
         return ev

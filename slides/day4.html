@@ -269,7 +269,10 @@
   <h2>A <dfn data-term="lineage event|lineage events|lineage">lineage event</dfn> records which job ran, on what, with which parameters</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="run_b/lineage.jsonl, the dedupe step"><code class="language-json">{"eventType": "COMPLETE",
- "eventDate": "2026-10-05",
+ "eventTime": "2026-10-05T06:02:00Z",
+ "producer": "https://github.com/SDAIAAcademy/ds-311",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/
+   OpenLineage.json#/$defs/RunEvent",
  "run": {"runId": "run_b-dedupe",
    "facets": {"code_version": "c9d05b3",
      "params": {"key": ["customer_key",
@@ -286,7 +289,7 @@
       <li class="frag" data-frag="c">Set run A's five events beside run B's: two parameters changed, dedupe's key and the regions version.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the event: the dedupe step of run B. Press 1: job and run. Press 2: the datasets. Press 3: how two runs are compared.</p><p>The events follow the OpenLineage object model (job, run, dataset, facets); these events are a simplified model of it. The standard requires eventTime, producer and schemaURL, which are left out here, and it has its own facet schemas. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
+  <aside class="notes"><p>Read the event: the dedupe step of run B. Press 1: job and run. Press 2: the datasets. Press 3: how two runs are compared.</p><p>The events follow the OpenLineage object model (job, run, dataset, facets); every event carries the three fields that version 2-0-2 of the schema requires: eventTime (when), producer (which code wrote the event) and schemaURL (which version it follows). Two things are still simplified: the run ids are readable names where the standard asks for a UUID, and the facets are plain values where it has its own schemas. The slide breaks the schemaURL over two lines and leaves out a few fields; the file has them all. A lineage server such as Marquez would draw the same graph. The run log says what a run did; the lineage events let you compare two runs step by step and find where they part. The stretch of Lab 4.3 turns that comparison into a check that warns when a step's parameters change.</p></aside>
 </section>
 
 <section class="slide" data-label="One at a time" id="one-at-a-time" data-lo="LO6">

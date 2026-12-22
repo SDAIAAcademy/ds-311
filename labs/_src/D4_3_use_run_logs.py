@@ -10,7 +10,7 @@
 # affected outputs and write the incident note with the answer.
 #
 # **Reference state.** `data/runs/`: for each run (`run_a`, September; `run_b`, October) the staged
-# extract, `run_log.json`, `lineage.jsonl` (events modelled on OpenLineage, simplified) and `figures.csv`; the two versions of
+# extract, `run_log.json`, `lineage.jsonl` (events modelled on OpenLineage, with simplified run ids and facets) and `figures.csv`; the two versions of
 # the regions table; `git_log.txt`, the commits between the runs.
 #
 # **Tasks**

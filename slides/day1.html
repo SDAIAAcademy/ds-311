@@ -407,16 +407,16 @@ uv run jupyter lab</code></pre>
   <h2>Which category do the raters agree on least?</h2>
   <table class="t small">
     <tr><th>Category</th><th class="num">Labels</th><th class="num frag" data-frag="a">Alpha</th><th class="num frag" data-frag="b">95% interval</th></tr>
-    <tr><td>REFUND</td><td class="num">193</td><td class="num frag" data-frag="a">0.512</td><td class="num frag" data-frag="b">0.422 to 0.589</td></tr>
-    <tr><td>DEFECT</td><td class="num">241</td><td class="num frag" data-frag="a">0.575</td><td class="num frag" data-frag="b">0.473 to 0.653</td></tr>
-    <tr><td>DELIVERY</td><td class="num">221</td><td class="num frag" data-frag="a">0.736</td><td class="num frag" data-frag="b">0.663 to 0.807</td></tr>
-    <tr><td>PRICE</td><td class="num">87</td><td class="num frag" data-frag="a">0.593</td><td class="num frag" data-frag="b">0.437 to 0.703</td></tr>
-    <tr><td>AD</td><td class="num">118</td><td class="num frag" data-frag="a">0.678</td><td class="num frag" data-frag="b">0.577 to 0.764</td></tr>
-    <tr><td>WARRANTY</td><td class="num">40</td><td class="num frag" data-frag="a"><b>0.164</b></td><td class="num frag" data-frag="b">0.061 to 0.267</td></tr>
+    <tr><td>REFUND</td><td class="num">193</td><td class="num frag" data-frag="a">0.512</td><td class="num frag" data-frag="b">0.420 to 0.594</td></tr>
+    <tr><td>DEFECT</td><td class="num">241</td><td class="num frag" data-frag="a">0.575</td><td class="num frag" data-frag="b">0.486 to 0.655</td></tr>
+    <tr><td>DELIVERY</td><td class="num">221</td><td class="num frag" data-frag="a">0.736</td><td class="num frag" data-frag="b">0.666 to 0.802</td></tr>
+    <tr><td>PRICE</td><td class="num">87</td><td class="num frag" data-frag="a">0.593</td><td class="num frag" data-frag="b">0.452 to 0.715</td></tr>
+    <tr><td>AD</td><td class="num">118</td><td class="num frag" data-frag="a">0.678</td><td class="num frag" data-frag="b">0.576 to 0.766</td></tr>
+    <tr><td>WARRANTY</td><td class="num">40</td><td class="num frag" data-frag="a"><b>0.164</b></td><td class="num frag" data-frag="b">0.063 to 0.260</td></tr>
   </table>
-  <div class="callout recap small mt-s frag" data-frag="b"><b>Recap.</b> The <dfn>bootstrap</dfn> redraws the complaints many times, here 200, to see how far a figure moves.</div>
+  <div class="callout recap small mt-s frag" data-frag="b"><b>Recap.</b> The <dfn>bootstrap</dfn> redraws the complaints many times, here 1,000, to see how far a figure moves.</div>
   <p class="small mt-s frag" data-frag="c">Of 40 WARRANTY labels, the coincidences put 20 against DEFECT and only 8 on WARRANTY itself.</p>
-  <aside class="notes"><p>The categories stand in the order of the label schema. Ask: which one has the lowest alpha? Most rooms say REFUND or DEFECT, the pair that split most. Press 1: WARRANTY, barely above chance. Press 2: the intervals, and how they were made. Press 3: where the WARRANTY labels went.</p><p>Each category is a yes-or-no question ("is it this category?") with its own alpha; the intervals on the slide come from 200 bootstrap resamples of complaints, the quick mode of Lab 1.3. With the 1,000 the lab uses by default, the ends move by up to 0.015: WARRANTY becomes 0.063 to 0.260. Then the lab's "look at": R3 called DEFECT all 8 complaints that R1 and R2 both called WARRANTY. That is one rater with a different reading, and it shows only when you look by rater.</p></aside>
+  <aside class="notes"><p>The categories stand in the order of the label schema. Ask: which one has the lowest alpha? Most rooms say REFUND or DEFECT, the pair that split most. Press 1: WARRANTY, barely above chance. Press 2: the intervals, and how they were made. Press 3: where the WARRANTY labels went.</p><p>Each category is a yes-or-no question ("is it this category?") with its own alpha; the intervals on the slide come from 1,000 bootstrap resamples of complaints, as Lab 1.3 prints them. In quick mode, with 200, the ends move by up to 0.015. Then the lab's "look at": R3 called DEFECT all 8 complaints that R1 and R2 both called WARRANTY. That is one rater with a different reading, and it shows only when you look by rater.</p></aside>
 </section>
 
 <section class="slide" data-label="By variety" id="alpha-by-variety" data-lo="LO2">
@@ -428,8 +428,8 @@ uv run jupyter lab</code></pre>
     <div class="row"><span>Mixed (15)</span><div class="bar c-coral frag" data-frag="a" style="--w:34%"></div><span class="val frag" data-frag="a">0.340</span></div>
     <div class="row"><span>English (55)</span><div class="bar c-teal frag" data-frag="a" style="--w:67%"></div><span class="val frag" data-frag="a">0.674</span></div>
   </div>
-  <div class="callout warn small mt frag" data-frag="b"><b>Fifteen mixed complaints give an interval from 0.11 to 0.54.</b> Report it, and say it is too wide to rank.</div>
-  <aside class="notes"><p>The number of complaints stands in brackets. Ask: put the four varieties in order of agreement. Press 1: agreement is lowest where the language is least standard. Press 2: how much fifteen complaints can tell you.</p><p>Report agreement by language and dialect every time: otherwise people who complain in dialect can get less reliable labels without anyone knowing. The datasheet on Day 4 carries the round-2 version of this table. The interval comes from 200 resamples; with the lab's default of 1,000 it is 0.10 to 0.53.</p></aside>
+  <div class="callout warn small mt frag" data-frag="b"><b>Fifteen mixed complaints give an interval from 0.10 to 0.53.</b> Report it, and say it is too wide to rank.</div>
+  <aside class="notes"><p>The number of complaints stands in brackets. Ask: put the four varieties in order of agreement. Press 1: agreement is lowest where the language is least standard. Press 2: how much fifteen complaints can tell you.</p><p>Report agreement by language and dialect every time: otherwise people who complain in dialect can get less reliable labels without anyone knowing. The datasheet on Day 4 carries the round-2 version of this table. The interval comes from 1,000 resamples, the lab's default.</p></aside>
 </section>
 
 <section class="slide" data-label="Report it" id="agreement-report" data-lo="LO2">
@@ -545,8 +545,8 @@ uv run jupyter lab</code></pre>
     <tr><td>Gulf dialect</td><td class="num">0.470</td><td class="frag num" data-frag="a">0.782</td></tr>
     <tr><td>Mixed</td><td class="num">0.340</td><td class="frag num" data-frag="a">0.743</td></tr>
   </table>
-  <p class="frag small mt-s" data-frag="b">Round 2 interval for all categories: 0.744 to 0.825. Mixed text stays the weakest variety.</p>
-  <aside class="notes"><p>Round 1 shows from the start. Ask: which row rises most in round 2? Press 1: round 2; WARRANTY gains the most, 0.164 to 0.680. Press 2: the interval, and the variety that is still weakest.</p><p>From the Lab 1.4 solution run (agreement_r1_r2.csv). The interval comes from 200 resamples; with the lab's default of 1,000 it is 0.744 to 0.829. The rise is largest where the change log said it would be, which is the test of a good revision. Caution: in this synthetic case round 2 is simulated with the improvement built in; in real work the same raters labelling the same items a second time also remember them, so use fresh items where you can.</p></aside>
+  <p class="frag small mt-s" data-frag="b">Round 2 interval for all categories: 0.744 to 0.829. Mixed text stays the weakest variety.</p>
+  <aside class="notes"><p>Round 1 shows from the start. Ask: which row rises most in round 2? Press 1: round 2; WARRANTY gains the most, 0.164 to 0.680. Press 2: the interval, and the variety that is still weakest.</p><p>From the Lab 1.4 solution run (agreement_r1_r2.csv). The interval comes from 1,000 resamples, the lab's default. The rise is largest where the change log said it would be, which is the test of a good revision. Caution: in this synthetic case round 2 is simulated with the improvement built in; in real work the same raters labelling the same items a second time also remember them, so use fresh items where you can.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO1 LO2">
